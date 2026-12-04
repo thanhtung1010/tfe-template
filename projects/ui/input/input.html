@@ -1,0 +1,69 @@
+@if (addonBefore(); as before) {
+    <span [class]="addonBeforeClasses()">{{ before }}</span>
+}
+
+<div [class]="wrapperClasses()">
+    @if (prefixIcon(); as icon) {
+        <pi-svg-loader [name]="icon" [size]="iconSize()" class="text-pi-text-muted" />
+    }
+    <span class="inline-flex items-center text-pi-text-muted empty:hidden">
+        <ng-content select="[piPrefix]" />
+    </span>
+
+    <input
+        #nativeInput
+        [class]="inputClasses()"
+        [type]="nativeType()"
+        [value]="value()"
+        [placeholder]="placeholder()"
+        [disabled]="isDisabled()"
+        [readOnly]="readonly()"
+        [required]="required()"
+        [attr.id]="inputId() || null"
+        [attr.name]="name() || null"
+        [attr.maxlength]="maxLength() ?? null"
+        [attr.autocomplete]="autocomplete() || null"
+        [attr.aria-label]="ariaLabel() || null"
+        [attr.aria-invalid]="ariaInvalid()"
+        (input)="onNativeInput($event)"
+        (focus)="onNativeFocus()"
+        (blur)="onNativeBlur()"
+    />
+
+    @if (showClearButton()) {
+        <button
+            type="button"
+            aria-label="Clear input"
+            class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-pi-text-muted transition-colors hover:text-pi-text-secondary"
+            (click)="onClear()"
+        >
+            <pi-svg-loader name="pi-close-circle" [size]="iconSize()" />
+        </button>
+    }
+
+    @if (showPasswordButton()) {
+        <button
+            type="button"
+            [attr.aria-label]="passwordToggleLabel()"
+            class="inline-flex shrink-0 cursor-pointer items-center justify-center text-pi-text-muted transition-colors hover:text-pi-text-secondary"
+            (click)="onTogglePassword()"
+        >
+            <pi-svg-loader [name]="passwordIconName()" [size]="iconSize()" />
+        </button>
+    }
+
+    @if (countText(); as count) {
+        <span class="shrink-0 text-xs tabular-nums text-pi-text-muted">{{ count }}</span>
+    }
+
+    <span class="inline-flex items-center text-pi-text-muted empty:hidden">
+        <ng-content select="[piSuffix]" />
+    </span>
+    @if (suffixIcon(); as icon) {
+        <pi-svg-loader [name]="icon" [size]="iconSize()" class="text-pi-text-muted" />
+    }
+</div>
+
+@if (addonAfter(); as after) {
+    <span [class]="addonAfterClasses()">{{ after }}</span>
+}

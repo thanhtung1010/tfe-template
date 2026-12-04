@@ -7,34 +7,57 @@
     },
     "newProjectRoot": "projects",
     "projects": {
-        "tfe-template": {
-            "projectType": "application",
-            "schematics": {
-                "@schematics/angular:component": {
-                    "style": "scss"
+        "ui": {
+            "projectType": "library",
+            "root": "projects/ui",
+            "sourceRoot": "projects/ui",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/ui/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/ui/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/ui/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/ui/tsconfig.spec.json"
+                    }
                 }
-            },
-            "root": "",
-            "sourceRoot": "src",
-            "prefix": "gem",
+            }
+        },
+        "docs": {
+            "projectType": "application",
+            "root": "projects/docs",
+            "sourceRoot": "projects/docs/src",
+            "prefix": "docs",
             "architect": {
                 "build": {
                     "builder": "@angular/build:application",
                     "options": {
-                        "browser": "src/main.ts",
-                        "tsConfig": "tsconfig.app.json",
-                        "inlineStyleLanguage": "scss",
+                        "browser": "projects/docs/src/main.ts",
+                        "tsConfig": "projects/docs/tsconfig.app.json",
                         "assets": [
                             {
                                 "glob": "**/*",
-                                "input": "public"
+                                "input": "projects/docs/public"
                             }
                         ],
-                        "styles": ["src/styles/css/tailwind.css", "src/styles.scss"],
-                        "server": "src/main.server.ts",
+                        "styles": ["projects/docs/src/styles.css"],
+                        "server": "projects/docs/src/main.server.ts",
                         "outputMode": "server",
                         "ssr": {
-                            "entry": "src/server.ts"
+                            "entry": "projects/docs/src/server.ts"
                         }
                     },
                     "configurations": {
@@ -65,16 +88,19 @@
                     "builder": "@angular/build:dev-server",
                     "configurations": {
                         "production": {
-                            "buildTarget": "tfe-template:build:production"
+                            "buildTarget": "docs:build:production"
                         },
                         "development": {
-                            "buildTarget": "tfe-template:build:development"
+                            "buildTarget": "docs:build:development"
                         }
                     },
                     "defaultConfiguration": "development"
                 },
                 "test": {
-                    "builder": "@angular/build:unit-test"
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/docs/tsconfig.spec.json"
+                    }
                 }
             }
         }

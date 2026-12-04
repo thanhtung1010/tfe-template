@@ -1,0 +1,119 @@
+export type DOCS_ITEM_STATUS = 'ready' | 'planned';
+
+export interface IDocsNavItem {
+    readonly title: string;
+    readonly subtitle?: string;
+    readonly route?: string;
+    readonly status: DOCS_ITEM_STATUS;
+    readonly entryPoint?: string;
+}
+
+export interface IDocsNavCategory {
+    readonly name: string;
+    readonly items: readonly IDocsNavItem[];
+}
+
+export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
+    {
+        name: 'General',
+        items: [
+            {
+                title: 'SvgLoader',
+                subtitle: 'Icon & Sprite',
+                route: '/components/svg-loader',
+                status: 'ready',
+                entryPoint: 'pi/svg-loader',
+            },
+            {
+                title: 'Button',
+                route: '/components/button',
+                status: 'ready',
+                entryPoint: 'pi/button',
+            },
+            { title: 'Typography', status: 'planned', entryPoint: 'pi/typography' },
+            { title: 'FloatButton', status: 'planned', entryPoint: 'pi/float-button' },
+        ],
+    },
+    {
+        name: 'Layout',
+        items: [
+            { title: 'Divider', status: 'planned', entryPoint: 'pi/divider' },
+            { title: 'Flex', status: 'planned', entryPoint: 'pi/flex' },
+            { title: 'Grid', status: 'planned', entryPoint: 'pi/grid' },
+            { title: 'Layout', status: 'planned', entryPoint: 'pi/layout' },
+            { title: 'Space', status: 'planned', entryPoint: 'pi/space' },
+            { title: 'Splitter', status: 'planned', entryPoint: 'pi/splitter' },
+        ],
+    },
+    {
+        name: 'Navigation',
+        items: [
+            { title: 'Breadcrumb', status: 'planned', entryPoint: 'pi/breadcrumb' },
+            { title: 'Dropdown', status: 'planned', entryPoint: 'pi/dropdown' },
+            { title: 'Menu', status: 'planned', entryPoint: 'pi/menu' },
+            { title: 'Pagination', status: 'planned', entryPoint: 'pi/pagination' },
+            { title: 'Steps', status: 'planned', entryPoint: 'pi/steps' },
+            { title: 'Tabs', status: 'planned', entryPoint: 'pi/tabs' },
+            { title: 'Anchor', status: 'planned', entryPoint: 'pi/anchor' },
+            { title: 'PageHeader', status: 'planned', entryPoint: 'pi/page-header' },
+        ],
+    },
+    {
+        name: 'Data Entry',
+        items: [
+            {
+                title: 'Input',
+                route: '/components/input',
+                status: 'ready',
+                entryPoint: 'pi/input',
+            },
+            { title: 'Form', status: 'planned', entryPoint: 'pi/form' },
+            { title: 'InputNumber', status: 'planned', entryPoint: 'pi/input-number' },
+            { title: 'Checkbox', status: 'planned', entryPoint: 'pi/checkbox' },
+            { title: 'Radio', status: 'planned', entryPoint: 'pi/radio' },
+            { title: 'Switch', status: 'planned', entryPoint: 'pi/switch' },
+            { title: 'Select', status: 'planned', entryPoint: 'pi/select' },
+            { title: 'DatePicker', status: 'planned', entryPoint: 'pi/date-picker' },
+            { title: 'TimePicker', status: 'planned', entryPoint: 'pi/time-picker' },
+            { title: 'Upload', status: 'planned', entryPoint: 'pi/upload' },
+        ],
+    },
+    {
+        name: 'Data Display',
+        items: [
+            { title: 'Avatar', status: 'planned', entryPoint: 'pi/avatar' },
+            { title: 'Badge', status: 'planned', entryPoint: 'pi/badge' },
+            { title: 'Card', status: 'planned', entryPoint: 'pi/card' },
+            { title: 'Collapse', status: 'planned', entryPoint: 'pi/collapse' },
+            { title: 'Descriptions', status: 'planned', entryPoint: 'pi/descriptions' },
+            { title: 'Empty', status: 'planned', entryPoint: 'pi/empty' },
+            { title: 'Popover', status: 'planned', entryPoint: 'pi/popover' },
+            { title: 'Tooltip', status: 'planned', entryPoint: 'pi/tooltip' },
+            { title: 'Segmented', status: 'planned', entryPoint: 'pi/segmented' },
+            { title: 'Table', status: 'planned', entryPoint: 'pi/table' },
+            { title: 'Tag', status: 'planned', entryPoint: 'pi/tag' },
+            { title: 'Timeline', status: 'planned', entryPoint: 'pi/timeline' },
+            { title: 'Tree', status: 'planned', entryPoint: 'pi/tree' },
+        ],
+    },
+    {
+        name: 'Feedback',
+        items: [
+            {
+                title: 'Alert',
+                route: '/components/alert',
+                status: 'ready',
+                entryPoint: 'pi/alert',
+            },
+            { title: 'Drawer', status: 'planned', entryPoint: 'pi/drawer' },
+            { title: 'Modal', status: 'planned', entryPoint: 'pi/modal' },
+            { title: 'Message', status: 'planned', entryPoint: 'pi/message' },
+            { title: 'Notification', status: 'planned', entryPoint: 'pi/notification' },
+            { title: 'Popconfirm', status: 'planned', entryPoint: 'pi/popconfirm' },
+            { title: 'Progress', status: 'planned', entryPoint: 'pi/progress' },
+            { title: 'Result', status: 'planned', entryPoint: 'pi/result' },
+            { title: 'Skeleton', status: 'planned', entryPoint: 'pi/skeleton' },
+            { title: 'Spin', status: 'planned', entryPoint: 'pi/spin' },
+        ],
+    },
+];

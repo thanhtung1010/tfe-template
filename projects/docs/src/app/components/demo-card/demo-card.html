@@ -1,0 +1,64 @@
+<section class="overflow-hidden rounded-pi-lg border border-pi-border bg-pi-surface">
+    <div class="p-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+                <h2 class="text-base font-semibold text-pi-text">{{ title() }}</h2>
+                @if (description(); as desc) {
+                    <p class="mt-1 text-sm text-pi-text-secondary">{{ desc }}</p>
+                }
+            </div>
+        </div>
+
+        <div class="mt-4 rounded-pi-md border border-pi-border-subtle bg-pi-bg p-5">
+            <ng-content />
+        </div>
+    </div>
+
+    @if (hasCode()) {
+        <div class="flex items-center justify-between border-t border-pi-border-subtle bg-pi-bg-subtle/60 px-4 py-2">
+            <div class="flex items-center gap-1">
+                @if (showCode()) {
+                    @if (hasHtml()) {
+                        <button type="button" [class]="htmlTabClasses()" (click)="onSelectHtml()">
+                            Template
+                        </button>
+                    }
+                    @if (hasTs()) {
+                        <button type="button" [class]="tsTabClasses()" (click)="onSelectTs()">
+                            TypeScript
+                        </button>
+                    }
+                }
+            </div>
+
+            <div class="flex items-center gap-2">
+                @if (showCode()) {
+                    <button
+                        pi-button
+                        type="button"
+                        variant="text"
+                        size="sm"
+                        (click)="onCopyCode()"
+                    >
+                        <pi-svg-loader [name]="copyIconName()" [size]="14" />
+                        <span>{{ copyLabel() }}</span>
+                    </button>
+                }
+                <button
+                    pi-button
+                    type="button"
+                    variant="text"
+                    size="sm"
+                    icon="code"
+                    (click)="onToggleCode()"
+                >
+                    {{ toggleCodeLabel() }}
+                </button>
+            </div>
+        </div>
+
+        @if (showCode()) {
+            <pre class="overflow-x-auto border-t border-pi-border-subtle bg-pi-bg-subtle p-4 text-xs leading-relaxed text-pi-text"><code>{{ displayedCode() }}</code></pre>
+        }
+    }
+</section>

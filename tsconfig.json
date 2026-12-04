@@ -14,17 +14,13 @@
         "importHelpers": true,
         "target": "ES2022",
         "module": "preserve",
-        "baseUrl": "./",
+        "moduleResolution": "bundler",
         "paths": {
-            "@components": ["./src/app/components/index.ts"],
-            "@directives": ["./src/app/directives/index.ts"],
-            "@interfaces": ["./src/app/interfaces/index.ts"],
-            "@services": ["./src/app/services/index.ts"],
-            "@signals": ["./src/app/signals/index.ts"],
-            "@pages": ["./src/app/pages/index.ts"],
-            "@enums": ["./src/app/enums/index.ts"],
-            "@data": ["./src/app/data/index.ts"],
-            "@resolvers": ["./src/app/resolvers/index.ts"]
+            "pi": ["./projects/ui/src/index.ts"],
+            "pi/svg-loader": ["./projects/ui/svg-loader/index.ts"],
+            "pi/button": ["./projects/ui/button/index.ts"],
+            "pi/input": ["./projects/ui/input/index.ts"],
+            "pi/alert": ["./projects/ui/alert/index.ts"]
         }
     },
     "angularCompilerOptions": {
@@ -36,10 +32,16 @@
     "files": [],
     "references": [
         {
-            "path": "./tsconfig.app.json"
+            "path": "./projects/ui/tsconfig.lib.json"
         },
         {
-            "path": "./tsconfig.spec.json"
+            "path": "./projects/ui/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/docs/tsconfig.app.json"
+        },
+        {
+            "path": "./projects/docs/tsconfig.spec.json"
         }
     ]
 }

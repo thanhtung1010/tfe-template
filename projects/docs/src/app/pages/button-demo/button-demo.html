@@ -1,0 +1,91 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs text-pi-primary">pi/button</div>
+        <h1 class="text-2xl font-bold text-pi-text">Button</h1>
+        <p class="text-sm text-pi-text-secondary">
+            Native <code class="rounded-pi-sm bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs">&lt;button pi-button&gt;</code>
+            and <code class="rounded-pi-sm bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs">&lt;a pi-button&gt;</code>
+            directive component powered by Tailwind v4 tokens and <code class="font-mono text-xs">pi/svg-loader</code>.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Variants"
+        description="Five core button variants covering primary actions, default outlines, dashed, text, and link buttons."
+        [htmlCode]="variantsHtml"
+    >
+        <div class="flex flex-wrap items-center gap-3">
+            <button pi-button type="button" variant="primary">Primary</button>
+            <button pi-button type="button" variant="default">Default</button>
+            <button pi-button type="button" variant="dashed">Dashed</button>
+            <button pi-button type="button" variant="text">Text</button>
+            <button pi-button type="button" variant="link">Link</button>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Sizes & Shapes"
+        description="Three height scales paired with default, pill round, and circle icon shapes."
+        [htmlCode]="sizesShapesHtml"
+    >
+        <div class="flex flex-wrap items-center gap-3">
+            <button pi-button type="button" variant="primary" size="sm">Small</button>
+            <button pi-button type="button" variant="primary" size="md">Medium</button>
+            <button pi-button type="button" variant="primary" size="lg">Large</button>
+            <button pi-button type="button" variant="primary" shape="round" icon="rocket">
+                Launch
+            </button>
+            <button
+                pi-button
+                type="button"
+                variant="default"
+                shape="circle"
+                icon="search"
+                aria-label="Search"
+            ></button>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Icons, Loading, Danger & Ghost"
+        description="Start/end icon positioning, built-in loading spinner via pi-svg-loader, danger, ghost, and disabled states."
+        [htmlCode]="iconsLoadingHtml"
+    >
+        <div class="flex flex-wrap items-center gap-3">
+            <button pi-button type="button" variant="primary" icon="rocket">Start Icon</button>
+            <button pi-button type="button" variant="default" icon="sparkles" iconPosition="end">
+                End Icon
+            </button>
+            <button
+                pi-button
+                type="button"
+                variant="primary"
+                [loading]="loading()"
+                (click)="onToggleLoading()"
+            >
+                {{ loadingLabel() }}
+            </button>
+            <button pi-button type="button" variant="primary" danger>Danger</button>
+            <button pi-button type="button" variant="default" danger>Danger Default</button>
+            <button pi-button type="button" variant="primary" ghost>Ghost</button>
+            <button pi-button type="button" variant="default" disabled>Disabled</button>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Block & Anchor"
+        description="Full-width block buttons and semantic anchor links."
+        [htmlCode]="blockAnchorHtml"
+    >
+        <div class="space-y-3">
+            <button pi-button type="button" variant="primary" block>Block Primary Button</button>
+            <div>
+                <a pi-button variant="link" href="https://angular.dev" target="_blank" rel="noopener">
+                    External Link Button
+                </a>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

@@ -1,0 +1,100 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs text-pi-primary">pi/input</div>
+        <h1 class="text-2xl font-bold text-pi-text">Input</h1>
+        <p class="text-sm text-pi-text-secondary">
+            Modern v22 unified input wrapper supporting two-way <code class="font-mono text-xs">model()</code> signals,
+            <code class="font-mono text-xs">ControlValueAccessor</code>, and Angular 22 Signal Forms
+            <code class="font-mono text-xs">FormValueControl&lt;string&gt;</code>.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Basic Usage & Two-Way Signal"
+        description="Bind directly with [(value)] and enable allowClear."
+        [htmlCode]="basicHtml"
+    >
+        <div class="max-w-md space-y-2">
+            <pi-input [(value)]="basicValue" placeholder="Enter text" allowClear />
+            <p class="text-xs text-pi-text-muted">
+                Live signal value: <span class="font-mono text-pi-text">{{ basicValue() }}</span>
+            </p>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Sizes, Variants & Validation Status"
+        description="Small, medium, and large scales with outlined, filled, borderless, error, warning, and disabled states."
+        [htmlCode]="sizesVariantsHtml"
+    >
+        <div class="grid max-w-2xl gap-3 sm:grid-cols-2">
+            <pi-input size="sm" placeholder="Small outlined" />
+            <pi-input size="md" placeholder="Medium outlined" />
+            <pi-input size="lg" placeholder="Large outlined" />
+            <pi-input variant="filled" placeholder="Filled variant" />
+            <pi-input variant="borderless" placeholder="Borderless variant" />
+            <pi-input status="error" placeholder="Error status" />
+            <pi-input status="warning" placeholder="Warning status" />
+            <pi-input disabled placeholder="Disabled input" />
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Icons, Addons, Password & Character Count"
+        description="Built-in icons powered by pi/svg-loader for search, clear, and password visibility toggle."
+        [htmlCode]="adornmentsHtml"
+    >
+        <div class="grid max-w-2xl gap-3">
+            <pi-input prefixIcon="search" placeholder="Search components..." allowClear />
+            <pi-input suffixIcon="mail" placeholder="you@example.com" />
+            <pi-input addonBefore="https://" addonAfter=".dev" placeholder="angular" />
+            <pi-input type="password" [(value)]="passwordValue" prefixIcon="lock" />
+            <pi-input [(value)]="countValue" showCount [maxLength]="30" />
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Reactive Forms & Angular 22 Signal Forms"
+        description="Works seamlessly with both [formControl] and Angular 22 [formField]."
+        [htmlCode]="formsHtml"
+        [tsCode]="formsTs"
+    >
+        <div class="grid gap-6 md:grid-cols-2">
+            <div class="space-y-2.5">
+                <div class="text-xs font-semibold uppercase tracking-wide text-pi-text-muted">
+                    Reactive Forms (ControlValueAccessor)
+                </div>
+                <pi-input [formControl]="reactiveControl" allowClear />
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs text-pi-text-muted">
+                        Value: <span class="font-mono text-pi-text">{{ reactiveValue() }}</span>
+                    </span>
+                    <button pi-button size="sm" type="button" (click)="onToggleReactiveDisabled()">
+                        {{ reactiveToggleLabel() }}
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <div class="text-xs font-semibold uppercase tracking-wide text-pi-text-muted">
+                    Angular 22 Signal Forms ([formField])
+                </div>
+                <pi-input
+                    [formField]="profileForm.username"
+                    prefixIcon="user"
+                    placeholder="Required username (focus & blur)"
+                    allowClear
+                />
+                @if (signalUsernameError()) {
+                    <p class="text-xs text-pi-error">{{ signalErrorMessage() }}</p>
+                } @else {
+                    <p class="text-xs text-pi-text-muted">
+                        Field value: <span class="font-mono text-pi-text">{{ signalUsernameValue() }}</span>
+                    </p>
+                }
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

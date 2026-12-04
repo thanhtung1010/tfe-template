@@ -1,0 +1,93 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs text-pi-primary">pi/alert</div>
+        <h1 class="text-2xl font-bold text-pi-text">Alert</h1>
+        <p class="text-sm text-pi-text-secondary">
+            Inline semantic feedback banners with status icons powered by
+            <code class="font-mono text-xs">pi/svg-loader</code>, action slots, and accessible ARIA roles.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Semantic Types"
+        description="Four semantic alert statuses with built-in tree-shakable icons."
+        [htmlCode]="typesHtml"
+    >
+        <div class="space-y-3">
+            <pi-alert type="success" showIcon title="Deployment succeeded" />
+            <pi-alert type="info" showIcon title="New Angular 22 build available" />
+            <pi-alert type="warning" showIcon title="Disk quota is at 85%" />
+            <pi-alert type="error" showIcon title="Build failed with 2 errors" />
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Description & Action Slot"
+        description="Detailed descriptions paired with trailing [piAlertAction] buttons."
+        [htmlCode]="descriptionActionHtml"
+    >
+        <div class="space-y-3">
+            <pi-alert
+                type="info"
+                showIcon
+                title="SSR Hydration Active"
+                description="All components render cleanly on the server and hydrate without layout shift."
+            >
+                <button piAlertAction pi-button size="sm" variant="primary" type="button">
+                    Inspect
+                </button>
+            </pi-alert>
+
+            <pi-alert
+                type="success"
+                showIcon
+                icon="rocket"
+                title="Custom Icon Override"
+                description="Use the icon input to render any registered or sprite symbol."
+            />
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Closable & Banner Mode"
+        description="Dismissible alerts with icon or custom closeText, plus full-width banner styling."
+        [htmlCode]="closableBannerHtml"
+    >
+        <div class="space-y-3">
+            @if (showClosableIcon()) {
+                <pi-alert
+                    type="warning"
+                    showIcon
+                    closable
+                    title="Closable Warning"
+                    description="Click the close icon to dismiss this alert."
+                    (closed)="onIconAlertClosed()"
+                />
+            }
+
+            @if (showClosableText()) {
+                <pi-alert
+                    type="error"
+                    banner
+                    closable
+                    closeText="Dismiss"
+                    title="System maintenance scheduled at 02:00 UTC."
+                    (closed)="onTextAlertClosed()"
+                />
+            }
+
+            @if (!showClosableIcon() || !showClosableText()) {
+                <div class="flex items-center gap-3">
+                    <button pi-button size="sm" type="button" (click)="onRestoreAlerts()">
+                        Restore Dismissed Alerts
+                    </button>
+                    <span class="text-xs text-pi-text-muted">
+                        Closed events emitted: {{ closedCount() }}
+                    </span>
+                </div>
+            }
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

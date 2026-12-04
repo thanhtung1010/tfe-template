@@ -1,0 +1,7 @@
+@if (showStartIcon()) {
+    <pi-svg-loader [name]="activeIcon()" [size]="iconSize()" [spin]="loading()" />
+}
+<span class="inline-flex items-center empty:hidden"><ng-content /></span>
+@if (showEndIcon()) {
+    <pi-svg-loader [name]="icon()" [size]="iconSize()" />
+}

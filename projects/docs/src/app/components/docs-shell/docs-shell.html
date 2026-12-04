@@ -1,0 +1,113 @@
+<div class="flex min-h-screen flex-col bg-pi-bg text-pi-text">
+    <header class="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-pi-border-subtle bg-pi-surface/90 px-4 backdrop-blur-md lg:px-6">
+        <div class="flex items-center gap-3">
+            <button
+                pi-button
+                type="button"
+                variant="text"
+                size="sm"
+                icon="menu"
+                aria-label="Toggle navigation"
+                class="lg:hidden"
+                (click)="onToggleMobileMenu()"
+            ></button>
+
+            <a routerLink="/overview" class="flex items-center gap-2.5 no-underline">
+                <span class="flex size-8 items-center justify-center rounded-pi-md bg-pi-primary text-pi-primary-fg">
+                    <pi-svg-loader name="layers" [size]="18" />
+                </span>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-base font-bold tracking-tight text-pi-text">pi</span>
+                    <span class="rounded-pi-sm bg-pi-primary-subtle px-1.5 py-0.5 text-[11px] font-semibold text-pi-primary">
+                        v0.0.1
+                    </span>
+                </div>
+            </a>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <span class="hidden text-xs text-pi-text-muted sm:inline">
+                Angular 22 · Signals · Tailwind CSS v4 · SSR
+            </span>
+            <button
+                pi-button
+                type="button"
+                variant="default"
+                shape="circle"
+                size="sm"
+                [attr.aria-label]="themeService.themeLabel()"
+                (click)="onToggleTheme()"
+            >
+                <pi-svg-loader [name]="themeService.themeIcon()" [size]="15" />
+            </button>
+        </div>
+    </header>
+
+    @if (mobileMenuOpen()) {
+        <div
+            class="fixed inset-0 top-14 z-30 bg-black/40 lg:hidden"
+            aria-hidden="true"
+            (click)="onCloseMobileMenu()"
+        ></div>
+    }
+
+    <div class="mx-auto flex w-full max-w-[1440px] flex-1">
+        <aside [class]="sidebarClasses()">
+            <nav aria-label="Component navigation" class="space-y-6">
+                <div>
+                    <a
+                        routerLink="/overview"
+                        routerLinkActive="bg-pi-primary-subtle text-pi-primary font-semibold"
+                        class="flex items-center gap-2 rounded-pi-md px-3 py-2 text-sm text-pi-text-secondary no-underline transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                        (click)="onCloseMobileMenu()"
+                    >
+                        <pi-svg-loader name="home" [size]="15" />
+                        <span>Overview</span>
+                    </a>
+                </div>
+
+                @for (category of categories; track category.name) {
+                    <div>
+                        <div class="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-pi-text-muted">
+                            {{ category.name }}
+                        </div>
+                        <ul class="space-y-0.5">
+                            @for (item of category.items; track item.title) {
+                                <li>
+                                    @if (item.status === 'ready' && item.route) {
+                                        <a
+                                            [routerLink]="item.route"
+                                            routerLinkActive="bg-pi-primary-subtle text-pi-primary font-semibold"
+                                            class="flex items-center justify-between rounded-pi-md px-3 py-1.5 text-sm text-pi-text-secondary no-underline transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                                            (click)="onCloseMobileMenu()"
+                                        >
+                                            <span>{{ item.title }}</span>
+                                            @if (item.subtitle) {
+                                                <span class="text-[11px] text-pi-text-muted">
+                                                    {{ item.subtitle }}
+                                                </span>
+                                            }
+                                        </a>
+                                    } @else {
+                                        <div class="flex items-center justify-between rounded-pi-md px-3 py-1.5 text-sm text-pi-text-disabled">
+                                            <span>{{ item.title }}</span>
+                                            <span class="rounded-pi-sm border border-pi-border-subtle px-1.5 py-0.5 text-[10px] font-medium">
+                                                Planned
+                                            </span>
+                                        </div>
+                                    }
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </nav>
+        </aside>
+
+        <main class="min-w-0 flex-1 px-5 py-6 lg:px-10 lg:py-8">
+            <div class="mx-auto max-w-4xl">
+                <router-outlet />
+            </div>
+        </main>
+    </div>
+</div>

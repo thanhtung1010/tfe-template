@@ -1,0 +1,16 @@
+@if (inlineHtml(); as html) {
+    <span
+        class="inline-flex h-full w-full items-center justify-center [&>svg]:h-full [&>svg]:w-full"
+        [style.transform]="transformStyle()"
+        [innerHTML]="html"
+    ></span>
+} @else if (symbolHref(); as href) {
+    <svg
+        class="h-full w-full fill-current"
+        [style.transform]="transformStyle()"
+        [attr.viewBox]="resolvedViewBox()"
+        aria-hidden="true"
+    >
+        <use [attr.href]="href"></use>
+    </svg>
+}
