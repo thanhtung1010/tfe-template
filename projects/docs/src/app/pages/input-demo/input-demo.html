@@ -1,47 +1,55 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs text-pi-primary">pi/input</div>
-        <h1 class="text-2xl font-bold text-pi-text">Input</h1>
-        <p class="text-sm text-pi-text-secondary">
-            Modern v22 unified input wrapper supporting two-way <code class="font-mono text-xs">model()</code> signals,
-            <code class="font-mono text-xs">ControlValueAccessor</code>, and Angular 22 Signal Forms
-            <code class="font-mono text-xs">FormValueControl&lt;string&gt;</code>.
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/input</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Input</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Standardized <code class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs text-pi-highlight">40px</code>
+            input wrapper supporting two-way <code class="font-mono text-xs">model()</code> signals,
+            <code class="font-mono text-xs">ControlValueAccessor</code>, and Angular 22 Signal Forms.
         </p>
     </header>
 
     <docs-demo-card
-        title="Basic Usage & Two-Way Signal"
-        description="Bind directly with [(value)] and enable allowClear."
+        title="Basic Usage & 40px Button Alignment"
+        description="Standard 40px input aligns flush alongside 40px large action buttons."
         [htmlCode]="basicHtml"
     >
-        <div class="max-w-md space-y-2">
-            <pi-input [(value)]="basicValue" placeholder="Enter text" allowClear />
+        <div class="max-w-lg space-y-2.5">
+            <div class="flex items-center gap-2.5">
+                <pi-input [(value)]="basicValue" placeholder="Enter text" allowClear />
+                <button pi-button type="button" variant="primary" size="lg" icon="search">
+                    Search
+                </button>
+            </div>
             <p class="text-xs text-pi-text-muted">
-                Live signal value: <span class="font-mono text-pi-text">{{ basicValue() }}</span>
+                Live signal value:
+                <span class="font-mono font-medium text-pi-text">{{ basicValue() }}</span>
+                <span class="mx-1.5">·</span>
+                Height: <span class="font-mono text-pi-highlight">40px</span>
             </p>
         </div>
     </docs-demo-card>
 
     <docs-demo-card
-        title="Sizes, Variants & Validation Status"
-        description="Small, medium, and large scales with outlined, filled, borderless, error, warning, and disabled states."
-        [htmlCode]="sizesVariantsHtml"
+        title="Variants, States & Validation Status (All 40px)"
+        description="Outlined, filled, borderless, error, warning, readonly, and disabled states all share an exact 40px height."
+        [htmlCode]="variantsHtml"
     >
-        <div class="grid max-w-2xl gap-3 sm:grid-cols-2">
-            <pi-input size="sm" placeholder="Small outlined" />
-            <pi-input size="md" placeholder="Medium outlined" />
-            <pi-input size="lg" placeholder="Large outlined" />
-            <pi-input variant="filled" placeholder="Filled variant" />
-            <pi-input variant="borderless" placeholder="Borderless variant" />
-            <pi-input status="error" placeholder="Error status" />
-            <pi-input status="warning" placeholder="Warning status" />
-            <pi-input disabled placeholder="Disabled input" />
+        <div class="grid gap-3 sm:grid-cols-2">
+            <pi-input placeholder="Default outlined (40px)" />
+            <pi-input placeholder="Click to inspect focus ring (40px)" />
+            <pi-input variant="filled" placeholder="Filled variant (40px)" />
+            <pi-input variant="borderless" placeholder="Borderless variant (40px)" />
+            <pi-input status="error" [(value)]="errorSample" />
+            <pi-input status="warning" placeholder="Warning status (40px)" />
+            <pi-input readonly [(value)]="readonlySample" />
+            <pi-input disabled placeholder="Disabled input (40px)" />
         </div>
     </docs-demo-card>
 
     <docs-demo-card
         title="Icons, Addons, Password & Character Count"
-        description="Built-in icons powered by pi/svg-loader for search, clear, and password visibility toggle."
+        description="Built-in icons powered by pi/svg-loader for search, clear, and password visibility toggle at 40px height."
         [htmlCode]="adornmentsHtml"
     >
         <div class="grid max-w-2xl gap-3">
@@ -58,10 +66,11 @@
         description="Works seamlessly with both [formControl] and Angular 22 [formField]."
         [htmlCode]="formsHtml"
         [tsCode]="formsTs"
+        defaultExpanded
     >
         <div class="grid gap-6 md:grid-cols-2">
             <div class="space-y-2.5">
-                <div class="text-xs font-semibold uppercase tracking-wide text-pi-text-muted">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-pi-text-muted">
                     Reactive Forms (ControlValueAccessor)
                 </div>
                 <pi-input [formControl]="reactiveControl" allowClear />
@@ -76,7 +85,7 @@
             </div>
 
             <div class="space-y-2.5">
-                <div class="text-xs font-semibold uppercase tracking-wide text-pi-text-muted">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-pi-text-muted">
                     Angular 22 Signal Forms ([formField])
                 </div>
                 <pi-input
@@ -86,10 +95,11 @@
                     allowClear
                 />
                 @if (signalUsernameError()) {
-                    <p class="text-xs text-pi-error">{{ signalErrorMessage() }}</p>
+                    <p class="text-xs font-medium text-pi-error">{{ signalErrorMessage() }}</p>
                 } @else {
                     <p class="text-xs text-pi-text-muted">
-                        Field value: <span class="font-mono text-pi-text">{{ signalUsernameValue() }}</span>
+                        Field value:
+                        <span class="font-mono text-pi-text">{{ signalUsernameValue() }}</span>
                     </p>
                 }
             </div>

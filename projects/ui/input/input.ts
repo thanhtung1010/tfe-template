@@ -25,15 +25,15 @@ import {
 import { PI_INPUT_SIZE, PI_INPUT_STATUS, PI_INPUT_TYPE, PI_INPUT_VARIANT } from './input.types';
 
 const SIZE_WRAPPER_CLASSES: Record<PI_INPUT_SIZE, string> = {
-    sm: 'h-7 px-2 text-xs gap-1.5',
-    md: 'h-8 px-3 text-sm gap-2',
-    lg: 'h-10 px-3.5 text-base gap-2',
+    sm: 'h-10 px-3 text-sm gap-2',
+    md: 'h-10 px-3.5 text-sm gap-2',
+    lg: 'h-10 px-3.5 text-sm gap-2',
 };
 
 const ADDON_SIZE_CLASSES: Record<PI_INPUT_SIZE, string> = {
-    sm: 'h-7 px-2 text-xs',
-    md: 'h-8 px-3 text-sm',
-    lg: 'h-10 px-3.5 text-base',
+    sm: 'h-10 px-3 text-sm',
+    md: 'h-10 px-3.5 text-sm',
+    lg: 'h-10 px-3.5 text-sm',
 };
 
 @Component({
@@ -116,12 +116,7 @@ export class InputComponent implements ControlValueAccessor, FormValueControl<st
         return this.type();
     });
 
-    protected readonly iconSize = computed(() => {
-        const size = this.size();
-        if (size === 'sm') return 13;
-        if (size === 'lg') return 16;
-        return 14;
-    });
+    protected readonly iconSize = computed(() => 15);
 
     protected readonly showClearButton = computed(
         () => this.allowClear() && !this.isDisabled() && !this.readonly() && this.value().length > 0
@@ -152,17 +147,17 @@ export class InputComponent implements ControlValueAccessor, FormValueControl<st
 
     protected readonly addonBeforeClasses = computed(
         () =>
-            `inline-flex items-center shrink-0 border border-e-0 border-pi-border bg-pi-bg-subtle text-pi-text-secondary rounded-s-pi-md ${ADDON_SIZE_CLASSES[this.size()]}`
+            `inline-flex items-center shrink-0 border border-e-0 border-pi-border-strong bg-pi-bg-subtle text-pi-text-secondary font-mono text-xs rounded-s-pi-md ${ADDON_SIZE_CLASSES[this.size()]}`
     );
 
     protected readonly addonAfterClasses = computed(
         () =>
-            `inline-flex items-center shrink-0 border border-s-0 border-pi-border bg-pi-bg-subtle text-pi-text-secondary rounded-e-pi-md ${ADDON_SIZE_CLASSES[this.size()]}`
+            `inline-flex items-center shrink-0 border border-s-0 border-pi-border-strong bg-pi-bg-subtle text-pi-text-secondary font-mono text-xs rounded-e-pi-md ${ADDON_SIZE_CLASSES[this.size()]}`
     );
 
     protected readonly wrapperClasses = computed(() => {
         const classes = [
-            'inline-flex flex-1 min-w-0 items-center transition-colors duration-150',
+            'inline-flex flex-1 min-w-0 items-center transition-all duration-150',
             SIZE_WRAPPER_CLASSES[this.size()],
         ];
 
@@ -188,18 +183,18 @@ export class InputComponent implements ControlValueAccessor, FormValueControl<st
         } else if (variant === 'filled') {
             classes.push('border');
             if (disabled) {
-                classes.push('bg-pi-bg-subtle border-pi-border text-pi-text-disabled cursor-not-allowed');
+                classes.push('bg-pi-bg-disabled border-pi-border text-pi-text-disabled cursor-not-allowed');
             } else if (status === 'error') {
                 classes.push(
                     focused
                         ? 'bg-pi-surface border-pi-error ring-2 ring-pi-error/20'
-                        : 'bg-pi-error-bg border-pi-error/60 hover:bg-pi-error-bg'
+                        : 'bg-pi-error-bg border-pi-error-border hover:border-pi-error'
                 );
             } else if (status === 'warning') {
                 classes.push(
                     focused
                         ? 'bg-pi-surface border-pi-warning ring-2 ring-pi-warning/20'
-                        : 'bg-pi-warning-bg border-pi-warning/60 hover:bg-pi-warning-bg'
+                        : 'bg-pi-warning-bg border-pi-warning-border hover:border-pi-warning'
                 );
             } else {
                 classes.push(
@@ -211,7 +206,7 @@ export class InputComponent implements ControlValueAccessor, FormValueControl<st
         } else {
             classes.push('border');
             if (disabled) {
-                classes.push('bg-pi-bg-subtle border-pi-border text-pi-text-disabled cursor-not-allowed');
+                classes.push('bg-pi-bg-disabled border-pi-border text-pi-text-disabled cursor-not-allowed');
             } else if (status === 'error') {
                 classes.push(
                     focused
@@ -228,7 +223,7 @@ export class InputComponent implements ControlValueAccessor, FormValueControl<st
                 classes.push(
                     focused
                         ? 'bg-pi-surface border-pi-primary ring-2 ring-pi-primary/20'
-                        : 'bg-pi-surface border-pi-border hover:border-pi-border-hover'
+                        : 'bg-pi-surface border-pi-border-strong hover:border-pi-border-hover'
                 );
             }
         }

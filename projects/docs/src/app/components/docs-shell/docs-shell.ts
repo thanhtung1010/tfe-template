@@ -10,6 +10,9 @@ import { ThemeService } from '../../services/theme.service';
     imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonComponent, SvgLoaderComponent],
     templateUrl: './docs-shell.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    host: {
+        class: 'block min-h-dvh',
+    },
 })
 export class DocsShellComponent {
     protected readonly themeService = inject(ThemeService);
@@ -18,10 +21,12 @@ export class DocsShellComponent {
 
     protected readonly sidebarClasses = computed(() => {
         const base =
-            'w-64 shrink-0 border-e border-pi-border-subtle bg-pi-surface overflow-y-auto px-3 py-5';
+            'w-60 shrink-0 border-e border-pi-border bg-pi-surface overflow-y-auto overscroll-contain px-3 py-4.5';
+        const desktop =
+            'lg:sticky lg:top-14 lg:bottom-auto lg:z-auto lg:block lg:h-[calc(100dvh-3.5rem)] lg:shadow-none';
         return this.mobileMenuOpen()
-            ? `${base} fixed inset-y-14 start-0 z-40 block shadow-lg lg:static lg:shadow-none`
-            : `${base} hidden lg:block`;
+            ? `${base} fixed top-14 bottom-0 start-0 z-40 block h-[calc(100dvh-3.5rem)] shadow-lg ${desktop}`
+            : `${base} hidden ${desktop}`;
     });
 
     protected onToggleMobileMenu(): void {

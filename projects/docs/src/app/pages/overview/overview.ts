@@ -18,24 +18,9 @@ export class OverviewPageComponent {
 
     protected readonly stylesSnippet = `/* src/styles.css */
 @import "tailwindcss";
-@import "pi/styles";
+@import "pi/styles";`;
 
-/* Optional: override design tokens */
-:root {
-    --pi-primary: #1677ff;
-    --pi-radius-md: 6px;
-}`;
+    protected readonly providerSnippet = `import { providePiSvgLoader } from 'pi/svg-loader';
 
-    protected readonly providerSnippet = `import { ApplicationConfig } from '@angular/core';
-import { provideHttpClient, withFetch } from '@angular/common/http';
-import { providePiSvgLoader } from 'pi/svg-loader';
-
-export const appConfig: ApplicationConfig = {
-    providers: [
-        provideHttpClient(withFetch()),
-        providePiSvgLoader({
-            spriteUrls: ['/assets/svg/sprite.svg'],
-        }),
-    ],
-};`;
+providePiSvgLoader({ spriteUrls: ['/assets/svg/sprite.svg'] });`;
 }

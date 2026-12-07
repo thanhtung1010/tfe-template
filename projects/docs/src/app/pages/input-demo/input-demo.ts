@@ -22,6 +22,8 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 })
 export class InputDemoPageComponent {
     protected readonly basicValue = signal('Hello Pi UI');
+    protected readonly errorSample = signal('invalid-email@');
+    protected readonly readonlySample = signal('Read-only value (40px)');
     protected readonly passwordValue = signal('secret-token');
     protected readonly countValue = signal('Angular 22');
 
@@ -49,13 +51,18 @@ export class InputDemoPageComponent {
         return errors[0]?.message ?? 'Invalid value';
     });
 
-    protected readonly basicHtml = `<pi-input [(value)]="basicValue" placeholder="Enter text" allowClear />`;
+    protected readonly basicHtml = `<div class="flex items-center gap-2.5">
+    <pi-input [(value)]="basicValue" placeholder="Enter text" allowClear />
+    <button pi-button variant="primary" size="lg" icon="search">Search</button>
+</div>`;
 
-    protected readonly sizesVariantsHtml = `<pi-input size="sm" placeholder="Small outlined" />
-<pi-input size="md" placeholder="Medium outlined" />
-<pi-input size="lg" placeholder="Large outlined" />
-<pi-input variant="filled" placeholder="Filled variant" />
-<pi-input variant="borderless" placeholder="Borderless variant" />`;
+    protected readonly variantsHtml = `<pi-input placeholder="Default outlined (40px)" />
+<pi-input variant="filled" placeholder="Filled variant (40px)" />
+<pi-input variant="borderless" placeholder="Borderless variant (40px)" />
+<pi-input status="error" value="invalid-email@" />
+<pi-input status="warning" placeholder="Warning status (40px)" />
+<pi-input readonly value="Read-only value (40px)" />
+<pi-input disabled placeholder="Disabled input (40px)" />`;
 
     protected readonly adornmentsHtml = `<pi-input prefixIcon="search" placeholder="Search components..." allowClear />
 <pi-input suffixIcon="mail" placeholder="you@example.com" />
@@ -80,77 +87,77 @@ protected readonly profileForm = form(this._signalModel, (path) => {
             kind: 'model',
             type: 'string',
             defaultValue: "''",
-            description: 'Two-way signal value (also bound automatically by Signal Forms FormField).',
+            description: 'Two-way signal value & Signal Forms FormField binding.',
         },
         {
             name: 'type',
             kind: 'input',
-            type: "'text' | 'password' | 'email' | 'number' | 'search' | 'tel' | 'url'",
+            type: "'text' | 'password' | 'email' | 'search'...",
             defaultValue: "'text'",
-            description: 'Native input type.',
+            description: 'Native HTML input type.',
         },
         {
-            name: 'size',
-            kind: 'input',
-            type: "'sm' | 'md' | 'lg'",
-            defaultValue: "'md'",
-            description: 'Height and padding scale.',
+            name: 'height',
+            kind: 'token',
+            type: '40px',
+            defaultValue: '40px',
+            description: 'Standardized height matching lg button.',
         },
         {
             name: 'variant',
             kind: 'input',
             type: "'outlined' | 'filled' | 'borderless'",
             defaultValue: "'outlined'",
-            description: 'Surface border/fill style.',
+            description: 'Surface border and fill style.',
         },
         {
             name: 'status',
             kind: 'input',
             type: "'' | 'error' | 'warning'",
             defaultValue: "''",
-            description: 'Validation highlight status (auto-derives error from Signal Forms invalid+touched).',
+            description: 'Validation highlight status.',
         },
         {
             name: 'allowClear',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Shows clear icon button when non-empty and editable.',
+            description: 'Shows clear button when non-empty and editable.',
         },
         {
             name: 'passwordToggle',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'true',
-            description: 'Shows eye visibility toggle when type="password".',
+            description: 'Shows eye visibility toggle on password type.',
         },
         {
             name: 'showCount / maxLength',
             kind: 'input',
             type: 'boolean / number',
-            defaultValue: 'false / undefined',
-            description: 'Displays live character counter inside the input wrapper.',
+            defaultValue: 'false',
+            description: 'Live character count display inside input wrapper.',
         },
         {
             name: 'prefixIcon / suffixIcon',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Icon names rendered via <pi-svg-loader>.',
+            description: 'Icons rendered via <pi-svg-loader>.',
         },
         {
             name: 'addonBefore / addonAfter',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Joined prefix/suffix text labels outside the input box.',
+            description: 'Joined 40px outer text addons.',
         },
         {
             name: 'cleared',
             kind: 'output',
             type: 'void',
             defaultValue: '—',
-            description: 'Emits when the clear button resets the input.',
+            description: 'Emits when clear button is clicked.',
         },
     ];
 

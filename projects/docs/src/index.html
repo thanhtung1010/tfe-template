@@ -5,9 +5,30 @@
         <title>Pi UI — Angular 22 + Tailwind CSS v4</title>
         <base href="/" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
+        <script>
+            try {
+                const stored = localStorage.getItem('pi-docs-theme');
+                const meta = document.querySelector('meta[name="color-scheme"]');
+                const root = document.documentElement;
+                if (stored === 'dark' || stored === 'light') {
+                    if (meta) meta.content = stored;
+                    root.classList.toggle('dark', stored === 'dark');
+                    root.classList.toggle('light', stored === 'light');
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    root.classList.add('dark');
+                }
+            } catch {}
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
         <link rel="icon" type="image/png" href="favicon.png" />
     </head>
-    <body class="bg-pi-bg text-pi-text antialiased selection:bg-pi-primary-subtle selection:text-pi-primary">
+    <body class="bg-pi-bg text-pi-text antialiased selection:bg-pi-sweet selection:text-pi-on-sweet">
         <docs-root></docs-root>
     </body>
 </html>

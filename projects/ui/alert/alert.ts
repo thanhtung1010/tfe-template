@@ -33,6 +33,13 @@ const TYPE_ICON_CLASSES: Record<PI_ALERT_TYPE, string> = {
     error: 'text-pi-error',
 };
 
+const TYPE_TEXT_CLASSES: Record<PI_ALERT_TYPE, string> = {
+    info: 'text-pi-info-text',
+    success: 'text-pi-success-text',
+    warning: 'text-pi-warning-text',
+    error: 'text-pi-error-text',
+};
+
 const TYPE_DEFAULT_ICONS: Record<PI_ALERT_TYPE, string> = {
     info: 'pi-info-circle',
     success: 'pi-check-circle',
@@ -45,6 +52,9 @@ const TYPE_DEFAULT_ICONS: Record<PI_ALERT_TYPE, string> = {
     imports: [SvgLoaderComponent],
     templateUrl: './alert.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    host: {
+        '[class]': 'hostClasses()',
+    },
 })
 export class AlertComponent {
     private readonly _svgService = inject(SvgLoaderService);
@@ -61,6 +71,8 @@ export class AlertComponent {
     readonly closed = output<void>();
 
     protected readonly visible = signal(true);
+
+    protected readonly hostClasses = computed(() => (this.visible() ? 'block' : 'hidden'));
 
     constructor() {
         this._svgService.registerIcons({
@@ -80,7 +92,7 @@ export class AlertComponent {
         () => this.icon() || TYPE_DEFAULT_ICONS[this.type()]
     );
 
-    protected readonly iconSize = computed(() => (this.hasDescription() ? 20 : 16));
+    protected readonly iconSize = computed(() => (this.hasDescription() ? 18 : 16));
 
     protected readonly ariaRole = computed(() => {
         const type = this.type();
@@ -93,9 +105,10 @@ export class AlertComponent {
         const hasDesc = this.hasDescription();
 
         return [
-            'flex items-start gap-3 text-sm text-pi-text transition-opacity duration-200',
+            'flex items-center gap-3 text-sm transition-opacity duration-200',
+            hasDesc && 'items-start',
             TYPE_CONTAINER_CLASSES[type],
-            banner ? 'border-0 border-b rounded-none px-4 py-2.5' : 'border rounded-pi-md px-4',
+            banner ? 'border-0 border-b rounded-none px-4 py-2.5' : 'border rounded-pi-lg px-4',
             !banner && (hasDesc ? 'py-3.5' : 'py-2.5'),
         ]
             .filter(Boolean)
@@ -103,12 +116,15 @@ export class AlertComponent {
     });
 
     protected readonly iconClasses = computed(
-        () => `shrink-0 leading-none ${this.hasDescription() ? 'mt-0.5' : 'mt-0.5'} ${TYPE_ICON_CLASSES[this.type()]}`
+        () => `shrink-0 leading-none ${this.hasDescription() ? 'mt-0.5' : ''} ${TYPE_ICON_CLASSES[this.type()]}`
     );
 
-    protected readonly titleClasses = computed(() =>
-        this.hasDescription() ? 'font-semibold text-base leading-snug text-pi-text' : 'leading-snug text-pi-text'
-    );
+    protected readonly titleClasses = computed(() => {
+        const textTone = TYPE_TEXT_CLASSES[this.type()];
+        return this.hasDescription()
+            ? `font-semibold text-[14.5px] leading-snug ${textTone}`
+            : `font-medium text-[13.5px] leading-snug ${textTone}`;
+    });
 
     protected onClose(): void {
         this.visible.set(false);

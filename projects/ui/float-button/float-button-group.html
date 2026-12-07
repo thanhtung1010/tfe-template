@@ -1,0 +1,22 @@
+<div
+    class="inline-flex flex-col items-end gap-2.5"
+    (mouseenter)="onMouseEnter()"
+    (mouseleave)="onMouseLeave()"
+>
+    @if (open()) {
+        <div class="flex flex-col items-end gap-2.5" role="group" aria-label="Quick actions">
+            <ng-content />
+        </div>
+    }
+
+    <pi-float-button
+        [icon]="triggerIcon()"
+        [type]="type()"
+        [shape]="shape()"
+        [size]="size()"
+        [tooltip]="resolvedTriggerTooltip()"
+        [tooltipAlwaysOpen]="tooltipAlwaysOpen()"
+        [ariaLabel]="triggerAriaLabel()"
+        (clicked)="onTriggerClick()"
+    />
+</div>

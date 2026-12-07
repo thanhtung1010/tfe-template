@@ -1,48 +1,34 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs text-pi-primary">pi/svg-loader</div>
-        <h1 class="text-2xl font-bold text-pi-text">SvgLoader</h1>
-        <p class="text-sm text-pi-text-secondary">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/svg-loader</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">
+            SvgLoader
+        </h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
             SSR-safe SVG sprite sheet, inline registry, and remote URL icon loader configured via
-            <code class="rounded-pi-sm bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs">providePiSvgLoader(...)</code>.
+            <code class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs text-pi-highlight">providePiSvgLoader(...)</code>.
         </p>
     </header>
 
     <docs-demo-card
-        title="Sprite Sheet Symbols"
-        description="Symbols preloaded from /assets/svg/sprite.svg and rendered declaratively with <use href>."
-        [htmlCode]="spriteHtml"
-        [tsCode]="spriteTs"
-    >
-        <div class="grid grid-cols-4 gap-3 sm:grid-cols-8">
-            @for (iconName of spriteIcons; track iconName) {
-                <div class="flex flex-col items-center gap-2 rounded-pi-md border border-pi-border-subtle bg-pi-surface p-3 text-pi-text-secondary transition-colors hover:border-pi-primary hover:text-pi-primary">
-                    <pi-svg-loader [name]="iconName" [size]="22" />
-                    <span class="font-mono text-[11px]">{{ iconName }}</span>
-                </div>
-            }
-        </div>
-    </docs-demo-card>
-
-    <docs-demo-card
         title="Inline Icons, Spin & Rotate"
-        description="Programmatically registered SVGs are sanitized via DOMParser and rendered inline alongside spin and rotate transforms."
+        description="Programmatically registered SVGs are sanitized via DOMParser alongside spin and rotate transforms."
         [htmlCode]="inlineHtml"
         [tsCode]="inlineTs"
     >
         <div class="flex flex-wrap items-center gap-6">
-            <div class="flex items-center gap-2">
-                <pi-svg-loader name="demo-badge" [size]="28" class="text-pi-primary" label="Featured" />
+            <div class="flex items-center gap-2.5">
+                <pi-svg-loader name="demo-badge" [size]="26" class="text-pi-highlight" label="Featured" />
                 <span class="text-sm text-pi-text-secondary">Inline sanitized SVG</span>
             </div>
 
-            <div class="flex items-center gap-2">
-                <pi-svg-loader name="sparkles" [size]="26" [spin]="true" class="text-pi-warning" />
+            <div class="flex items-center gap-2.5">
+                <pi-svg-loader name="sparkles" [size]="24" [spin]="true" class="text-pi-warning" />
                 <span class="text-sm text-pi-text-secondary">Spinning</span>
             </div>
 
             <div class="flex items-center gap-3">
-                <pi-svg-loader name="rocket" [size]="26" [rotate]="rotation()" class="text-pi-success" />
+                <pi-svg-loader name="rocket" [size]="24" [rotate]="rotation()" class="text-pi-success" />
                 <button pi-button size="sm" type="button" (click)="onRotate()">
                     Rotate ({{ rotation() }}deg)
                 </button>
@@ -51,4 +37,80 @@
     </docs-demo-card>
 
     <docs-api-table [rows]="apiRows" />
+
+    <section class="overflow-hidden rounded-pi-xl border border-pi-border bg-pi-surface p-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+                <h2 class="text-[16px] font-semibold text-pi-text">Icons</h2>
+                <p class="mt-1 text-[13px] text-pi-text-secondary">
+                    Loaded from <code class="font-mono text-xs text-pi-highlight">/assets/svg/sprite.svg</code>
+                    ({{ totalIconCount() }} symbols) — click any icon to copy
+                    <code class="font-mono text-xs">&lt;pi-svg-loader name="..."&gt;</code>.
+                </p>
+            </div>
+
+            <div class="inline-flex h-8 items-center gap-2 rounded-pi-md border border-pi-sweet-border bg-pi-sweet px-3 font-mono text-xs font-medium text-pi-on-sweet">
+                <pi-svg-loader name="check" [size]="13" />
+                <span>{{ copiedSnippet() }}</span>
+            </div>
+        </div>
+
+        <div class="mt-4 space-y-3.5 rounded-pi-lg border border-pi-border bg-pi-bg p-4">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div class="flex-1">
+                    <pi-input
+                        [(value)]="searchQuery"
+                        prefixIcon="search"
+                        [placeholder]="searchPlaceholder()"
+                        allowClear
+                    />
+                </div>
+                <div class="shrink-0 font-mono text-xs text-pi-text-muted">
+                    {{ displayedCount() }} / {{ filteredCount() }} shown
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                @for (pill of categoryPills(); track pill.key) {
+                    <button
+                        type="button"
+                        [class]="pill.classes"
+                        (click)="onSelectCategory(pill.key)"
+                    >
+                        {{ pill.key }}
+                    </button>
+                }
+            </div>
+
+            @if (iconTiles().length > 0) {
+                <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+                    @for (tile of iconTiles(); track tile.name) {
+                        <button
+                            type="button"
+                            [class]="tile.classes"
+                            [attr.aria-label]="tile.name"
+                            (click)="onCopyIcon(tile.name)"
+                        >
+                            <pi-svg-loader [name]="tile.name" [size]="20" />
+                            <span [class]="tile.labelClasses">
+                                {{ tile.isCopied ? 'Copied!' : tile.name }}
+                            </span>
+                        </button>
+                    }
+                </div>
+            } @else {
+                <div class="rounded-pi-lg border border-dashed border-pi-border py-10 text-center text-sm text-pi-text-muted">
+                    No icons matched <span class="font-mono text-pi-text">"{{ searchQuery() }}"</span>.
+                </div>
+            }
+
+            @if (hasMoreIcons()) {
+                <div class="flex justify-center pt-2">
+                    <button pi-button type="button" variant="default" size="md" (click)="onLoadMoreIcons()">
+                        Load More Icons
+                    </button>
+                </div>
+            }
+        </div>
+    </section>
 </div>

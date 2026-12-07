@@ -1,0 +1,20 @@
+@if (code()) {
+    <code class="inline-flex items-center rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-2 py-0.5 font-mono text-[12px] font-medium text-pi-highlight">
+        <span #projectedContent><ng-content /></span>
+    </code>
+} @else {
+    <span #projectedContent [class]="contentClasses()" [style.-webkit-line-clamp]="lineClampStyle()">
+        <ng-content />
+    </span>
+}
+
+@if (isCopyable()) {
+    <button
+        type="button"
+        [attr.aria-label]="copyButtonLabel()"
+        class="ms-1.5 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-pi-sm text-pi-highlight transition-colors hover:bg-pi-sweet focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pi-primary align-middle"
+        (click)="onCopy($event)"
+    >
+        <pi-svg-loader [name]="copyIconName()" [size]="14" />
+    </button>
+}

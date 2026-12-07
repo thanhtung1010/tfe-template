@@ -4,19 +4,34 @@
 
 @layer base {
     html {
-        color-scheme: light;
         scroll-behavior: smooth;
-    }
-
-    html.dark {
-        color-scheme: dark;
+        accent-color: var(--pi-primary);
     }
 
     body {
-        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        font-size: var(--pi-font-size);
+        font-family: var(--pi-font-sans);
+        font-size: var(--pi-body2-size);
+        line-height: var(--pi-body2-lh);
         background-color: var(--pi-bg);
         color: var(--pi-text);
-        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Custom elements default to display:inline, which breaks vertical margins and space-y-*. */
+    docs-overview-page,
+    docs-svg-loader-demo-page,
+    docs-button-demo-page,
+    docs-typography-demo-page,
+    docs-float-button-demo-page,
+    docs-input-demo-page,
+    docs-alert-demo-page,
+    pi-alert {
+        display: block;
+    }
+
+    code,
+    pre,
+    kbd,
+    samp {
+        font-family: var(--pi-font-mono);
     }
 }

@@ -1,21 +1,23 @@
-<div class="space-y-8">
+<div class="space-y-7">
     <section class="space-y-3">
-        <div class="inline-flex items-center gap-2 rounded-full border border-pi-border-subtle bg-pi-surface px-3 py-1 text-xs font-medium text-pi-text-secondary">
-            <pi-svg-loader name="sparkles" [size]="14" class="text-pi-primary" />
+        <div class="inline-flex items-center gap-2 rounded-full border border-pi-sweet-border bg-pi-sweet px-3 py-1 text-xs font-medium text-pi-on-sweet">
+            <pi-svg-loader name="sparkles" [size]="14" />
             <span>Angular 22 · Signals · Tailwind CSS v4 · SSR Ready</span>
         </div>
-        <h1 class="text-3xl font-bold tracking-tight text-pi-text">Pi UI Component Library</h1>
-        <p class="max-w-2xl text-base text-pi-text-secondary">
+        <h1 class="text-[32px] leading-[40px] font-bold tracking-[-0.015em] text-pi-text">
+            Pi UI Component Library
+        </h1>
+        <p class="max-w-2xl text-[15px] leading-[22px] text-pi-text-secondary">
             A lightweight, tree-shakable, zoneless-compatible Angular 22 UI library inspired by
-            <code class="rounded-pi-sm bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs">ng-zorro-antd</code>
+            <code class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs text-pi-highlight">ng-zorro-antd</code>
             v22 APIs and powered natively by Tailwind CSS v4 design tokens.
         </p>
 
-        <div class="flex flex-wrap gap-3 pt-2">
-            <a pi-button variant="primary" routerLink="/components/button" icon="rocket">
+        <div class="flex flex-wrap gap-3 pt-1.5">
+            <a pi-button variant="primary" size="lg" routerLink="/components/button" icon="rocket">
                 Explore Components
             </a>
-            <a pi-button variant="default" routerLink="/components/svg-loader" icon="layers">
+            <a pi-button variant="default" size="lg" routerLink="/components/svg-loader" icon="layers">
                 Configure SVG Icons
             </a>
         </div>
@@ -24,60 +26,60 @@
     <pi-alert
         type="info"
         showIcon
-        title="Phase 2 Starter Components Ready"
-        description="Secondary entry points pi/svg-loader, pi/button, pi/input, and pi/alert are live with full SSR hydration and dark mode support."
+        title="General, Data Entry & Feedback Components Ready"
+        description="Secondary entry points pi/svg-loader, pi/button, pi/typography, pi/float-button, pi/input, and pi/alert are live with SSR hydration & dark mode."
     />
 
     <section class="grid gap-4 md:grid-cols-2">
-        <div class="rounded-pi-lg border border-pi-border bg-pi-surface p-5">
+        <div class="rounded-pi-xl border border-pi-border bg-pi-surface p-5">
             <h2 class="text-sm font-semibold text-pi-text">1. Install Package</h2>
             <p class="mt-1 text-xs text-pi-text-secondary">
-                Import only the feature entry points you use — unused components are tree-shaken.
+                Import only feature entry points you use — tree-shakable.
             </p>
-            <pre class="mt-3 overflow-x-auto rounded-pi-md bg-pi-bg-subtle p-3 font-mono text-xs text-pi-text"><code>{{ installSnippet }}</code></pre>
+            <pre class="mt-3 overflow-x-auto rounded-pi-md border border-pi-border bg-pi-bg-subtle p-3 font-mono text-xs text-pi-text"><code>{{ installSnippet }}</code></pre>
         </div>
 
-        <div class="rounded-pi-lg border border-pi-border bg-pi-surface p-5">
+        <div class="rounded-pi-xl border border-pi-border bg-pi-surface p-5">
             <h2 class="text-sm font-semibold text-pi-text">2. Configure Tailwind CSS v4</h2>
             <p class="mt-1 text-xs text-pi-text-secondary">
-                Import <code class="font-mono">pi/styles</code> once; it registers theme tokens, dark variant, and <code class="font-mono">&#64;source</code>.
+                Import <code class="font-mono text-pi-highlight">pi/styles</code> once for theme tokens, dark mode &amp; <code class="font-mono">&#64;source</code>.
             </p>
-            <pre class="mt-3 overflow-x-auto rounded-pi-md bg-pi-bg-subtle p-3 font-mono text-xs text-pi-text"><code>{{ stylesSnippet }}</code></pre>
+            <pre class="mt-3 overflow-x-auto rounded-pi-md border border-pi-border bg-pi-bg-subtle p-3 font-mono text-xs text-pi-text"><code>{{ stylesSnippet }}</code></pre>
         </div>
     </section>
 
-    <section class="rounded-pi-lg border border-pi-border bg-pi-surface p-5">
+    <section class="rounded-pi-xl border border-pi-border bg-pi-surface p-5">
         <h2 class="text-sm font-semibold text-pi-text">3. Configure Sprite Sheets (Optional)</h2>
         <p class="mt-1 text-xs text-pi-text-secondary">
-            Register one or more SVG sprite URLs globally using <code class="font-mono">providePiSvgLoader(...)</code>.
+            Register one or more SVG sprite URLs globally using <code class="font-mono text-pi-highlight">providePiSvgLoader(...)</code>.
         </p>
-        <pre class="mt-3 overflow-x-auto rounded-pi-md bg-pi-bg-subtle p-3 font-mono text-xs text-pi-text"><code>{{ providerSnippet }}</code></pre>
+        <pre class="mt-3 overflow-x-auto rounded-pi-md border border-pi-border bg-pi-bg-subtle p-3 font-mono text-xs text-pi-text"><code>{{ providerSnippet }}</code></pre>
     </section>
 
     <section class="space-y-4">
-        <h2 class="text-lg font-semibold text-pi-text">Component Roadmap</h2>
+        <h2 class="text-[18px] font-semibold text-pi-text">Component Roadmap</h2>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @for (category of categories; track category.name) {
-                <div class="rounded-pi-lg border border-pi-border bg-pi-surface p-4">
-                    <h3 class="text-xs font-semibold uppercase tracking-wider text-pi-text-muted">
+                <div class="rounded-pi-xl border border-pi-border bg-pi-surface p-4">
+                    <h3 class="text-[11px] font-bold uppercase tracking-wider text-pi-text-muted">
                         {{ category.name }}
                     </h3>
                     <ul class="mt-3 space-y-1.5">
                         @for (item of category.items; track item.title) {
-                            <li class="flex items-center justify-between text-sm">
+                            <li class="flex items-center justify-between text-[13.5px]">
                                 @if (item.status === 'ready' && item.route) {
                                     <a
                                         [routerLink]="item.route"
-                                        class="font-medium text-pi-primary no-underline hover:underline"
+                                        class="font-semibold text-pi-highlight no-underline hover:underline"
                                     >
                                         {{ item.title }}
                                     </a>
-                                    <span class="rounded-pi-sm bg-pi-success-bg px-1.5 py-0.5 text-[10px] font-semibold text-pi-success">
+                                    <span class="rounded-[4px] border border-pi-success-border bg-pi-success-bg px-1.5 py-0.5 text-[10px] font-semibold text-pi-success-text">
                                         Ready
                                     </span>
                                 } @else {
                                     <span class="text-pi-text-muted">{{ item.title }}</span>
-                                    <span class="text-[10px] text-pi-text-disabled">Planned</span>
+                                    <span class="text-[10.5px] text-pi-text-disabled">Planned</span>
                                 }
                             </li>
                         }

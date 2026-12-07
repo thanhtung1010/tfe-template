@@ -1,0 +1,8 @@
+{
+  "exclude": [
+    "chrome-devtools-plugin",
+    "android-cli-plugin",
+    "firebase",
+    "google-antigravity-sdk"
+  ]
+}

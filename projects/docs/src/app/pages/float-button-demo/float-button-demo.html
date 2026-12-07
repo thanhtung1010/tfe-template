@@ -1,0 +1,161 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/float-button</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">
+            FloatButton
+        </h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Floating action buttons, expandable speed-dial action groups, badge counters, and smooth
+            scroll-to-top triggers.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Basic, Shapes, Sizes & Badges"
+        description="Circle and Square float buttons in Primary and Default raised variants on our strict 4px scale (40px md, 36px sm)."
+        [htmlCode]="basicHtml"
+        defaultExpanded
+    >
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <div class="flex flex-col items-center justify-center gap-3 rounded-pi-lg border border-pi-border bg-pi-surface px-3 py-4">
+                <pi-float-button icon="plus" type="primary" shape="circle" tooltip="Create item" />
+                <span class="font-mono text-[11px] text-pi-text-secondary">Circle · Primary</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-center gap-3 rounded-pi-lg border border-pi-border bg-pi-surface px-3 py-4">
+                <pi-float-button icon="message-circle" type="default" shape="circle" tooltip="Messages" />
+                <span class="font-mono text-[11px] text-pi-text-secondary">Circle · Default</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-center gap-3 rounded-pi-lg border border-pi-border bg-pi-surface px-3 py-4">
+                <pi-float-button icon="sparkles" type="primary" shape="square" tooltip="AI Assist" />
+                <span class="font-mono text-[11px] text-pi-text-secondary">Square · Primary</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-center gap-3 rounded-pi-lg border border-pi-border bg-pi-surface px-3 py-4">
+                <pi-float-button icon="help-circle" type="default" shape="square" tooltip="Help Center" />
+                <span class="font-mono text-[11px] text-pi-text-secondary">Square · Default</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-center gap-3 rounded-pi-lg border border-pi-border bg-pi-surface px-3 py-4">
+                <pi-float-button icon="rocket" type="sweet" shape="circle" size="sm" tooltip="Quick Launch" />
+                <span class="font-mono text-[11px] text-pi-text-secondary">Small · 36px</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-center gap-3 rounded-pi-lg border border-pi-border bg-pi-surface px-3 py-4">
+                <pi-float-button
+                    icon="bell"
+                    type="default"
+                    shape="circle"
+                    [badge]="badgeCount()"
+                    tooltip="Click to increment"
+                    (clicked)="onIncrementBadge()"
+                />
+                <span class="font-mono text-[11px] text-pi-text-secondary">With Badge</span>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Group (Speed Dial) & BackTop"
+        description="Expandable vertical quick-action menu with tooltips alongside a viewport-anchored BackTop scroll trigger."
+        [htmlCode]="groupBackTopHtml"
+        [tsCode]="groupBackTopTs"
+    >
+        <div class="grid gap-5 md:grid-cols-2">
+            <div class="flex h-[296px] flex-col overflow-hidden rounded-pi-lg border border-pi-border bg-pi-surface">
+                <div class="flex h-9 items-center justify-between border-b border-pi-border bg-pi-bg-subtle px-3.5">
+                    <span class="text-xs font-semibold text-pi-text-secondary">
+                        Speed Dial Group (Expanded)
+                    </span>
+                    <span class="font-mono text-[10.5px] text-pi-text-muted">trigger="click"</span>
+                </div>
+
+                <div class="flex flex-1 items-center justify-between p-5">
+                    <div class="space-y-1.5">
+                        <div class="text-[13.5px] font-semibold text-pi-text">
+                            Quick Actions Menu
+                        </div>
+                        <p class="max-w-[180px] text-xs leading-relaxed text-pi-text-muted">
+                            3 stacked 36px actions above the 40px primary trigger.
+                        </p>
+                    </div>
+
+                    <pi-float-button-group
+                        [(open)]="speedDialOpen"
+                        icon="plus"
+                        closeIcon="x"
+                        tooltip="Quick actions"
+                        closeTooltip="Close"
+                        tooltipAlwaysOpen
+                    >
+                        <pi-float-button
+                            icon="file-text"
+                            size="sm"
+                            tooltip="Documentation"
+                            tooltipAlwaysOpen
+                        />
+                        <pi-float-button
+                            icon="share-2"
+                            size="sm"
+                            tooltip="Share Link"
+                            tooltipAlwaysOpen
+                        />
+                        <pi-float-button
+                            icon="message-square"
+                            type="sweet"
+                            size="sm"
+                            tooltip="Support Chat"
+                            tooltipAlwaysOpen
+                        />
+                    </pi-float-button-group>
+                </div>
+            </div>
+
+            <div class="relative flex h-[296px] flex-col overflow-hidden rounded-pi-lg border border-pi-border bg-pi-surface">
+                <div class="flex h-9 shrink-0 items-center justify-between border-b border-pi-border bg-pi-bg-subtle px-3.5">
+                    <span class="text-xs font-semibold text-pi-text-secondary">
+                        BackTop Scroll Trigger
+                    </span>
+                    <span class="font-mono text-[10.5px] text-pi-text-muted">[backTop]="120"</span>
+                </div>
+
+                <div
+                    #scrollContainer
+                    class="flex-1 space-y-4 overflow-y-auto p-5"
+                    (scroll)="onContainerScroll($event)"
+                >
+                    <div class="font-mono text-[11.5px] text-pi-text-secondary">
+                        Scrolled container (scrollTop: {{ scrollTopValue() }}px)
+                    </div>
+
+                    @for (block of mockParagraphs; track block) {
+                        <div class="space-y-2.5 rounded-pi-md border border-pi-border bg-pi-bg p-3.5">
+                            <div class="h-2.5 w-3/4 rounded-full bg-pi-bg-muted"></div>
+                            <div class="h-2.5 w-full rounded-full bg-pi-bg-subtle"></div>
+                            <div class="h-2.5 w-2/3 rounded-full bg-pi-bg-subtle"></div>
+                        </div>
+                    }
+                </div>
+
+                <div class="pointer-events-none absolute inset-x-5 bottom-4 flex items-center justify-between">
+                    <span class="rounded-pi-sm bg-pi-surface/90 px-2 py-0.5 text-[11.5px] text-pi-text-muted backdrop-blur-xs">
+                        Appears smoothly past threshold
+                    </span>
+                    <div class="pointer-events-auto">
+                        <pi-float-button
+                            type="primary"
+                            icon="arrow-up"
+                            tooltip="Back to top"
+                            tooltipAlwaysOpen
+                            [backTop]="120"
+                            [backTopTarget]="scrollContainer"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

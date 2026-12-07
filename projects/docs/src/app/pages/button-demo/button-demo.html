@@ -1,18 +1,19 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs text-pi-primary">pi/button</div>
-        <h1 class="text-2xl font-bold text-pi-text">Button</h1>
-        <p class="text-sm text-pi-text-secondary">
-            Native <code class="rounded-pi-sm bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs">&lt;button pi-button&gt;</code>
-            and <code class="rounded-pi-sm bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs">&lt;a pi-button&gt;</code>
-            directive component powered by Tailwind v4 tokens and <code class="font-mono text-xs">pi/svg-loader</code>.
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/button</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Button</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Native <code class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs text-pi-highlight">&lt;button pi-button&gt;</code>
+            and <code class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs text-pi-highlight">&lt;a pi-button&gt;</code>
+            directive component on a strict 4px height scale (<code class="font-mono text-xs">32px / 36px / 40px</code>).
         </p>
     </header>
 
     <docs-demo-card
         title="Variants"
-        description="Five core button variants covering primary actions, default outlines, dashed, text, and link buttons."
+        description="Five core button variants covering primary actions, default outlines, dashed, text, and link buttons (36px md)."
         [htmlCode]="variantsHtml"
+        defaultExpanded
     >
         <div class="flex flex-wrap items-center gap-3">
             <button pi-button type="button" variant="primary">Primary</button>
@@ -24,14 +25,14 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Sizes & Shapes"
-        description="Three height scales paired with default, pill round, and circle icon shapes."
+        title="Sizes (32px · 36px · 40px) & Shapes"
+        description="Strict 4px height steps (sm: 32px, md: 36px, lg: 40px max) paired with default, pill round, and circle icon shapes."
         [htmlCode]="sizesShapesHtml"
     >
         <div class="flex flex-wrap items-center gap-3">
-            <button pi-button type="button" variant="primary" size="sm">Small</button>
-            <button pi-button type="button" variant="primary" size="md">Medium</button>
-            <button pi-button type="button" variant="primary" size="lg">Large</button>
+            <button pi-button type="button" variant="primary" size="sm">Small (32px)</button>
+            <button pi-button type="button" variant="primary" size="md">Medium (36px)</button>
+            <button pi-button type="button" variant="primary" size="lg">Large (40px)</button>
             <button pi-button type="button" variant="primary" shape="round" icon="rocket">
                 Launch
             </button>
@@ -74,13 +75,23 @@
 
     <docs-demo-card
         title="Block & Anchor"
-        description="Full-width block buttons and semantic anchor links."
+        description="Full-width 40px block button and semantic anchor link."
         [htmlCode]="blockAnchorHtml"
     >
         <div class="space-y-3">
-            <button pi-button type="button" variant="primary" block>Block Primary Button</button>
+            <button pi-button type="button" variant="primary" size="lg" block>
+                Block Primary Button (40px)
+            </button>
             <div>
-                <a pi-button variant="link" href="https://angular.dev" target="_blank" rel="noopener">
+                <a
+                    pi-button
+                    variant="link"
+                    icon="external-link"
+                    iconPosition="end"
+                    href="https://angular.dev"
+                    target="_blank"
+                    rel="noopener"
+                >
                     External Link Button
                 </a>
             </div>

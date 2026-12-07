@@ -20,7 +20,9 @@
             "pi/svg-loader": ["./projects/ui/svg-loader/index.ts"],
             "pi/button": ["./projects/ui/button/index.ts"],
             "pi/input": ["./projects/ui/input/index.ts"],
-            "pi/alert": ["./projects/ui/alert/index.ts"]
+            "pi/alert": ["./projects/ui/alert/index.ts"],
+            "pi/typography": ["./projects/ui/typography/index.ts"],
+            "pi/float-button": ["./projects/ui/float-button/index.ts"]
         }
     },
     "angularCompilerOptions": {

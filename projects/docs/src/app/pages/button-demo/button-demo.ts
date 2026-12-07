@@ -21,9 +21,9 @@ export class ButtonDemoPageComponent {
 <button pi-button variant="text">Text</button>
 <button pi-button variant="link">Link</button>`;
 
-    protected readonly sizesShapesHtml = `<button pi-button variant="primary" size="sm">Small</button>
-<button pi-button variant="primary" size="md">Medium</button>
-<button pi-button variant="primary" size="lg">Large</button>
+    protected readonly sizesShapesHtml = `<button pi-button variant="primary" size="sm">Small (32px)</button>
+<button pi-button variant="primary" size="md">Medium (36px)</button>
+<button pi-button variant="primary" size="lg">Large (40px)</button>
 <button pi-button variant="primary" shape="round" icon="rocket">Launch</button>
 <button pi-button variant="default" shape="circle" icon="search" aria-label="Search"></button>`;
 
@@ -33,10 +33,11 @@ export class ButtonDemoPageComponent {
     {{ loadingLabel() }}
 </button>
 <button pi-button variant="primary" danger>Danger</button>
+<button pi-button variant="default" danger>Danger Default</button>
 <button pi-button variant="primary" ghost>Ghost</button>
 <button pi-button variant="default" disabled>Disabled</button>`;
 
-    protected readonly blockAnchorHtml = `<button pi-button variant="primary" block>Block Primary Button</button>
+    protected readonly blockAnchorHtml = `<button pi-button variant="primary" size="lg" block>Block Primary Button (40px)</button>
 <a pi-button variant="link" href="https://angular.dev" target="_blank" rel="noopener">
     External Link Button
 </a>`;
@@ -47,70 +48,70 @@ export class ButtonDemoPageComponent {
             kind: 'input',
             type: "'primary' | 'default' | 'dashed' | 'text' | 'link'",
             defaultValue: "'default'",
-            description: 'Visual style variant matching ng-zorro-antd button types.',
+            description: 'Visual button style variant.',
         },
         {
             name: 'size',
             kind: 'input',
             type: "'sm' | 'md' | 'lg'",
             defaultValue: "'md'",
-            description: 'Button height, horizontal padding, and font size.',
+            description: 'Strict 4px scale: sm 32px, md 36px, lg 40px max.',
         },
         {
             name: 'shape',
             kind: 'input',
             type: "'default' | 'circle' | 'round'",
             defaultValue: "'default'",
-            description: 'Border radius preset for standard, pill, or circular icon buttons.',
+            description: 'Standard (8px), pill round, or circular icon shape.',
         },
         {
             name: 'danger',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Applies destructive/error color tokens.',
+            description: 'Applies destructive error tokens.',
         },
         {
             name: 'ghost',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Makes background transparent with colored border and text.',
+            description: 'Transparent fill with colored border and ink.',
         },
         {
             name: 'block',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Expands button width to 100% of its parent container.',
+            description: 'Expands width to 100% of parent container.',
         },
         {
             name: 'loading',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Displays built-in spinning pi-svg-loader icon and disables interaction.',
+            description: 'Shows spinner via pi-svg-loader and locks interaction.',
         },
         {
             name: 'disabled',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Disables clicks and sets native/ARIA disabled attributes.',
+            description: 'Disables clicks and sets native/ARIA state.',
         },
         {
             name: 'icon',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Icon name passed directly to <pi-svg-loader>.',
+            description: 'Icon name passed to <pi-svg-loader>.',
         },
         {
             name: 'iconPosition',
             kind: 'input',
             type: "'start' | 'end'",
             defaultValue: "'start'",
-            description: 'Placement of the icon relative to button content.',
+            description: 'Icon placement around button content.',
         },
     ];
 

@@ -6,5 +6,8 @@ import { DocsShellComponent } from './components/docs-shell/docs-shell';
     imports: [DocsShellComponent],
     templateUrl: './app.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    host: {
+        class: 'block min-h-dvh',
+    },
 })
 export class App {}

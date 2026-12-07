@@ -16,15 +16,15 @@ import {
 } from './button.types';
 
 const SIZE_CLASSES: Record<PI_BUTTON_SIZE, string> = {
-    sm: 'h-7 px-2.5 text-xs gap-1.5',
-    md: 'h-8 px-3.5 text-sm gap-2',
-    lg: 'h-10 px-4.5 text-base gap-2',
+    sm: 'h-8 px-3 text-[13px] gap-1.5',
+    md: 'h-9 px-4 text-[13.5px] gap-2',
+    lg: 'h-10 px-5 text-[14.5px] gap-2',
 };
 
 const CIRCLE_SIZE_CLASSES: Record<PI_BUTTON_SIZE, string> = {
-    sm: 'size-7 p-0 text-xs',
-    md: 'size-8 p-0 text-sm',
-    lg: 'size-10 p-0 text-base',
+    sm: 'size-8 p-0 text-[13px]',
+    md: 'size-9 p-0 text-[13.5px]',
+    lg: 'size-10 p-0 text-[14.5px]',
 };
 
 @Component({
@@ -93,26 +93,35 @@ export class ButtonComponent {
 
     protected readonly iconSize = computed(() => {
         const size = this.size();
-        if (size === 'sm') return 13;
+        if (size === 'sm') return 14;
         if (size === 'lg') return 16;
-        return 14;
+        return 15;
     });
 
     protected readonly hostClasses = computed(() => {
         const base = [
-            'inline-flex items-center justify-center font-medium select-none no-underline',
+            'inline-flex items-center justify-center font-semibold select-none no-underline',
             'border transition-colors duration-150 align-middle whitespace-nowrap',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pi-primary',
         ];
 
-        base.push(this.block() ? 'w-full' : 'w-fit');
-        base.push(
-            this.isDisabled()
-                ? 'cursor-not-allowed opacity-60'
-                : 'cursor-pointer active:translate-y-[0.5px]'
-        );
-
         const shape = this.shape();
+        if (this.block()) {
+            base.push('w-full');
+        } else if (shape === 'circle') {
+            base.push('shrink-0');
+        } else {
+            base.push('w-fit');
+        }
+
+        if (this.disabled()) {
+            base.push('cursor-not-allowed');
+        } else if (this.loading()) {
+            base.push('cursor-wait opacity-85');
+        } else {
+            base.push('cursor-pointer active:translate-y-[0.5px]');
+        }
+
         const size = this.size();
         if (shape === 'circle') {
             base.push('rounded-full', CIRCLE_SIZE_CLASSES[size]);
@@ -137,31 +146,39 @@ export class ButtonComponent {
         const variant = this.variant();
         const danger = this.danger();
         const ghost = this.ghost();
-        const disabled = this.isDisabled();
+        const hardDisabled = this.disabled();
+        const interactive = !this.isDisabled();
+
+        if (hardDisabled) {
+            if (variant === 'text' || variant === 'link') {
+                return 'bg-transparent border-transparent text-pi-text-disabled';
+            }
+            return 'bg-pi-bg-disabled border-pi-border text-pi-text-disabled';
+        }
 
         if (variant === 'primary') {
             if (ghost) {
                 return danger
                     ? 'bg-transparent border-pi-error text-pi-error hover:border-pi-error-hover hover:text-pi-error-hover'
-                    : 'bg-transparent border-pi-primary text-pi-primary hover:border-pi-primary-hover hover:text-pi-primary-hover';
+                    : 'bg-transparent border-pi-primary text-pi-highlight hover:bg-pi-sweet hover:border-pi-primary-hover';
             }
             if (danger) {
-                return disabled
-                    ? 'bg-pi-error border-pi-error text-pi-primary-fg'
-                    : 'bg-pi-error border-pi-error text-pi-primary-fg hover:bg-pi-error-hover hover:border-pi-error-hover active:bg-pi-error-active';
+                return interactive
+                    ? 'bg-pi-error border-pi-error text-pi-primary-fg hover:bg-pi-error-hover hover:border-pi-error-hover active:bg-pi-error-active'
+                    : 'bg-pi-error border-pi-error text-pi-primary-fg';
             }
-            return disabled
-                ? 'bg-pi-primary border-pi-primary text-pi-primary-fg'
-                : 'bg-pi-primary border-pi-primary text-pi-primary-fg hover:bg-pi-primary-hover hover:border-pi-primary-hover active:bg-pi-primary-active';
+            return interactive
+                ? 'bg-pi-primary border-pi-primary text-pi-primary-fg hover:bg-pi-primary-hover hover:border-pi-primary-hover active:bg-pi-primary-active'
+                : 'bg-pi-primary border-pi-primary text-pi-primary-fg';
         }
 
         if (variant === 'dashed') {
             if (danger) {
-                return 'bg-transparent border-dashed border-pi-error text-pi-error hover:border-pi-error-hover hover:text-pi-error-hover';
+                return 'bg-pi-surface border-dashed border-pi-error text-pi-error hover:bg-pi-error-bg hover:border-pi-error-hover';
             }
             return ghost
-                ? 'bg-transparent border-dashed border-pi-border text-pi-text hover:border-pi-primary-hover hover:text-pi-primary-hover'
-                : 'bg-pi-surface border-dashed border-pi-border text-pi-text hover:border-pi-primary-hover hover:text-pi-primary-hover';
+                ? 'bg-transparent border-dashed border-pi-border-strong text-pi-text hover:border-pi-border-hover hover:text-pi-highlight'
+                : 'bg-pi-surface border-dashed border-pi-border-strong text-pi-text hover:border-pi-border-hover hover:text-pi-highlight';
         }
 
         if (variant === 'text') {
@@ -175,18 +192,18 @@ export class ButtonComponent {
             if (danger) {
                 return 'bg-transparent border-transparent text-pi-error hover:text-pi-error-hover';
             }
-            return 'bg-transparent border-transparent text-pi-primary hover:text-pi-primary-hover';
+            return 'bg-transparent border-transparent text-pi-highlight hover:text-pi-primary-hover';
         }
 
         // default
         if (ghost) {
             return danger
-                ? 'bg-transparent border-pi-error text-pi-error hover:border-pi-error-hover hover:text-pi-error-hover'
-                : 'bg-transparent border-pi-border text-pi-text hover:border-pi-primary-hover hover:text-pi-primary-hover';
+                ? 'bg-transparent border-pi-error text-pi-error hover:bg-pi-error-bg'
+                : 'bg-transparent border-pi-border-strong text-pi-text hover:border-pi-border-hover hover:text-pi-highlight';
         }
         if (danger) {
-            return 'bg-pi-surface border-pi-error text-pi-error hover:border-pi-error-hover hover:text-pi-error-hover';
+            return 'bg-pi-surface border-pi-error text-pi-error hover:bg-pi-error-bg hover:border-pi-error-hover';
         }
-        return 'bg-pi-surface border-pi-border text-pi-text hover:border-pi-primary-hover hover:text-pi-primary-hover';
+        return 'bg-pi-surface border-pi-border-strong text-pi-text hover:bg-pi-surface-hover hover:border-pi-border-hover hover:text-pi-highlight';
     }
 }

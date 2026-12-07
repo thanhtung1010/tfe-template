@@ -21,6 +21,7 @@ export class SvgLoaderService {
         this._buildInitialIcons(this._config)
     );
 
+    readonly spriteSymbols = signal<readonly string[]>([]);
     readonly defaultSize: number | string = this._config?.defaultSize ?? '1em';
 
     registerIcon(name: string, svg: string): void {
@@ -167,8 +168,18 @@ export class SvgLoaderService {
     sanitizeSvg(raw: string): string {
         if (!raw) return '';
 
+        const normalizedRaw = raw
+            .trim()
+            .replace(/^<svg\b([^>]*)>/i, (match, attrs: string) => {
+                let updatedAttrs = attrs.replace(/\s+hidden(?=\s|>|$)/gi, ' aria-hidden="true"');
+                if (!/\bxmlns\s*=/i.test(updatedAttrs)) {
+                    updatedAttrs = ` xmlns="http://www.w3.org/2000/svg"${updatedAttrs}`;
+                }
+                return `<svg${updatedAttrs}>`;
+            });
+
         if (isPlatformBrowser(this._platformId) && typeof DOMParser !== 'undefined') {
-            const doc = new DOMParser().parseFromString(raw, 'image/svg+xml');
+            const doc = new DOMParser().parseFromString(normalizedRaw, 'image/svg+xml');
             if (doc.querySelector('parsererror')) {
                 return '';
             }
@@ -251,5 +262,16 @@ export class SvgLoaderService {
         importedSvg.setAttribute('aria-hidden', 'true');
         importedSvg.style.display = 'none';
         container.appendChild(importedSvg);
+
+        const symbolEls = Array.from(importedSvg.querySelectorAll('symbol[id]'));
+        if (symbolEls.length > 0) {
+            const ids = symbolEls
+                .map((el) => el.getAttribute('id') ?? '')
+                .filter((id) => id.length > 0);
+            this.spriteSymbols.update((existing) => {
+                const merged = new Set([...existing, ...ids]);
+                return Array.from(merged);
+            });
+        }
     }
 }

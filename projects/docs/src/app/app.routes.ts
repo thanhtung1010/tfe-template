@@ -27,6 +27,22 @@ export const routes: Routes = [
             import('./pages/button-demo/button-demo').then((m) => m.ButtonDemoPageComponent),
     },
     {
+        path: 'components/typography',
+        title: 'Typography — Pi UI',
+        loadComponent: () =>
+            import('./pages/typography-demo/typography-demo').then(
+                (m) => m.TypographyDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/float-button',
+        title: 'FloatButton — Pi UI',
+        loadComponent: () =>
+            import('./pages/float-button-demo/float-button-demo').then(
+                (m) => m.FloatButtonDemoPageComponent
+            ),
+    },
+    {
         path: 'components/input',
         title: 'Input — Pi UI',
         loadComponent: () =>

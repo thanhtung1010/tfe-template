@@ -1,0 +1,34 @@
+@if (isVisible()) {
+    <div class="group relative inline-flex items-center">
+        @if (tooltip(); as hint) {
+            <span [id]="tooltipId" role="tooltip" [class]="tooltipClasses()">
+                {{ hint }}
+            </span>
+        }
+
+        <button
+            type="button"
+            [class]="buttonClasses()"
+            [attr.aria-label]="resolvedAriaLabel()"
+            [attr.aria-describedby]="describedByAttr()"
+            [disabled]="disabled()"
+            (click)="onClick($event)"
+        >
+            <pi-svg-loader [name]="resolvedIcon()" [size]="iconSize()" />
+        </button>
+
+        @if (badgeText(); as count) {
+            <span
+                aria-hidden="true"
+                class="pointer-events-none absolute -end-1 -top-1 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white shadow-xs"
+            >
+                {{ count }}
+            </span>
+        } @else if (showBadgeDot()) {
+            <span
+                aria-hidden="true"
+                class="pointer-events-none absolute -end-0.5 -top-0.5 size-2.5 rounded-full bg-red-500 ring-2 ring-pi-surface"
+            ></span>
+        }
+    </div>
+}

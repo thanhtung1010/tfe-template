@@ -30,8 +30,18 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: 'pi/button',
             },
-            { title: 'Typography', status: 'planned', entryPoint: 'pi/typography' },
-            { title: 'FloatButton', status: 'planned', entryPoint: 'pi/float-button' },
+            {
+                title: 'Typography',
+                route: '/components/typography',
+                status: 'ready',
+                entryPoint: 'pi/typography',
+            },
+            {
+                title: 'FloatButton',
+                route: '/components/float-button',
+                status: 'ready',
+                entryPoint: 'pi/float-button',
+            },
         ],
     },
     {

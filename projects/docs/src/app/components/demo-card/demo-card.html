@@ -1,21 +1,21 @@
-<section class="overflow-hidden rounded-pi-lg border border-pi-border bg-pi-surface">
+<section class="overflow-hidden rounded-pi-xl border border-pi-border bg-pi-surface">
     <div class="p-5">
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h2 class="text-base font-semibold text-pi-text">{{ title() }}</h2>
+                <h2 class="text-[16px] font-semibold text-pi-text">{{ title() }}</h2>
                 @if (description(); as desc) {
-                    <p class="mt-1 text-sm text-pi-text-secondary">{{ desc }}</p>
+                    <p class="mt-1 text-[13px] text-pi-text-secondary">{{ desc }}</p>
                 }
             </div>
         </div>
 
-        <div class="mt-4 rounded-pi-md border border-pi-border-subtle bg-pi-bg p-5">
+        <div class="mt-4 rounded-pi-lg border border-pi-border bg-pi-bg p-5">
             <ng-content />
         </div>
     </div>
 
     @if (hasCode()) {
-        <div class="flex items-center justify-between border-t border-pi-border-subtle bg-pi-bg-subtle/60 px-4 py-2">
+        <div class="flex h-11 items-center justify-between border-t border-pi-border bg-pi-bg-subtle px-4">
             <div class="flex items-center gap-1">
                 @if (showCode()) {
                     @if (hasHtml()) {
@@ -31,7 +31,7 @@
                 }
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5">
                 @if (showCode()) {
                     <button
                         pi-button
@@ -58,7 +58,7 @@
         </div>
 
         @if (showCode()) {
-            <pre class="overflow-x-auto border-t border-pi-border-subtle bg-pi-bg-subtle p-4 text-xs leading-relaxed text-pi-text"><code>{{ displayedCode() }}</code></pre>
+            <pre class="overflow-x-auto border-t border-pi-border bg-pi-bg-subtle p-4 font-mono text-xs leading-relaxed text-pi-text"><code>{{ displayedCode() }}</code></pre>
         }
     }
 </section>

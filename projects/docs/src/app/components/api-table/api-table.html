@@ -1,12 +1,12 @@
-<section class="overflow-hidden rounded-pi-lg border border-pi-border bg-pi-surface">
-    <div class="border-b border-pi-border-subtle px-5 py-3.5">
-        <h2 class="text-base font-semibold text-pi-text">{{ title() }}</h2>
+<section class="overflow-hidden rounded-pi-xl border border-pi-border bg-pi-surface">
+    <div class="border-b border-pi-border px-5 py-3.5">
+        <h2 class="text-[16px] font-semibold text-pi-text">{{ title() }}</h2>
     </div>
 
     <div class="overflow-x-auto">
         <table class="w-full border-collapse text-left text-sm">
             <thead>
-                <tr class="border-b border-pi-border-subtle bg-pi-bg-subtle/60 text-xs font-semibold uppercase tracking-wide text-pi-text-muted">
+                <tr class="border-b border-pi-border bg-pi-bg-subtle text-[11px] font-bold uppercase tracking-wider text-pi-text-muted">
                     <th class="px-4 py-2.5">Property</th>
                     <th class="px-4 py-2.5">Kind</th>
                     <th class="px-4 py-2.5">Type</th>
@@ -14,24 +14,24 @@
                     <th class="px-4 py-2.5">Description</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-pi-border-subtle">
+            <tbody class="divide-y divide-pi-border">
                 @for (row of rows(); track row.name) {
                     <tr class="hover:bg-pi-surface-hover/50">
-                        <td class="px-4 py-2.5 font-mono text-xs font-semibold text-pi-primary">
+                        <td class="px-4 py-2.5 font-mono text-xs font-semibold text-pi-highlight">
                             {{ row.name }}
                         </td>
                         <td class="px-4 py-2.5">
-                            <span class="rounded-pi-sm bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs text-pi-text-secondary">
+                            <span class="rounded-[4px] border border-pi-sweet-border bg-pi-sweet px-1.5 py-0.5 font-mono text-[10.5px] font-medium text-pi-on-sweet">
                                 {{ row.kind }}
                             </span>
                         </td>
-                        <td class="px-4 py-2.5 font-mono text-xs text-pi-text-secondary">
+                        <td class="px-4 py-2.5 font-mono text-[11.5px] text-pi-text-secondary">
                             {{ row.type }}
                         </td>
-                        <td class="px-4 py-2.5 font-mono text-xs text-pi-text-muted">
+                        <td class="px-4 py-2.5 font-mono text-[11.5px] text-pi-text-muted">
                             {{ row.defaultValue }}
                         </td>
-                        <td class="px-4 py-2.5 text-xs text-pi-text-secondary">
+                        <td class="px-4 py-2.5 text-[12.5px] text-pi-text-secondary">
                             {{ row.description }}
                         </td>
                     </tr>
