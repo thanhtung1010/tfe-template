@@ -1,0 +1,36 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/collapse</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Collapse</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Expandable accordion panels with bordered and ghost variants.
+        </p>
+    </header>
+
+    <docs-demo-card title="Accordion & Ghost" description="Single-open accordion and borderless ghost collapse." [htmlCode]="code" defaultExpanded>
+        <div class="space-y-6">
+            <pi-collapse [(activeKeys)]="activeKeys" accordion>
+                <pi-collapse-panel key="1" header="How do I install the library?" extra="Recommended">
+                    Run <code class="font-mono text-pi-highlight">npm install -E @tfe/pi</code> and import semantic tokens.
+                </pi-collapse-panel>
+                <pi-collapse-panel key="2" header="Does it support Angular 22 SSR?">
+                    Yes, all DOM access is guarded with isPlatformBrowser and afterNextRender.
+                </pi-collapse-panel>
+                <pi-collapse-panel key="3" header="Legacy Module Migration" disabled>
+                    Disabled panel.
+                </pi-collapse-panel>
+            </pi-collapse>
+
+            <pi-collapse ghost [activeKeys]="['g1']">
+                <pi-collapse-panel key="g1" header="Zoneless & Signals Architecture">
+                    Uses input(), output(), computed(), and OnPush change detection.
+                </pi-collapse-panel>
+                <pi-collapse-panel key="g2" header="Dark Mode Tokens">
+                    Automatically adapts to .dark and prefers-color-scheme.
+                </pi-collapse-panel>
+            </pi-collapse>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

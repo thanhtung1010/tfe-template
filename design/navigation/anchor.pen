@@ -1,0 +1,841 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "anchor-light",
+      "name": "Anchor — Light",
+      "layout": "vertical",
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#F8F9FA",
+      "stroke": "#E5E7EB",
+      "strokeWidth": 1,
+      "cornerRadius": 20,
+      "padding": 40,
+      "gap": 24,
+      "clip": true,
+      "children": [
+        {
+          "type": "frame",
+          "id": "fr-41",
+          "layout": "horizontal",
+          "width": "fill_container",
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "fr-37",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fr-35",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tx-32",
+                      "content": "Anchor",
+                      "fontFamily": "Inter",
+                      "fontSize": 24,
+                      "fontWeight": "bold",
+                      "fill": "#131A22"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-34",
+                      "height": 24,
+                      "padding": [
+                        0,
+                        8
+                      ],
+                      "cornerRadius": 6,
+                      "fill": "#F4EEFD",
+                      "stroke": "#E3D4FA",
+                      "strokeWidth": 1,
+                      "gap": 4,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "tx-33",
+                          "content": "pi-anchor",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "fill": "#6622CC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "tx-36",
+                  "content": "Vertical sticky-style link list with active rail indicator and nested sub-links.",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "normal",
+                  "fill": "#6B7280"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fr-40",
+              "height": 24,
+              "padding": [
+                0,
+                8
+              ],
+              "cornerRadius": 6,
+              "fill": "#F3F4F6",
+              "stroke": "#E5E7EB",
+              "strokeWidth": 1,
+              "gap": 4,
+              "alignItems": "center",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "ic-38",
+                  "width": 12,
+                  "height": 12,
+                  "icon": "sun",
+                  "library": "lucide",
+                  "fill": "#4B5563"
+                },
+                {
+                  "type": "text",
+                  "id": "tx-39",
+                  "content": "Light",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                  "fill": "#4B5563"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "fr-31",
+          "layout": "vertical",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "fr-30",
+              "layout": "vertical",
+              "width": "fill_container",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "tx-28",
+                  "content": "Document Outline & Active Rail",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "fill": "#131A22"
+                },
+                {
+                  "type": "text",
+                  "id": "tx-29",
+                  "content": "Left vertical track with active pill indicator and nested sub-sections",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal",
+                  "fill": "#6B7280"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fr-27",
+              "width": "fill_container",
+              "gap": 32,
+              "alignItems": "start",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fr-21",
+                  "width": 240,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "fr-3",
+                      "width": "fill_container",
+                      "height": 32,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fr-1",
+                          "width": 2,
+                          "height": "fill_container",
+                          "fill": "#E5E7EB"
+                        },
+                        {
+                          "type": "text",
+                          "id": "tx-2",
+                          "content": "Overview",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "#4B5563"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-6",
+                      "width": "fill_container",
+                      "height": 32,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fr-4",
+                          "width": 2,
+                          "height": "fill_container",
+                          "fill": "#6622CC"
+                        },
+                        {
+                          "type": "text",
+                          "id": "tx-5",
+                          "content": "Installation",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "fill": "#6622CC"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-10",
+                      "width": "fill_container",
+                      "height": 28,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fr-7",
+                          "width": 2,
+                          "height": "fill_container",
+                          "fill": "#E5E7EB"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fr-9",
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tx-8",
+                              "content": "NPM Package",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "500",
+                              "fill": "#6B7280"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-14",
+                      "width": "fill_container",
+                      "height": 28,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fr-11",
+                          "width": 2,
+                          "height": "fill_container",
+                          "fill": "#E5E7EB"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fr-13",
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tx-12",
+                              "content": "Tailwind v4 Setup",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "500",
+                              "fill": "#6B7280"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-17",
+                      "width": "fill_container",
+                      "height": 32,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fr-15",
+                          "width": 2,
+                          "height": "fill_container",
+                          "fill": "#E5E7EB"
+                        },
+                        {
+                          "type": "text",
+                          "id": "tx-16",
+                          "content": "API Reference",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "#4B5563"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-20",
+                      "width": "fill_container",
+                      "height": 32,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fr-18",
+                          "width": 2,
+                          "height": "fill_container",
+                          "fill": "#E5E7EB"
+                        },
+                        {
+                          "type": "text",
+                          "id": "tx-19",
+                          "content": "Accessibility",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "#4B5563"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fr-26",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "fill": "#F3F4F6",
+                  "cornerRadius": 10,
+                  "padding": 20,
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tx-22",
+                      "content": "Installation",
+                      "fontFamily": "Inter",
+                      "fontSize": 16,
+                      "fontWeight": "600",
+                      "fill": "#131A22"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tx-23",
+                      "content": "Install the pi UI library and configure global tokens in your Angular workspace.",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal",
+                      "fill": "#4B5563"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-25",
+                      "fill": "#FFFFFF",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 8,
+                      "padding": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "tx-24",
+                          "content": "npm install -E @tfe/pi",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "fill": "#131A22"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "anchor-dark",
+      "name": "Anchor — Dark",
+      "layout": "vertical",
+      "x": 1280,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#09090B",
+      "stroke": "#27272A",
+      "strokeWidth": 1,
+      "cornerRadius": 20,
+      "padding": 40,
+      "gap": 24,
+      "clip": true,
+      "children": [
+        {
+          "type": "frame",
+          "id": "fr-83",
+          "layout": "horizontal",
+          "width": "fill_container",
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "fr-79",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fr-77",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tx-74",
+                      "content": "Anchor",
+                      "fontFamily": "Inter",
+                      "fontSize": 24,
+                      "fontWeight": "bold",
+                      "fill": "#F8F9FA"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-76",
+                      "height": 24,
+                      "padding": [
+                        0,
+                        8
+                      ],
+                      "cornerRadius": 6,
+                      "fill": "#21123B",
+                      "stroke": "#361073",
+                      "strokeWidth": 1,
+                      "gap": 4,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "tx-75",
+                          "content": "pi-anchor",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "fill": "#C5A6F4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "tx-78",
+                  "content": "Vertical sticky-style link list with active rail indicator and nested sub-links.",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "normal",
+                  "fill": "#9CA3AF"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fr-82",
+              "height": 24,
+              "padding": [
+                0,
+                8
+              ],
+              "cornerRadius": 6,
+              "fill": "#21123B",
+              "stroke": "#361073",
+              "strokeWidth": 1,
+              "gap": 4,
+              "alignItems": "center",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "ic-80",
+                  "width": 12,
+                  "height": 12,
+                  "icon": "moon",
+                  "library": "lucide",
+                  "fill": "#C5A6F4"
+                },
+                {
+                  "type": "text",
+                  "id": "tx-81",
+                  "content": "Dark",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                  "fill": "#C5A6F4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "fr-73",
+          "layout": "vertical",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "fr-72",
+              "layout": "vertical",
+              "width": "fill_container",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "tx-70",
+                  "content": "Document Outline & Active Rail",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "fill": "#F8F9FA"
+                },
+                {
+                  "type": "text",
+                  "id": "tx-71",
+                  "content": "Left vertical track with active pill indicator and nested sub-sections",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal",
+                  "fill": "#9CA3AF"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fr-69",
+              "width": "fill_container",
+              "gap": 32,
+              "alignItems": "start",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fr-63",
+                  "width": 240,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "fr-45",
+                      "width": "fill_container",
+                      "height": 32,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fr-43",
+                          "width": 2,
+                          "height": "fill_container",
+                          "fill": "#27272A"
+                        },
+                        {
+                          "type": "text",
+                          "id": "tx-44",
+                          "content": "Overview",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "#D1D5DB"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-48",
+                      "width": "fill_container",
+                      "height": 32,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fr-46",
+                          "width": 2,
+                          "height": "fill_container",
+                          "fill": "#7C3AED"
+                        },
+                        {
+                          "type": "text",
+                          "id": "tx-47",
+                          "content": "Installation",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "fill": "#7C3AED"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-52",
+                      "width": "fill_container",
+                      "height": 28,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fr-49",
+                          "width": 2,
+                          "height": "fill_container",
+                          "fill": "#27272A"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fr-51",
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tx-50",
+                              "content": "NPM Package",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "500",
+                              "fill": "#9CA3AF"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-56",
+                      "width": "fill_container",
+                      "height": 28,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fr-53",
+                          "width": 2,
+                          "height": "fill_container",
+                          "fill": "#27272A"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fr-55",
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tx-54",
+                              "content": "Tailwind v4 Setup",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "500",
+                              "fill": "#9CA3AF"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-59",
+                      "width": "fill_container",
+                      "height": 32,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fr-57",
+                          "width": 2,
+                          "height": "fill_container",
+                          "fill": "#27272A"
+                        },
+                        {
+                          "type": "text",
+                          "id": "tx-58",
+                          "content": "API Reference",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "#D1D5DB"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-62",
+                      "width": "fill_container",
+                      "height": 32,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fr-60",
+                          "width": 2,
+                          "height": "fill_container",
+                          "fill": "#27272A"
+                        },
+                        {
+                          "type": "text",
+                          "id": "tx-61",
+                          "content": "Accessibility",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "#D1D5DB"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fr-68",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "fill": "#18181D",
+                  "cornerRadius": 10,
+                  "padding": 20,
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tx-64",
+                      "content": "Installation",
+                      "fontFamily": "Inter",
+                      "fontSize": 16,
+                      "fontWeight": "600",
+                      "fill": "#F8F9FA"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tx-65",
+                      "content": "Install the pi UI library and configure global tokens in your Angular workspace.",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal",
+                      "fill": "#D1D5DB"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-67",
+                      "fill": "#141418",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 8,
+                      "padding": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "tx-66",
+                          "content": "npm install -E @tfe/pi",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "fill": "#F8F9FA"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

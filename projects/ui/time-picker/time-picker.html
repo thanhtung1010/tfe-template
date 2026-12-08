@@ -1,0 +1,92 @@
+<button
+    #triggerRef
+    type="button"
+    [disabled]="isDisabled()"
+    [class]="triggerClasses()"
+    (click)="toggle()"
+>
+    <span [class]="value() ? 'truncate font-mono text-pi-text' : 'truncate text-pi-text-muted'">
+        {{ value() || placeholder() }}
+    </span>
+    <pi-svg-loader name="pi-clock" [size]="15" class="shrink-0 text-pi-text-muted" />
+</button>
+
+@if (open()) {
+    <div
+        #panelRef
+        role="dialog"
+        class="fixed z-50 w-64 overflow-hidden rounded-pi-xl border border-pi-border-strong bg-pi-surface shadow-xl"
+        [style.top.px]="coords().top"
+        [style.left.px]="coords().left"
+    >
+        <div class="flex divide-x divide-pi-border p-2">
+            <div class="flex h-44 flex-1 flex-col gap-0.5 overflow-y-auto px-1">
+                @for (h of hours(); track h) {
+                    <button
+                        type="button"
+                        class="flex h-7 w-full shrink-0 cursor-pointer items-center justify-center rounded-pi-sm font-mono text-xs transition-colors"
+                        [class]="h === draftHour() ? 'bg-pi-bg-selected font-semibold text-pi-primary' : 'text-pi-text hover:bg-pi-surface-hover'"
+                        (click)="draftHour.set(h)"
+                    >
+                        {{ h }}
+                    </button>
+                }
+            </div>
+            <div class="flex h-44 flex-1 flex-col gap-0.5 overflow-y-auto px-1">
+                @for (m of minutes; track m) {
+                    <button
+                        type="button"
+                        class="flex h-7 w-full shrink-0 cursor-pointer items-center justify-center rounded-pi-sm font-mono text-xs transition-colors"
+                        [class]="m === draftMinute() ? 'bg-pi-bg-selected font-semibold text-pi-primary' : 'text-pi-text hover:bg-pi-surface-hover'"
+                        (click)="draftMinute.set(m)"
+                    >
+                        {{ m }}
+                    </button>
+                }
+            </div>
+            <div class="flex h-44 flex-1 flex-col gap-0.5 overflow-y-auto px-1">
+                @for (s of seconds; track s) {
+                    <button
+                        type="button"
+                        class="flex h-7 w-full shrink-0 cursor-pointer items-center justify-center rounded-pi-sm font-mono text-xs transition-colors"
+                        [class]="s === draftSecond() ? 'bg-pi-bg-selected font-semibold text-pi-primary' : 'text-pi-text hover:bg-pi-surface-hover'"
+                        (click)="draftSecond.set(s)"
+                    >
+                        {{ s }}
+                    </button>
+                }
+            </div>
+            @if (use12Hours()) {
+                <div class="flex h-44 w-12 flex-col gap-0.5 px-1">
+                    @for (ap of meridiemOptions; track ap) {
+                        <button
+                            type="button"
+                            class="flex h-7 w-full shrink-0 cursor-pointer items-center justify-center rounded-pi-sm text-xs font-semibold transition-colors"
+                            [class]="ap === draftMeridiem() ? 'bg-pi-bg-selected text-pi-primary' : 'text-pi-text hover:bg-pi-surface-hover'"
+                            (click)="draftMeridiem.set(ap)"
+                        >
+                            {{ ap }}
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="flex items-center justify-between border-t border-pi-border bg-pi-bg-subtle px-3 py-2">
+            <button
+                type="button"
+                class="cursor-pointer text-xs font-medium text-pi-primary hover:underline"
+                (click)="setNow()"
+            >
+                Now
+            </button>
+            <button
+                type="button"
+                class="inline-flex h-7 cursor-pointer items-center justify-center rounded-pi-sm bg-pi-primary px-3 text-xs font-semibold text-pi-primary-fg hover:bg-pi-primary-hover"
+                (click)="confirm()"
+            >
+                OK
+            </button>
+        </div>
+    </div>
+}

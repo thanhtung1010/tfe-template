@@ -1,0 +1,22 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/anchor</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Anchor</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Vertical section outline with active rail indicator and nested sub-links.
+        </p>
+    </header>
+
+    <docs-demo-card title="Document Outline" description="Click items to update the active rail indicator." [htmlCode]="code" defaultExpanded>
+        <div class="flex flex-col gap-6 sm:flex-row">
+            <div class="w-60 shrink-0">
+                <pi-anchor [items]="items" [(activeKey)]="activeKey" />
+            </div>
+            <div class="flex-1 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">
+                Active section key: <span class="font-mono font-semibold text-pi-primary">{{ activeKey() }}</span>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

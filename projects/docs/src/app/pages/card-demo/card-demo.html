@@ -1,0 +1,30 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/card</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Card</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Flexible surface container with header, cover media slot, footer actions, and hoverable state.
+        </p>
+    </header>
+
+    <docs-demo-card title="Card Variants" description="Default bordered, cover slot, and hoverable cards." [htmlCode]="code" defaultExpanded>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <pi-card title="Project Summary" extra="More" hoverable>
+                Unified component library built with Angular 22 Signals and Tailwind CSS v4 tokens.
+                <div piCardFooter class="flex items-center justify-between">
+                    <pi-tag tone="success" label="Active" />
+                    <button pi-button size="sm" variant="primary" type="button">Open</button>
+                </div>
+            </pi-card>
+
+            <pi-card title="Cover Media Card">
+                <div piCardCover class="flex h-24 items-center justify-center bg-pi-sweet text-xs font-semibold text-pi-on-sweet">
+                    Cover Media Slot
+                </div>
+                Full-bleed top media slot with structured body content.
+            </pi-card>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

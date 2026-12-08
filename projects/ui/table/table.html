@@ -1,0 +1,108 @@
+<div class="overflow-hidden rounded-pi-lg border border-pi-border bg-pi-surface">
+    <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-[13px]">
+            <thead class="border-b border-pi-border bg-pi-bg-subtle">
+                <tr>
+                    @if (selectable()) {
+                        <th class="w-11 px-4 py-3">
+                            <button
+                                type="button"
+                                aria-label="Select all rows"
+                                class="flex h-4 w-4 cursor-pointer items-center justify-center rounded-sm border transition-colors"
+                                [class]="allSelected() || indeterminate() ? 'border-pi-primary bg-pi-primary text-pi-primary-fg' : 'border-pi-border-strong bg-pi-surface'"
+                                (click)="toggleAll()"
+                            >
+                                @if (allSelected()) {
+                                    <pi-svg-loader name="pi-check" [size]="11" />
+                                } @else if (indeterminate()) {
+                                    <pi-svg-loader name="pi-minus" [size]="11" />
+                                }
+                            </button>
+                        </th>
+                    }
+                    @for (col of columns(); track col.key) {
+                        <th class="px-4 py-3 font-semibold text-pi-text-secondary" [style.width]="col.width ?? null">
+                            @if (col.sortable) {
+                                <button
+                                    type="button"
+                                    class="inline-flex cursor-pointer items-center gap-1.5 hover:text-pi-text"
+                                    (click)="toggleSort(col)"
+                                >
+                                    <span>{{ col.title }}</span>
+                                    <pi-svg-loader name="pi-sort" [size]="13" class="text-pi-text-muted" />
+                                </button>
+                            } @else {
+                                <span>{{ col.title }}</span>
+                            }
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-pi-border">
+                @if (loading()) {
+                    <tr>
+                        <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="px-4 py-10 text-center">
+                            <div class="inline-flex items-center gap-2 text-pi-text-muted">
+                                <pi-svg-loader name="pi-spinner" [size]="18" class="animate-spin text-pi-primary" />
+                                <span>Loading data…</span>
+                            </div>
+                        </td>
+                    </tr>
+                } @else {
+                    @for (row of pagedRows(); track row.key) {
+                        <tr [class]="row.selected ? 'bg-pi-bg-selected/60' : 'hover:bg-pi-bg-subtle/60'">
+                            @if (selectable()) {
+                                <td class="px-4 py-3">
+                                    <button
+                                        type="button"
+                                        aria-label="Select row"
+                                        class="flex h-4 w-4 cursor-pointer items-center justify-center rounded-sm border transition-colors"
+                                        [class]="row.selected ? 'border-pi-primary bg-pi-primary text-pi-primary-fg' : 'border-pi-border-strong bg-pi-surface'"
+                                        (click)="toggleRow(row.key)"
+                                    >
+                                        @if (row.selected) {
+                                            <pi-svg-loader name="pi-check" [size]="11" />
+                                        }
+                                    </button>
+                                </td>
+                            }
+                            @for (cell of row.cells; track $index) {
+                                <td class="px-4 py-3 text-pi-text">{{ cell }}</td>
+                            }
+                        </tr>
+                    } @empty {
+                        <tr>
+                            <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="px-4 py-10 text-center text-pi-text-muted">
+                                {{ emptyText() }}
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-pi-border px-4 py-2.5 text-xs text-pi-text-muted">
+        <span>Total {{ totalCount() }} items · Page {{ page() }} of {{ totalPages() }}</span>
+        <div class="flex items-center gap-1.5">
+            <button
+                type="button"
+                aria-label="Previous page"
+                [disabled]="page() <= 1"
+                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-pi-md border border-pi-border-strong bg-pi-surface text-pi-text hover:bg-pi-surface-hover disabled:cursor-not-allowed disabled:opacity-40"
+                (click)="prevPage()"
+            >
+                <pi-svg-loader name="pi-chevron-left" [size]="14" />
+            </button>
+            <button
+                type="button"
+                aria-label="Next page"
+                [disabled]="page() >= totalPages()"
+                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-pi-md border border-pi-border-strong bg-pi-surface text-pi-text hover:bg-pi-surface-hover disabled:cursor-not-allowed disabled:opacity-40"
+                (click)="nextPage()"
+            >
+                <pi-svg-loader name="pi-chevron-right" [size]="14" />
+            </button>
+        </div>
+    </div>
+</div>

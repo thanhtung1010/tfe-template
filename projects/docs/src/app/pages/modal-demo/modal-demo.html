@@ -1,0 +1,26 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/modal</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Modal</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Accessible dialog overlays with backdrop scroll lock, Escape dismissal, and danger confirmation mode.
+        </p>
+    </header>
+
+    <docs-demo-card title="Standard & Danger Modals" description="Click buttons to open centered dialogs." [htmlCode]="code" defaultExpanded>
+        <div class="flex flex-wrap gap-3">
+            <button pi-button variant="primary" type="button" (click)="standardOpen.set(true)">Open Standard Modal</button>
+            <button pi-button variant="primary" danger type="button" (click)="dangerOpen.set(true)">Open Danger Modal</button>
+        </div>
+
+        <pi-modal [(open)]="standardOpen" title="Edit Project Settings" hint="Last saved 2m ago" confirmText="Save Changes" (confirmed)="standardOpen.set(false)">
+            Changes to visibility and branch protection rules take effect immediately for all contributors.
+        </pi-modal>
+
+        <pi-modal [(open)]="dangerOpen" title="Delete Workspace?" danger confirmText="Delete Permanently" (confirmed)="dangerOpen.set(false)">
+            This action cannot be undone. All 14 projects and deployment logs will be permanently removed.
+        </pi-modal>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

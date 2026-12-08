@@ -203,6 +203,166 @@ export const routes: Routes = [
             ),
     },
     {
+        path: 'components/tabs',
+        title: 'Tabs — Pi UI',
+        loadComponent: () =>
+            import('./pages/tabs-demo/tabs-demo').then((m) => m.TabsDemoPageComponent),
+    },
+    {
+        path: 'components/segmented',
+        title: 'Segmented — Pi UI',
+        loadComponent: () =>
+            import('./pages/segmented-demo/segmented-demo').then(
+                (m) => m.SegmentedDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/anchor',
+        title: 'Anchor — Pi UI',
+        loadComponent: () =>
+            import('./pages/anchor-demo/anchor-demo').then((m) => m.AnchorDemoPageComponent),
+    },
+    {
+        path: 'components/card',
+        title: 'Card — Pi UI',
+        loadComponent: () =>
+            import('./pages/card-demo/card-demo').then((m) => m.CardDemoPageComponent),
+    },
+    {
+        path: 'components/descriptions',
+        title: 'Descriptions — Pi UI',
+        loadComponent: () =>
+            import('./pages/descriptions-demo/descriptions-demo').then(
+                (m) => m.DescriptionsDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/collapse',
+        title: 'Collapse — Pi UI',
+        loadComponent: () =>
+            import('./pages/collapse-demo/collapse-demo').then(
+                (m) => m.CollapseDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/timeline',
+        title: 'Timeline — Pi UI',
+        loadComponent: () =>
+            import('./pages/timeline-demo/timeline-demo').then(
+                (m) => m.TimelineDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/modal',
+        title: 'Modal — Pi UI',
+        loadComponent: () =>
+            import('./pages/modal-demo/modal-demo').then((m) => m.ModalDemoPageComponent),
+    },
+    {
+        path: 'components/drawer',
+        title: 'Drawer — Pi UI',
+        loadComponent: () =>
+            import('./pages/drawer-demo/drawer-demo').then((m) => m.DrawerDemoPageComponent),
+    },
+    {
+        path: 'components/message',
+        title: 'Message — Pi UI',
+        loadComponent: () =>
+            import('./pages/message-demo/message-demo').then((m) => m.MessageDemoPageComponent),
+    },
+    {
+        path: 'components/notification',
+        title: 'Notification — Pi UI',
+        loadComponent: () =>
+            import('./pages/notification-demo/notification-demo').then(
+                (m) => m.NotificationDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/tooltip',
+        title: 'Tooltip — Pi UI',
+        loadComponent: () =>
+            import('./pages/tooltip-demo/tooltip-demo').then(
+                (m) => m.TooltipDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/popover',
+        title: 'Popover — Pi UI',
+        loadComponent: () =>
+            import('./pages/popover-demo/popover-demo').then(
+                (m) => m.PopoverDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/popconfirm',
+        title: 'Popconfirm — Pi UI',
+        loadComponent: () =>
+            import('./pages/popconfirm-demo/popconfirm-demo').then(
+                (m) => m.PopconfirmDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/dropdown',
+        title: 'Dropdown — Pi UI',
+        loadComponent: () =>
+            import('./pages/dropdown-demo/dropdown-demo').then(
+                (m) => m.DropdownDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/menu',
+        title: 'Menu — Pi UI',
+        loadComponent: () =>
+            import('./pages/menu-demo/menu-demo').then((m) => m.MenuDemoPageComponent),
+    },
+    {
+        path: 'components/form',
+        title: 'Form — Pi UI',
+        loadComponent: () =>
+            import('./pages/form-demo/form-demo').then((m) => m.FormDemoPageComponent),
+    },
+    {
+        path: 'components/upload',
+        title: 'Upload — Pi UI',
+        loadComponent: () =>
+            import('./pages/upload-demo/upload-demo').then((m) => m.UploadDemoPageComponent),
+    },
+    {
+        path: 'components/select',
+        title: 'Select — Pi UI',
+        loadComponent: () =>
+            import('./pages/select-demo/select-demo').then((m) => m.SelectDemoPageComponent),
+    },
+    {
+        path: 'components/date-picker',
+        title: 'DatePicker — Pi UI',
+        loadComponent: () =>
+            import('./pages/date-picker-demo/date-picker-demo').then(
+                (m) => m.DatePickerDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/time-picker',
+        title: 'TimePicker — Pi UI',
+        loadComponent: () =>
+            import('./pages/time-picker-demo/time-picker-demo').then(
+                (m) => m.TimePickerDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/table',
+        title: 'Table — Pi UI',
+        loadComponent: () =>
+            import('./pages/table-demo/table-demo').then((m) => m.TableDemoPageComponent),
+    },
+    {
+        path: 'components/tree',
+        title: 'Tree — Pi UI',
+        loadComponent: () =>
+            import('./pages/tree-demo/tree-demo').then((m) => m.TreeDemoPageComponent),
+    },
+    {
         path: '**',
         redirectTo: 'overview',
     },

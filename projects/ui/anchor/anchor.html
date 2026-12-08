@@ -1,0 +1,14 @@
+<nav aria-label="Anchor navigation" class="flex flex-col">
+    @for (item of flatItems(); track item.key) {
+        <a
+            [href]="item.href"
+            class="group flex h-8 items-center gap-3 transition-colors duration-150"
+            (click)="onSelect($event, item)"
+        >
+            <span class="h-full w-0.5 shrink-0 transition-colors duration-150" [class]="item.railClasses"></span>
+            <span class="truncate transition-colors duration-150" [class]="item.linkClasses">
+                {{ item.title }}
+            </span>
+        </a>
+    }
+</nav>

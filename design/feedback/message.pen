@@ -1,0 +1,701 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "message-light",
+      "name": "Message — Light",
+      "layout": "vertical",
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#F8F9FA",
+      "stroke": "#E5E7EB",
+      "strokeWidth": 1,
+      "cornerRadius": 20,
+      "padding": 40,
+      "gap": 24,
+      "clip": true,
+      "children": [
+        {
+          "type": "frame",
+          "id": "fr-30",
+          "layout": "horizontal",
+          "width": "fill_container",
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "fr-26",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fr-24",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tx-21",
+                      "content": "Message",
+                      "fontFamily": "Inter",
+                      "fontSize": 24,
+                      "fontWeight": "bold",
+                      "fill": "#131A22"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-23",
+                      "height": 24,
+                      "padding": [
+                        0,
+                        8
+                      ],
+                      "cornerRadius": 6,
+                      "fill": "#F4EEFD",
+                      "stroke": "#E3D4FA",
+                      "strokeWidth": 1,
+                      "gap": 4,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "tx-22",
+                          "content": "pi-message",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "fill": "#6622CC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "tx-25",
+                  "content": "Compact top-center floating toasts for info, success, warning, error, and loading.",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "normal",
+                  "fill": "#6B7280"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fr-29",
+              "height": 24,
+              "padding": [
+                0,
+                8
+              ],
+              "cornerRadius": 6,
+              "fill": "#F3F4F6",
+              "stroke": "#E5E7EB",
+              "strokeWidth": 1,
+              "gap": 4,
+              "alignItems": "center",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "ic-27",
+                  "width": 12,
+                  "height": 12,
+                  "icon": "sun",
+                  "library": "lucide",
+                  "fill": "#4B5563"
+                },
+                {
+                  "type": "text",
+                  "id": "tx-28",
+                  "content": "Light",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                  "fill": "#4B5563"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "fr-20",
+          "layout": "vertical",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "fr-19",
+              "layout": "vertical",
+              "width": "fill_container",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "tx-17",
+                  "content": "Floating Toast Variants",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "fill": "#131A22"
+                },
+                {
+                  "type": "text",
+                  "id": "tx-18",
+                  "content": "Lightweight global feedback pills centered at top of viewport",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal",
+                  "fill": "#6B7280"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fr-16",
+              "layout": "vertical",
+              "width": "fill_container",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fr-3",
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "cornerRadius": 10,
+                  "fill": "#FFFFFF",
+                  "stroke": "#D1D5DB",
+                  "strokeWidth": 1,
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ic-1",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "info",
+                      "library": "lucide",
+                      "fill": "#2563EB"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tx-2",
+                      "content": "New version v2.4.0 is available for download.",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "#131A22"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fr-6",
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "cornerRadius": 10,
+                  "fill": "#FFFFFF",
+                  "stroke": "#D1D5DB",
+                  "strokeWidth": 1,
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ic-4",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "check-circle-2",
+                      "library": "lucide",
+                      "fill": "#059669"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tx-5",
+                      "content": "Changes saved to production workspace.",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "#131A22"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fr-9",
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "cornerRadius": 10,
+                  "fill": "#FFFFFF",
+                  "stroke": "#D1D5DB",
+                  "strokeWidth": 1,
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ic-7",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "alert-triangle",
+                      "library": "lucide",
+                      "fill": "#EA580C"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tx-8",
+                      "content": "API rate limit is approaching 85% capacity.",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "#131A22"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fr-12",
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "cornerRadius": 10,
+                  "fill": "#FFFFFF",
+                  "stroke": "#D1D5DB",
+                  "strokeWidth": 1,
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ic-10",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "alert-circle",
+                      "library": "lucide",
+                      "fill": "#DC2626"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tx-11",
+                      "content": "Failed to connect to authentication server.",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "#131A22"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fr-15",
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "cornerRadius": 10,
+                  "fill": "#FFFFFF",
+                  "stroke": "#D1D5DB",
+                  "strokeWidth": 1,
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ic-13",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "loader-2",
+                      "library": "lucide",
+                      "fill": "#6622CC"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tx-14",
+                      "content": "Syncing 12 design tokens…",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "#131A22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "message-dark",
+      "name": "Message — Dark",
+      "layout": "vertical",
+      "x": 1280,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#09090B",
+      "stroke": "#27272A",
+      "strokeWidth": 1,
+      "cornerRadius": 20,
+      "padding": 40,
+      "gap": 24,
+      "clip": true,
+      "children": [
+        {
+          "type": "frame",
+          "id": "fr-61",
+          "layout": "horizontal",
+          "width": "fill_container",
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "fr-57",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fr-55",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tx-52",
+                      "content": "Message",
+                      "fontFamily": "Inter",
+                      "fontSize": 24,
+                      "fontWeight": "bold",
+                      "fill": "#F8F9FA"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fr-54",
+                      "height": 24,
+                      "padding": [
+                        0,
+                        8
+                      ],
+                      "cornerRadius": 6,
+                      "fill": "#21123B",
+                      "stroke": "#361073",
+                      "strokeWidth": 1,
+                      "gap": 4,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "tx-53",
+                          "content": "pi-message",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "fill": "#C5A6F4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "tx-56",
+                  "content": "Compact top-center floating toasts for info, success, warning, error, and loading.",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "normal",
+                  "fill": "#9CA3AF"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fr-60",
+              "height": 24,
+              "padding": [
+                0,
+                8
+              ],
+              "cornerRadius": 6,
+              "fill": "#21123B",
+              "stroke": "#361073",
+              "strokeWidth": 1,
+              "gap": 4,
+              "alignItems": "center",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "ic-58",
+                  "width": 12,
+                  "height": 12,
+                  "icon": "moon",
+                  "library": "lucide",
+                  "fill": "#C5A6F4"
+                },
+                {
+                  "type": "text",
+                  "id": "tx-59",
+                  "content": "Dark",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                  "fill": "#C5A6F4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "fr-51",
+          "layout": "vertical",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "fr-50",
+              "layout": "vertical",
+              "width": "fill_container",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "tx-48",
+                  "content": "Floating Toast Variants",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "fill": "#F8F9FA"
+                },
+                {
+                  "type": "text",
+                  "id": "tx-49",
+                  "content": "Lightweight global feedback pills centered at top of viewport",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal",
+                  "fill": "#9CA3AF"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fr-47",
+              "layout": "vertical",
+              "width": "fill_container",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fr-34",
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "cornerRadius": 10,
+                  "fill": "#141418",
+                  "stroke": "#374151",
+                  "strokeWidth": 1,
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ic-32",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "info",
+                      "library": "lucide",
+                      "fill": "#60A5FA"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tx-33",
+                      "content": "New version v2.4.0 is available for download.",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "#F8F9FA"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fr-37",
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "cornerRadius": 10,
+                  "fill": "#141418",
+                  "stroke": "#374151",
+                  "strokeWidth": 1,
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ic-35",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "check-circle-2",
+                      "library": "lucide",
+                      "fill": "#34D399"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tx-36",
+                      "content": "Changes saved to production workspace.",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "#F8F9FA"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fr-40",
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "cornerRadius": 10,
+                  "fill": "#141418",
+                  "stroke": "#374151",
+                  "strokeWidth": 1,
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ic-38",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "alert-triangle",
+                      "library": "lucide",
+                      "fill": "#FB923C"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tx-39",
+                      "content": "API rate limit is approaching 85% capacity.",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "#F8F9FA"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fr-43",
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "cornerRadius": 10,
+                  "fill": "#141418",
+                  "stroke": "#374151",
+                  "strokeWidth": 1,
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ic-41",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "alert-circle",
+                      "library": "lucide",
+                      "fill": "#F87171"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tx-42",
+                      "content": "Failed to connect to authentication server.",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "#F8F9FA"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fr-46",
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "cornerRadius": 10,
+                  "fill": "#141418",
+                  "stroke": "#374151",
+                  "strokeWidth": 1,
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ic-44",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "loader-2",
+                      "library": "lucide",
+                      "fill": "#7C3AED"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tx-45",
+                      "content": "Syncing 12 design tokens…",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "#F8F9FA"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

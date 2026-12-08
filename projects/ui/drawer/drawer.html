@@ -1,0 +1,36 @@
+@if (open()) {
+    <div [class]="backdropClasses()">
+        <div
+            #panelRef
+            role="dialog"
+            aria-modal="true"
+            [attr.aria-label]="title() || 'Drawer'"
+            [class]="panelClasses()"
+            [style.max-width]="width()"
+        >
+            <div class="flex shrink-0 items-center justify-between gap-3 border-b border-pi-border px-5 py-4">
+                <h2 class="truncate text-base font-semibold text-pi-text">{{ title() }}</h2>
+                @if (closable()) {
+                    <button
+                        type="button"
+                        aria-label="Close drawer"
+                        class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-pi-md text-pi-text-muted transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                        (click)="close()"
+                    >
+                        <pi-svg-loader name="pi-close" [size]="16" />
+                    </button>
+                }
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-5 py-4 text-sm text-pi-text-secondary">
+                <ng-content />
+            </div>
+
+            @if (hasFooter()) {
+                <div class="shrink-0 border-t border-pi-border bg-pi-bg-subtle px-5 py-3">
+                    <ng-content select="[piDrawerFooter]" />
+                </div>
+            }
+        </div>
+    </div>
+}

@@ -1,0 +1,56 @@
+<div role="tree" class="rounded-pi-lg border border-pi-border bg-pi-bg-subtle p-2">
+    @for (row of visibleRows(); track row.node.key) {
+        <div
+            role="treeitem"
+            [attr.aria-expanded]="row.hasChildren ? row.isExpanded : null"
+            [attr.aria-selected]="row.isSelected"
+            class="flex h-8.5 items-center gap-2 rounded-pi-md px-2 text-[13px] transition-colors"
+            [class]="row.isSelected ? 'bg-pi-bg-selected font-semibold text-pi-primary' : 'text-pi-text hover:bg-pi-surface-hover'"
+            [style.padding-left.px]="8 + row.indentPx"
+        >
+            @if (row.hasChildren) {
+                <button
+                    type="button"
+                    aria-label="Toggle expand"
+                    class="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-muted hover:bg-pi-surface"
+                    (click)="toggleExpand(row.node.key)"
+                >
+                    <pi-svg-loader [name]="row.isExpanded ? 'pi-chevron-down' : 'pi-chevron-right'" [size]="14" />
+                </button>
+            } @else {
+                <span class="w-5 shrink-0"></span>
+            }
+
+            @if (checkable()) {
+                <button
+                    type="button"
+                    aria-label="Toggle check"
+                    [disabled]="row.node.disabled"
+                    class="flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-sm border transition-colors"
+                    [class]="row.isChecked || row.isIndeterminate ? 'border-pi-primary bg-pi-primary text-pi-primary-fg' : 'border-pi-border-strong bg-pi-surface'"
+                    (click)="toggleCheck(row.node, row.isChecked)"
+                >
+                    @if (row.isChecked) {
+                        <pi-svg-loader name="pi-check" [size]="11" />
+                    } @else if (row.isIndeterminate) {
+                        <pi-svg-loader name="pi-minus" [size]="11" />
+                    }
+                </button>
+            }
+
+            <button
+                type="button"
+                [disabled]="row.node.disabled"
+                class="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-left"
+                (click)="selectNode(row.node)"
+            >
+                <pi-svg-loader
+                    [name]="row.node.icon || (row.hasChildren ? 'pi-folder' : 'pi-file-text')"
+                    [size]="15"
+                    class="shrink-0 opacity-80"
+                />
+                <span class="truncate">{{ row.node.title }}</span>
+            </button>
+        </div>
+    }
+</div>

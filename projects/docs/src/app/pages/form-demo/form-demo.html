@@ -1,0 +1,31 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/form</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Form</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Vertical and horizontal form layouts with required markers, helper text, and inline errors.
+        </p>
+    </header>
+
+    <docs-demo-card title="Vertical & Horizontal Forms" description="Structured form items with validation feedback." [htmlCode]="code" defaultExpanded>
+        <div class="max-w-lg space-y-6">
+            <pi-form (submitted)="submittedMsg.set('Form submitted!')">
+                <pi-form-item label="Workspace Name" required helper="Visible in URLs and team invites.">
+                    <pi-input placeholder="e.g. Antigravity UI" />
+                </pi-form-item>
+                <pi-form-item label="Admin Email" required error="Please enter a valid email address.">
+                    <pi-input status="error" value="invalid-email" />
+                </pi-form-item>
+                <div class="flex items-center justify-between pt-2">
+                    <button pi-button variant="text" type="reset">Reset</button>
+                    <button pi-button variant="primary" type="submit">Submit</button>
+                </div>
+            </pi-form>
+            @if (submittedMsg()) {
+                <p class="text-xs font-medium text-pi-success-text">{{ submittedMsg() }}</p>
+            }
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

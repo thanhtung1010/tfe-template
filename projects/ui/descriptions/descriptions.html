@@ -1,0 +1,17 @@
+<div class="space-y-3">
+    @if (title()) {
+        <h3 class="text-[15px] font-semibold text-pi-text">{{ title() }}</h3>
+    }
+
+    <dl [class]="gridClasses()">
+        @for (item of items(); track item.label) {
+            <div
+                [class]="itemClasses()"
+                [style.grid-column]="item.span ? 'span ' + item.span + ' / span ' + item.span : null"
+            >
+                <dt [class]="labelClasses()">{{ item.label }}</dt>
+                <dd [class]="valueClasses()">{{ item.value }}</dd>
+            </div>
+        }
+    </dl>
+</div>

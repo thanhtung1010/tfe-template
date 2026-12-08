@@ -1,0 +1,48 @@
+<nav aria-label="Menu" [class]="navClasses()">
+    @for (item of renderedItems(); track item.key) {
+        <button
+            type="button"
+            [disabled]="item.disabled"
+            [title]="collapsed() ? item.label : ''"
+            [class]="item.btnClasses"
+            (click)="onItemClick(item)"
+        >
+            <span class="flex min-w-0 items-center gap-2.5">
+                @if (item.icon) {
+                    <pi-svg-loader [name]="item.icon" [size]="16" class="shrink-0" />
+                }
+                @if (!collapsed() || isHorizontal()) {
+                    <span class="truncate">{{ item.label }}</span>
+                }
+            </span>
+
+            @if (!collapsed() && !isHorizontal()) {
+                <span class="flex shrink-0 items-center gap-1.5">
+                    @if (item.badge) {
+                        <span class="inline-flex h-5 items-center rounded-pi-sm border border-pi-sweet-border bg-pi-sweet px-1.5 text-[11px] font-semibold text-pi-on-sweet">
+                            {{ item.badge }}
+                        </span>
+                    }
+                    @if (item.hasChildren) {
+                        <pi-svg-loader [name]="item.chevron" [size]="14" class="text-pi-text-muted" />
+                    }
+                </span>
+            }
+        </button>
+
+        @if (item.hasChildren && item.isExpanded && !collapsed() && !isHorizontal()) {
+            <div class="flex flex-col gap-0.5 pl-6">
+                @for (child of item.children; track child.key) {
+                    <button
+                        type="button"
+                        [disabled]="child.disabled"
+                        [class]="child.classes"
+                        (click)="onChildClick(child)"
+                    >
+                        <span class="truncate">{{ child.label }}</span>
+                    </button>
+                }
+            </div>
+        }
+    }
+</nav>

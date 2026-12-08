@@ -1,0 +1,20 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/tooltip</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Tooltip</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            High-contrast floating text bubble triggered on hover or keyboard focus.
+        </p>
+    </header>
+
+    <docs-demo-card title="4 Placements" description="Hover or focus buttons to preview top, bottom, left, and right placements." [htmlCode]="code" defaultExpanded>
+        <div class="flex flex-wrap gap-3 py-4">
+            <pi-tooltip text="Tooltip on top" placement="top"><button pi-button size="sm" type="button">Top</button></pi-tooltip>
+            <pi-tooltip text="Tooltip on bottom" placement="bottom"><button pi-button size="sm" type="button">Bottom</button></pi-tooltip>
+            <pi-tooltip text="Tooltip on left" placement="left"><button pi-button size="sm" type="button">Left</button></pi-tooltip>
+            <pi-tooltip text="Tooltip on right" placement="right"><button pi-button size="sm" type="button">Right</button></pi-tooltip>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

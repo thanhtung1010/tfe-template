@@ -1,0 +1,49 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/tabs</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Tabs</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Switch between related views with line, card/pill, and vertical tab layouts.
+        </p>
+    </header>
+
+    <docs-demo-card title="Line Tabs" description="Underline active indicator with icons, badges, and disabled state." [htmlCode]="lineCode" defaultExpanded>
+        <pi-tabs [(activeKey)]="activeTab">
+            <pi-tab-pane key="overview" label="Overview" icon="layers">
+                <div class="rounded-pi-md bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">
+                    Overview panel content — active key: <span class="font-mono text-pi-text">{{ activeTab() }}</span>
+                </div>
+            </pi-tab-pane>
+            <pi-tab-pane key="members" label="Members" badge="12">
+                <div class="rounded-pi-md bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">
+                    12 active workspace members.
+                </div>
+            </pi-tab-pane>
+            <pi-tab-pane key="audit" label="Audit" disabled>Disabled content</pi-tab-pane>
+        </pi-tabs>
+    </docs-demo-card>
+
+    <docs-demo-card title="Card & Vertical Tabs" description="Contained pill track and vertical sidebar orientation." [htmlCode]="cardVerticalCode">
+        <div class="space-y-6">
+            <pi-tabs type="card">
+                <pi-tab-pane key="general" label="General">
+                    <div class="rounded-pi-md bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">General settings panel.</div>
+                </pi-tab-pane>
+                <pi-tab-pane key="billing" label="Billing">
+                    <div class="rounded-pi-md bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">Billing & invoices panel.</div>
+                </pi-tab-pane>
+            </pi-tabs>
+
+            <pi-tabs orientation="vertical">
+                <pi-tab-pane key="profile" label="Profile">
+                    <div class="rounded-pi-md border border-pi-border bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">Profile preferences.</div>
+                </pi-tab-pane>
+                <pi-tab-pane key="security" label="Security">
+                    <div class="rounded-pi-md border border-pi-border bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">Two-factor authentication settings.</div>
+                </pi-tab-pane>
+            </pi-tabs>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

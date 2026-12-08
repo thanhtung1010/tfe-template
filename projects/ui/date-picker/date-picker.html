@@ -1,0 +1,60 @@
+<button
+    #triggerRef
+    type="button"
+    [disabled]="isDisabled()"
+    [class]="triggerClasses()"
+    (click)="toggle()"
+>
+    <span [class]="displayText() ? 'truncate text-pi-text' : 'truncate text-pi-text-muted'">
+        {{ displayText() || placeholder() }}
+    </span>
+    <pi-svg-loader name="pi-calendar" [size]="15" class="shrink-0 text-pi-text-muted" />
+</button>
+
+@if (open()) {
+    <div
+        #panelRef
+        role="dialog"
+        class="fixed z-50 w-72 rounded-pi-xl border border-pi-border-strong bg-pi-surface p-3.5 shadow-xl"
+        [style.top.px]="coords().top"
+        [style.left.px]="coords().left"
+    >
+        <div class="mb-3 flex items-center justify-between">
+            <button
+                type="button"
+                aria-label="Previous month"
+                class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-secondary hover:bg-pi-surface-hover"
+                (click)="prevMonth()"
+            >
+                <pi-svg-loader name="pi-chevron-left" [size]="15" />
+            </button>
+            <span class="text-sm font-semibold text-pi-text">{{ monthLabel() }}</span>
+            <button
+                type="button"
+                aria-label="Next month"
+                class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-secondary hover:bg-pi-surface-hover"
+                (click)="nextMonth()"
+            >
+                <pi-svg-loader name="pi-chevron-right" [size]="15" />
+            </button>
+        </div>
+
+        <div class="mb-1 grid grid-cols-7 gap-1 text-center">
+            @for (day of weekdays; track day) {
+                <span class="text-[11px] font-semibold text-pi-text-muted">{{ day }}</span>
+            }
+        </div>
+
+        <div class="grid grid-cols-7 gap-1">
+            @for (cell of calendarCells(); track cell.key) {
+                @if (cell.day) {
+                    <button type="button" [class]="cell.classes" (click)="selectDay(cell.iso)">
+                        {{ cell.day }}
+                    </button>
+                } @else {
+                    <span class="h-8 w-8"></span>
+                }
+            }
+        </div>
+    </div>
+}

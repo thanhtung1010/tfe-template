@@ -1,0 +1,89 @@
+<div
+    #triggerRef
+    role="combobox"
+    [attr.aria-expanded]="open()"
+    tabindex="0"
+    [class]="triggerClasses()"
+    (click)="toggle()"
+    (keydown.enter)="toggle()"
+>
+    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+        @if (!hasValue()) {
+            <span class="truncate text-pi-text-muted">{{ placeholder() }}</span>
+        } @else if (multiple()) {
+            @for (item of selectedLabels(); track item.value) {
+                <span class="inline-flex h-6 items-center gap-1 rounded-pi-sm border border-pi-sweet-border bg-pi-sweet px-2 text-xs font-medium text-pi-on-sweet">
+                    <span>{{ item.label }}</span>
+                    <button
+                        type="button"
+                        aria-label="Remove"
+                        class="cursor-pointer hover:text-pi-primary"
+                        (click)="removeTag($event, item.value)"
+                    >
+                        <pi-svg-loader name="pi-close" [size]="11" />
+                    </button>
+                </span>
+            }
+        } @else {
+            <span class="truncate text-pi-text">{{ selectedLabels()[0]?.label }}</span>
+        }
+    </div>
+
+    <div class="flex shrink-0 items-center gap-1 text-pi-text-muted">
+        @if (clearable() && hasValue() && !isDisabled()) {
+            <button
+                type="button"
+                aria-label="Clear selection"
+                class="cursor-pointer rounded-pi-sm p-0.5 hover:bg-pi-surface-hover hover:text-pi-text"
+                (click)="clearAll($event)"
+            >
+                <pi-svg-loader name="pi-close" [size]="13" />
+            </button>
+        }
+        <pi-svg-loader name="pi-chevron-down" [size]="15" />
+    </div>
+</div>
+
+@if (open()) {
+    <div
+        #panelRef
+        role="listbox"
+        class="fixed z-50 rounded-pi-lg border border-pi-border-strong bg-pi-surface p-1.5 shadow-xl"
+        [style.top.px]="coords().top"
+        [style.left.px]="coords().left"
+        [style.min-width.px]="coords().width"
+    >
+        @if (searchable()) {
+            <div class="mb-1.5 flex h-8 items-center gap-2 rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-2.5">
+                <pi-svg-loader name="pi-search" [size]="14" class="shrink-0 text-pi-text-muted" />
+                <input
+                    type="text"
+                    placeholder="Search..."
+                    class="w-full bg-transparent text-xs text-pi-text placeholder:text-pi-text-muted outline-none"
+                    [value]="query()"
+                    (input)="onSearchInput($event)"
+                />
+            </div>
+        }
+
+        <div class="max-h-56 space-y-0.5 overflow-y-auto">
+            @for (opt of filteredOptions(); track opt.value) {
+                <button
+                    type="button"
+                    role="option"
+                    [attr.aria-selected]="opt.selected"
+                    [disabled]="opt.disabled"
+                    [class]="opt.classes"
+                    (click)="selectOption(opt)"
+                >
+                    <span class="truncate">{{ opt.label }}</span>
+                    @if (opt.selected) {
+                        <pi-svg-loader name="pi-check" [size]="14" class="shrink-0 text-pi-primary" />
+                    }
+                </button>
+            } @empty {
+                <div class="py-4 text-center text-xs text-pi-text-muted">No options found</div>
+            }
+        </div>
+    </div>
+}

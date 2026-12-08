@@ -1,0 +1,61 @@
+@if (open()) {
+    <div [class]="backdropClasses()">
+        <div
+            #panelRef
+            role="dialog"
+            aria-modal="true"
+            [attr.aria-label]="title() || 'Dialog'"
+            class="w-full overflow-hidden rounded-pi-xl border border-pi-border-strong bg-pi-surface shadow-xl"
+            [style.max-width]="width()"
+        >
+            <div class="flex items-center justify-between gap-3 border-b border-pi-border px-5 py-4">
+                <div class="flex min-w-0 items-center gap-2.5">
+                    @if (danger()) {
+                        <pi-svg-loader name="pi-warning-circle" [size]="18" class="shrink-0 text-pi-error" />
+                    }
+                    <h2 class="truncate text-base font-semibold text-pi-text">{{ title() }}</h2>
+                </div>
+                @if (closable()) {
+                    <button
+                        type="button"
+                        aria-label="Close modal"
+                        class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-pi-md text-pi-text-muted transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                        (click)="close()"
+                    >
+                        <pi-svg-loader name="pi-close" [size]="16" />
+                    </button>
+                }
+            </div>
+
+            <div class="px-5 py-4 text-sm leading-relaxed text-pi-text-secondary">
+                <ng-content />
+            </div>
+
+            @if (showFooter()) {
+                <div class="flex items-center justify-between gap-3 border-t border-pi-border bg-pi-bg-subtle px-5 py-3">
+                    <span class="text-xs text-pi-text-muted">{{ hint() }}</span>
+                    @if (hasCustomFooter()) {
+                        <ng-content select="[piModalFooter]" />
+                    } @else {
+                        <div class="flex items-center gap-2">
+                            <button
+                                type="button"
+                                class="inline-flex h-9 cursor-pointer items-center justify-center rounded-pi-md border border-pi-border-strong bg-pi-surface px-3.5 text-[13px] font-semibold text-pi-text transition-colors hover:bg-pi-surface-hover"
+                                (click)="close()"
+                            >
+                                {{ cancelText() }}
+                            </button>
+                            <button
+                                type="button"
+                                [class]="confirmBtnClasses()"
+                                (click)="onConfirm()"
+                            >
+                                {{ confirmText() }}
+                            </button>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+}

@@ -1,0 +1,21 @@
+<div class="space-y-6">
+    <pi-notification-container />
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/notification</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Notification</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Top-right rich alert cards with status icon, description, close button, and optional action.
+        </p>
+    </header>
+
+    <docs-demo-card title="Notification Cards" description="Trigger semantic top-right notification cards." [htmlCode]="code" defaultExpanded>
+        <div class="flex flex-wrap gap-2.5">
+            <button pi-button type="button" (click)="show('info')">Info</button>
+            <button pi-button variant="primary" type="button" (click)="show('success')">Success (with Action)</button>
+            <button pi-button type="button" (click)="show('warning')">Warning</button>
+            <button pi-button variant="primary" danger type="button" (click)="show('error')">Error</button>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

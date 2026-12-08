@@ -1,0 +1,22 @@
+<div class="space-y-6">
+    <pi-message-container />
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/message</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Message</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Global top-center floating toast service powered by Angular Signals.
+        </p>
+    </header>
+
+    <docs-demo-card title="Toast Variants" description="Trigger info, success, warning, error, and loading messages." [htmlCode]="code" defaultExpanded>
+        <div class="flex flex-wrap gap-2.5">
+            <button pi-button type="button" (click)="trigger('info')">Info</button>
+            <button pi-button variant="primary" type="button" (click)="trigger('success')">Success</button>
+            <button pi-button type="button" (click)="trigger('warning')">Warning</button>
+            <button pi-button variant="primary" danger type="button" (click)="trigger('error')">Error</button>
+            <button pi-button type="button" (click)="trigger('loading')">Loading</button>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

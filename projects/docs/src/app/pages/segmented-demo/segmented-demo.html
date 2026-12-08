@@ -1,0 +1,20 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/segmented</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Segmented</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Compact pill-track switcher in 32px, 36px, and 40px sizes with icon support.
+        </p>
+    </header>
+
+    <docs-demo-card title="Sizes & Disabled Option" description="Small (32px), Medium (36px), and Large (40px) segmented controls." [htmlCode]="basicCode" defaultExpanded>
+        <div class="flex flex-col items-start gap-4">
+            <pi-segmented [options]="periodOptions" [(value)]="period" size="sm" />
+            <pi-segmented [options]="periodOptions" [(value)]="period" size="md" />
+            <pi-segmented [options]="periodOptions" [(value)]="period" size="lg" />
+            <pi-segmented [options]="iconOptions" [(value)]="view" size="md" />
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

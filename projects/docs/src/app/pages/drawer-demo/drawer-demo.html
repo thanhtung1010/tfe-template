@@ -1,0 +1,30 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/drawer</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Drawer</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Left and right slide-over panels with header, scrollable body, and sticky footer slot.
+        </p>
+    </header>
+
+    <docs-demo-card title="Left & Right Drawers" description="Trigger slide-over panels from either edge." [htmlCode]="code" defaultExpanded>
+        <div class="flex flex-wrap gap-3">
+            <button pi-button variant="default" type="button" (click)="leftOpen.set(true)">Open Left Drawer</button>
+            <button pi-button variant="primary" type="button" (click)="rightOpen.set(true)">Open Right Drawer</button>
+        </div>
+
+        <pi-drawer [(open)]="leftOpen" title="Navigation Filters" placement="left">
+            <p>Filter projects by environment, owner, or deployment status.</p>
+        </pi-drawer>
+
+        <pi-drawer [(open)]="rightOpen" title="Inspect Deployment" placement="right">
+            <p>Deployment #412 succeeded in 18.4s on edge-us-west.</p>
+            <div piDrawerFooter class="flex justify-end gap-2">
+                <button pi-button type="button" (click)="rightOpen.set(false)">Cancel</button>
+                <button pi-button variant="primary" type="button" (click)="rightOpen.set(false)">Apply</button>
+            </div>
+        </pi-drawer>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

@@ -1,0 +1,20 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/dropdown</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Dropdown</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Floating action menu with icons, keyboard shortcut hints, dividers, disabled, and danger items.
+        </p>
+    </header>
+
+    <docs-demo-card title="Action Menu" description="Click trigger to open floating menu." [htmlCode]="code" defaultExpanded>
+        <div class="flex items-center gap-4">
+            <pi-dropdown [items]="items" (itemSelect)="lastSelected.set($event.label)">
+                <button pi-button type="button">Actions</button>
+            </pi-dropdown>
+            <span class="text-xs text-pi-text-muted">Selected: {{ lastSelected() }}</span>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

@@ -1,0 +1,33 @@
+<div [class]="rootClasses()">
+    <div
+        role="tablist"
+        [attr.aria-orientation]="orientation()"
+        [class]="tabListClasses()"
+    >
+        @for (item of tabItems(); track item.key) {
+            <button
+                type="button"
+                role="tab"
+                [id]="'pi-tab-' + item.key"
+                [attr.aria-selected]="item.selected"
+                [disabled]="item.disabled"
+                [class]="item.classes"
+                (click)="selectTab(item.key, item.disabled)"
+            >
+                @if (item.icon) {
+                    <pi-svg-loader [name]="item.icon" [size]="15" />
+                }
+                <span>{{ item.label }}</span>
+                @if (item.badge) {
+                    <span class="inline-flex h-5 items-center rounded-pi-sm border border-pi-sweet-border bg-pi-sweet px-1.5 text-[11px] font-semibold text-pi-on-sweet">
+                        {{ item.badge }}
+                    </span>
+                }
+            </button>
+        }
+    </div>
+
+    <div class="min-w-0 flex-1">
+        <ng-content />
+    </div>
+</div>

@@ -1,0 +1,15 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/timeline</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Timeline</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Vertical chronological feed with semantic status dots, timestamps, and custom icon nodes.
+        </p>
+    </header>
+
+    <docs-demo-card title="Semantic Timeline" description="Status dots and custom icon nodes." [htmlCode]="code" defaultExpanded>
+        <pi-timeline [items]="items" />
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

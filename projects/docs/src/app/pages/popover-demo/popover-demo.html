@@ -1,0 +1,22 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/popover</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Popover</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Floating card with title and body content anchored to a click trigger.
+        </p>
+    </header>
+
+    <docs-demo-card title="Top & Bottom Popovers" description="Click triggers to toggle floating cards." [htmlCode]="code" defaultExpanded>
+        <div class="flex flex-wrap gap-3">
+            <pi-popover title="Workspace Quota" content="You have used 82% of your monthly build minutes." placement="top">
+                <button pi-button type="button">Popover (Top)</button>
+            </pi-popover>
+            <pi-popover title="Keyboard Shortcuts" content="Press Cmd+K anywhere to open the command palette." placement="bottom">
+                <button pi-button variant="primary" type="button">Popover (Bottom)</button>
+            </pi-popover>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

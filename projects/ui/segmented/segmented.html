@@ -1,0 +1,20 @@
+<div role="radiogroup" [class]="trackClasses()">
+    @for (opt of renderedOptions(); track opt.value) {
+        <button
+            type="button"
+            role="radio"
+            [attr.aria-checked]="opt.selected"
+            [attr.aria-label]="opt.label || opt.value"
+            [disabled]="opt.isDisabled"
+            [class]="opt.classes"
+            (click)="selectOption(opt.value, opt.isDisabled)"
+        >
+            @if (opt.icon) {
+                <pi-svg-loader [name]="opt.icon" [size]="iconSize()" />
+            }
+            @if (opt.label) {
+                <span>{{ opt.label }}</span>
+            }
+        </button>
+    }
+</div>

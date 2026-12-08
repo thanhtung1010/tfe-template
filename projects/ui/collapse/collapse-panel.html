@@ -1,0 +1,26 @@
+<div [class]="panelClasses()">
+    <button
+        type="button"
+        [attr.aria-expanded]="isOpen()"
+        [disabled]="disabled()"
+        [class]="headerClasses()"
+        (click)="onToggle()"
+    >
+        <span class="flex min-w-0 items-center gap-2.5">
+            <pi-svg-loader [name]="chevronIcon()" [size]="15" class="shrink-0 text-pi-text-muted" />
+            <span class="truncate font-semibold">{{ header() }}</span>
+        </span>
+        @if (extra()) {
+            <span class="shrink-0 text-xs font-medium text-pi-text-muted">{{ extra() }}</span>
+        }
+    </button>
+
+    @if (isOpen()) {
+        <div
+            class="text-[13px] leading-relaxed text-pi-text-secondary"
+            [class]="isGhost() ? 'pb-3.5 pl-6 pr-1 pt-1' : 'border-t border-pi-border px-4 py-3.5'"
+        >
+            <ng-content />
+        </div>
+    }
+</div>
