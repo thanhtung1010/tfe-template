@@ -22,7 +22,21 @@
             "pi/input": ["./projects/ui/input/index.ts"],
             "pi/alert": ["./projects/ui/alert/index.ts"],
             "pi/typography": ["./projects/ui/typography/index.ts"],
-            "pi/float-button": ["./projects/ui/float-button/index.ts"]
+            "pi/float-button": ["./projects/ui/float-button/index.ts"],
+            "pi/divider": ["./projects/ui/divider/index.ts"],
+            "pi/flex": ["./projects/ui/flex/index.ts"],
+            "pi/grid": ["./projects/ui/grid/index.ts"],
+            "pi/layout": ["./projects/ui/layout/index.ts"],
+            "pi/space": ["./projects/ui/space/index.ts"],
+            "pi/splitter": ["./projects/ui/splitter/index.ts"],
+            "pi/avatar": ["./projects/ui/avatar/index.ts"],
+            "pi/badge": ["./projects/ui/badge/index.ts"],
+            "pi/tag": ["./projects/ui/tag/index.ts"],
+            "pi/empty": ["./projects/ui/empty/index.ts"],
+            "pi/spin": ["./projects/ui/spin/index.ts"],
+            "pi/skeleton": ["./projects/ui/skeleton/index.ts"],
+            "pi/progress": ["./projects/ui/progress/index.ts"],
+            "pi/result": ["./projects/ui/result/index.ts"]
         }
     },
     "angularCompilerOptions": {

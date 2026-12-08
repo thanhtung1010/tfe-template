@@ -1,0 +1,2365 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "progress-light",
+      "name": "Progress — Light",
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#F8F9FA",
+      "stroke": "#E5E7EB",
+      "strokeWidth": 1,
+      "cornerRadius": 14,
+      "layout": "vertical",
+      "padding": 40,
+      "gap": 24,
+      "children": [
+        {
+          "type": "frame",
+          "id": "progress-light-hdr-90",
+          "width": "fill_container",
+          "height": "fit_content",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "progress-light-hdr-top-91",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "progress-light-badge-92",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#F4EEFD",
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "progress-light-badge-tx-93",
+                      "content": "FEEDBACK · PI UI",
+                      "fill": "#6622CC",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-light-mode-pill-94",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#FFFFFF",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "progress-light-mode-tx-95",
+                      "content": "Light Mode",
+                      "fill": "#6B7280",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "progress-light-title-96",
+              "content": "Progress",
+              "fill": "#131A22",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "progress-light-sub-97",
+              "content": "Linear bars and circular rings for determinate task completion and status feedback.",
+              "fill": "#6B7280",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "400"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "progress-light-sec-98",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "progress-light-sec-hdr-99",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "progress-light-sec-title-100",
+                  "content": "Linear Bar — Statuses",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "progress-light-sec-desc-101",
+                  "content": "Semantic color mapping for default (primary), success, warning, and error.",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "progress-light-lin-statuses-1",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "progress-light-lin-row-2",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lin-meta-3",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "justifyContent": "space-between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-light-lin-name-4",
+                          "content": "default (primary)",
+                          "fill": "#4B5563",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-light-lin-pct-5",
+                          "content": "65%",
+                          "fill": "#131A22",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lin-track-6",
+                      "width": "fill_container",
+                      "height": 8,
+                      "fill": "#E5E7EB",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-light-lin-fill-7",
+                          "width": 494,
+                          "height": 8,
+                          "fill": "#6622CC",
+                          "cornerRadius": 999
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-light-lin-row-8",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lin-meta-9",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "justifyContent": "space-between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-light-lin-name-10",
+                          "content": "success",
+                          "fill": "#4B5563",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-light-lin-pct-11",
+                          "content": "100%",
+                          "fill": "#065F46",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lin-track-12",
+                      "width": "fill_container",
+                      "height": 8,
+                      "fill": "#E5E7EB",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-light-lin-fill-13",
+                          "width": 760,
+                          "height": 8,
+                          "fill": "#059669",
+                          "cornerRadius": 999
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-light-lin-row-14",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lin-meta-15",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "justifyContent": "space-between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-light-lin-name-16",
+                          "content": "warning",
+                          "fill": "#4B5563",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-light-lin-pct-17",
+                          "content": "75%",
+                          "fill": "#9A3412",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lin-track-18",
+                      "width": "fill_container",
+                      "height": 8,
+                      "fill": "#E5E7EB",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-light-lin-fill-19",
+                          "width": 570,
+                          "height": 8,
+                          "fill": "#EA580C",
+                          "cornerRadius": 999
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-light-lin-row-20",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lin-meta-21",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "justifyContent": "space-between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-light-lin-name-22",
+                          "content": "error",
+                          "fill": "#4B5563",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-light-lin-pct-23",
+                          "content": "40%",
+                          "fill": "#991B1B",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lin-track-24",
+                      "width": "fill_container",
+                      "height": 8,
+                      "fill": "#E5E7EB",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-light-lin-fill-25",
+                          "width": 304,
+                          "height": 8,
+                          "fill": "#DC2626",
+                          "cornerRadius": 999
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "progress-light-sec-102",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "progress-light-sec-hdr-103",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "progress-light-sec-title-104",
+                  "content": "Linear Bar — Track Heights & Label Placement",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "progress-light-sec-desc-105",
+                  "content": "Supports sm (4px), md (8px), and inside-label (20px) variants.",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "progress-light-lin-vars-26",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 18,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "progress-light-lv-sm-27",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lv-sm-lbl-w-28",
+                      "width": 160,
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-light-lv-sm-lbl-29",
+                          "content": "sm · 4px track",
+                          "fill": "#4B5563",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lv-sm-track-30",
+                      "width": "fill_container",
+                      "height": 4,
+                      "fill": "#E5E7EB",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-light-lv-sm-fill-31",
+                          "width": 480,
+                          "height": 4,
+                          "fill": "#6622CC",
+                          "cornerRadius": 999
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "progress-light-lv-sm-pct-32",
+                      "content": "58%",
+                      "fill": "#131A22",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-light-lv-md-33",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lv-md-lbl-w-34",
+                      "width": 160,
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-light-lv-md-lbl-35",
+                          "content": "md · 8px track",
+                          "fill": "#4B5563",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lv-md-track-36",
+                      "width": "fill_container",
+                      "height": 8,
+                      "fill": "#E5E7EB",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-light-lv-md-fill-37",
+                          "width": 600,
+                          "height": 8,
+                          "fill": "#6622CC",
+                          "cornerRadius": 999
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "progress-light-lv-md-pct-38",
+                      "content": "72%",
+                      "fill": "#131A22",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-light-lv-in-39",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lv-in-lbl-w-40",
+                      "width": 160,
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-light-lv-in-lbl-41",
+                          "content": "inside label · 20px",
+                          "fill": "#4B5563",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-light-lv-in-track-42",
+                      "width": "fill_container",
+                      "height": 20,
+                      "fill": "#E5E7EB",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-light-lv-in-fill-43",
+                          "width": 580,
+                          "height": 20,
+                          "fill": "#6622CC",
+                          "cornerRadius": 999,
+                          "layout": "horizontal",
+                          "padding": [
+                            0,
+                            10
+                          ],
+                          "justifyContent": "flex_end",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "progress-light-lv-in-pct-44",
+                              "content": "68%",
+                              "fill": "#FFFFFF",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "progress-light-sec-106",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "progress-light-sec-hdr-107",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "progress-light-sec-title-108",
+                  "content": "Circular Ring (64px & 96px)",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "progress-light-sec-desc-109",
+                  "content": "Compact sm (64px) and standard md (96px) rings with percentage or status icon.",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "progress-light-rings-grid-45",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "progress-light-rings-sm-row-46",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-light-ring-card-48",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#F3F4F6",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-light-ring-box-49",
+                          "width": 64,
+                          "height": 64,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "progress-light-ring-track-50",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "cornerRadius": 999,
+                              "stroke": "#E5E7EB",
+                              "strokeWidth": 5
+                            },
+                            {
+                              "type": "path",
+                              "id": "progress-light-ring-arc-51",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "d": "M 32 5 A 27 27 0 1 1 10.16 47.87",
+                              "stroke": "#6622CC",
+                              "strokeWidth": 5
+                            },
+                            {
+                              "type": "frame",
+                              "id": "progress-light-ring-center-52",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "progress-light-ring-pct-47",
+                                  "content": "65%",
+                                  "fill": "#131A22",
+                                  "fontFamily": "JetBrains Mono",
+                                  "fontSize": 13,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-light-ring-lbl-53",
+                          "content": "sm (64px) · default",
+                          "fill": "#4B5563",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-light-ring-card-55",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#F3F4F6",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-light-ring-box-56",
+                          "width": 64,
+                          "height": 64,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "progress-light-ring-track-57",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "cornerRadius": 999,
+                              "stroke": "#E5E7EB",
+                              "strokeWidth": 5
+                            },
+                            {
+                              "type": "path",
+                              "id": "progress-light-ring-arc-58",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "d": "M 32 5 A 27 27 0 1 1 31.95 5",
+                              "stroke": "#059669",
+                              "strokeWidth": 5
+                            },
+                            {
+                              "type": "frame",
+                              "id": "progress-light-ring-center-59",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "progress-light-ring-chk-54",
+                                  "d": "M 4 10 L 8.5 14.5 L 16 6",
+                                  "width": 20,
+                                  "height": 20,
+                                  "stroke": "#059669",
+                                  "strokeWidth": 2.5
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-light-ring-lbl-60",
+                          "content": "sm (64px) · success",
+                          "fill": "#4B5563",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-light-ring-card-62",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#F3F4F6",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-light-ring-box-63",
+                          "width": 64,
+                          "height": 64,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "progress-light-ring-track-64",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "cornerRadius": 999,
+                              "stroke": "#E5E7EB",
+                              "strokeWidth": 5
+                            },
+                            {
+                              "type": "path",
+                              "id": "progress-light-ring-arc-65",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "d": "M 32 5 A 27 27 0 0 1 47.87 53.84",
+                              "stroke": "#DC2626",
+                              "strokeWidth": 5
+                            },
+                            {
+                              "type": "frame",
+                              "id": "progress-light-ring-center-66",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "progress-light-ring-err-61",
+                                  "d": "M 5 5 L 15 15 M 15 5 L 5 15",
+                                  "width": 20,
+                                  "height": 20,
+                                  "stroke": "#DC2626",
+                                  "strokeWidth": 2.5
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-light-ring-lbl-67",
+                          "content": "sm (64px) · error",
+                          "fill": "#4B5563",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-light-rings-md-row-68",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-light-ring-card-70",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#F3F4F6",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-light-ring-box-71",
+                          "width": 96,
+                          "height": 96,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "progress-light-ring-track-72",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "cornerRadius": 999,
+                              "stroke": "#E5E7EB",
+                              "strokeWidth": 7
+                            },
+                            {
+                              "type": "path",
+                              "id": "progress-light-ring-arc-73",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "d": "M 48 7 A 41 41 0 1 1 14.83 72.1",
+                              "stroke": "#6622CC",
+                              "strokeWidth": 7
+                            },
+                            {
+                              "type": "frame",
+                              "id": "progress-light-ring-center-74",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "progress-light-ring-pct-69",
+                                  "content": "65%",
+                                  "fill": "#131A22",
+                                  "fontFamily": "JetBrains Mono",
+                                  "fontSize": 18,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-light-ring-lbl-75",
+                          "content": "md (96px) · default",
+                          "fill": "#4B5563",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-light-ring-card-77",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#F3F4F6",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-light-ring-box-78",
+                          "width": 96,
+                          "height": 96,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "progress-light-ring-track-79",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "cornerRadius": 999,
+                              "stroke": "#E5E7EB",
+                              "strokeWidth": 7
+                            },
+                            {
+                              "type": "path",
+                              "id": "progress-light-ring-arc-80",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "d": "M 48 7 A 41 41 0 1 1 47.93 7",
+                              "stroke": "#059669",
+                              "strokeWidth": 7
+                            },
+                            {
+                              "type": "frame",
+                              "id": "progress-light-ring-center-81",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "progress-light-ring-chk-76",
+                                  "d": "M 4 10 L 8.5 14.5 L 16 6",
+                                  "width": 20,
+                                  "height": 20,
+                                  "stroke": "#059669",
+                                  "strokeWidth": 2.5
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-light-ring-lbl-82",
+                          "content": "md (96px) · success",
+                          "fill": "#4B5563",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-light-ring-card-84",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#F3F4F6",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-light-ring-box-85",
+                          "width": 96,
+                          "height": 96,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "progress-light-ring-track-86",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "cornerRadius": 999,
+                              "stroke": "#E5E7EB",
+                              "strokeWidth": 7
+                            },
+                            {
+                              "type": "path",
+                              "id": "progress-light-ring-arc-87",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "d": "M 48 7 A 41 41 0 0 1 72.1 81.17",
+                              "stroke": "#DC2626",
+                              "strokeWidth": 7
+                            },
+                            {
+                              "type": "frame",
+                              "id": "progress-light-ring-center-88",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "progress-light-ring-err-83",
+                                  "d": "M 5 5 L 15 15 M 15 5 L 5 15",
+                                  "width": 20,
+                                  "height": 20,
+                                  "stroke": "#DC2626",
+                                  "strokeWidth": 2.5
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-light-ring-lbl-89",
+                          "content": "md (96px) · error",
+                          "fill": "#4B5563",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "progress-dark",
+      "name": "Progress — Dark",
+      "x": 1280,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#09090B",
+      "stroke": "#27272A",
+      "strokeWidth": 1,
+      "cornerRadius": 14,
+      "layout": "vertical",
+      "padding": 40,
+      "gap": 24,
+      "children": [
+        {
+          "type": "frame",
+          "id": "progress-dark-hdr-90",
+          "width": "fill_container",
+          "height": "fit_content",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "progress-dark-hdr-top-91",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "progress-dark-badge-92",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#21123B",
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "progress-dark-badge-tx-93",
+                      "content": "FEEDBACK · PI UI",
+                      "fill": "#7C3AED",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-dark-mode-pill-94",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#141418",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "progress-dark-mode-tx-95",
+                      "content": "Dark Mode",
+                      "fill": "#9CA3AF",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "progress-dark-title-96",
+              "content": "Progress",
+              "fill": "#F8F9FA",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "progress-dark-sub-97",
+              "content": "Linear bars and circular rings for determinate task completion and status feedback.",
+              "fill": "#9CA3AF",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "400"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "progress-dark-sec-98",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "progress-dark-sec-hdr-99",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "progress-dark-sec-title-100",
+                  "content": "Linear Bar — Statuses",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "progress-dark-sec-desc-101",
+                  "content": "Semantic color mapping for default (primary), success, warning, and error.",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "progress-dark-lin-statuses-1",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "progress-dark-lin-row-2",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lin-meta-3",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "justifyContent": "space-between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-dark-lin-name-4",
+                          "content": "default (primary)",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-dark-lin-pct-5",
+                          "content": "65%",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lin-track-6",
+                      "width": "fill_container",
+                      "height": 8,
+                      "fill": "#22222A",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-dark-lin-fill-7",
+                          "width": 494,
+                          "height": 8,
+                          "fill": "#7C3AED",
+                          "cornerRadius": 999
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-dark-lin-row-8",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lin-meta-9",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "justifyContent": "space-between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-dark-lin-name-10",
+                          "content": "success",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-dark-lin-pct-11",
+                          "content": "100%",
+                          "fill": "#6EE7B7",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lin-track-12",
+                      "width": "fill_container",
+                      "height": 8,
+                      "fill": "#22222A",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-dark-lin-fill-13",
+                          "width": 760,
+                          "height": 8,
+                          "fill": "#34D399",
+                          "cornerRadius": 999
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-dark-lin-row-14",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lin-meta-15",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "justifyContent": "space-between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-dark-lin-name-16",
+                          "content": "warning",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-dark-lin-pct-17",
+                          "content": "75%",
+                          "fill": "#FDBA74",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lin-track-18",
+                      "width": "fill_container",
+                      "height": 8,
+                      "fill": "#22222A",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-dark-lin-fill-19",
+                          "width": 570,
+                          "height": 8,
+                          "fill": "#FB923C",
+                          "cornerRadius": 999
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-dark-lin-row-20",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lin-meta-21",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "justifyContent": "space-between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-dark-lin-name-22",
+                          "content": "error",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-dark-lin-pct-23",
+                          "content": "40%",
+                          "fill": "#FCA5A5",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lin-track-24",
+                      "width": "fill_container",
+                      "height": 8,
+                      "fill": "#22222A",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-dark-lin-fill-25",
+                          "width": 304,
+                          "height": 8,
+                          "fill": "#F87171",
+                          "cornerRadius": 999
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "progress-dark-sec-102",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "progress-dark-sec-hdr-103",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "progress-dark-sec-title-104",
+                  "content": "Linear Bar — Track Heights & Label Placement",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "progress-dark-sec-desc-105",
+                  "content": "Supports sm (4px), md (8px), and inside-label (20px) variants.",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "progress-dark-lin-vars-26",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 18,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "progress-dark-lv-sm-27",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lv-sm-lbl-w-28",
+                      "width": 160,
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-dark-lv-sm-lbl-29",
+                          "content": "sm · 4px track",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lv-sm-track-30",
+                      "width": "fill_container",
+                      "height": 4,
+                      "fill": "#22222A",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-dark-lv-sm-fill-31",
+                          "width": 480,
+                          "height": 4,
+                          "fill": "#7C3AED",
+                          "cornerRadius": 999
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "progress-dark-lv-sm-pct-32",
+                      "content": "58%",
+                      "fill": "#F8F9FA",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-dark-lv-md-33",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lv-md-lbl-w-34",
+                      "width": 160,
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-dark-lv-md-lbl-35",
+                          "content": "md · 8px track",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lv-md-track-36",
+                      "width": "fill_container",
+                      "height": 8,
+                      "fill": "#22222A",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-dark-lv-md-fill-37",
+                          "width": 600,
+                          "height": 8,
+                          "fill": "#7C3AED",
+                          "cornerRadius": 999
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "progress-dark-lv-md-pct-38",
+                      "content": "72%",
+                      "fill": "#F8F9FA",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-dark-lv-in-39",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lv-in-lbl-w-40",
+                      "width": 160,
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "progress-dark-lv-in-lbl-41",
+                          "content": "inside label · 20px",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-lv-in-track-42",
+                      "width": "fill_container",
+                      "height": 20,
+                      "fill": "#22222A",
+                      "cornerRadius": 999,
+                      "clip": true,
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-dark-lv-in-fill-43",
+                          "width": 580,
+                          "height": 20,
+                          "fill": "#7C3AED",
+                          "cornerRadius": 999,
+                          "layout": "horizontal",
+                          "padding": [
+                            0,
+                            10
+                          ],
+                          "justifyContent": "flex_end",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "progress-dark-lv-in-pct-44",
+                              "content": "68%",
+                              "fill": "#FFFFFF",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "progress-dark-sec-106",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "progress-dark-sec-hdr-107",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "progress-dark-sec-title-108",
+                  "content": "Circular Ring (64px & 96px)",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "progress-dark-sec-desc-109",
+                  "content": "Compact sm (64px) and standard md (96px) rings with percentage or status icon.",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "progress-dark-rings-grid-45",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "progress-dark-rings-sm-row-46",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-ring-card-48",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#18181D",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-dark-ring-box-49",
+                          "width": 64,
+                          "height": 64,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "progress-dark-ring-track-50",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "cornerRadius": 999,
+                              "stroke": "#22222A",
+                              "strokeWidth": 5
+                            },
+                            {
+                              "type": "path",
+                              "id": "progress-dark-ring-arc-51",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "d": "M 32 5 A 27 27 0 1 1 10.16 47.87",
+                              "stroke": "#7C3AED",
+                              "strokeWidth": 5
+                            },
+                            {
+                              "type": "frame",
+                              "id": "progress-dark-ring-center-52",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "progress-dark-ring-pct-47",
+                                  "content": "65%",
+                                  "fill": "#F8F9FA",
+                                  "fontFamily": "JetBrains Mono",
+                                  "fontSize": 13,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-dark-ring-lbl-53",
+                          "content": "sm (64px) · default",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-ring-card-55",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#18181D",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-dark-ring-box-56",
+                          "width": 64,
+                          "height": 64,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "progress-dark-ring-track-57",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "cornerRadius": 999,
+                              "stroke": "#22222A",
+                              "strokeWidth": 5
+                            },
+                            {
+                              "type": "path",
+                              "id": "progress-dark-ring-arc-58",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "d": "M 32 5 A 27 27 0 1 1 31.95 5",
+                              "stroke": "#34D399",
+                              "strokeWidth": 5
+                            },
+                            {
+                              "type": "frame",
+                              "id": "progress-dark-ring-center-59",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "progress-dark-ring-chk-54",
+                                  "d": "M 4 10 L 8.5 14.5 L 16 6",
+                                  "width": 20,
+                                  "height": 20,
+                                  "stroke": "#34D399",
+                                  "strokeWidth": 2.5
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-dark-ring-lbl-60",
+                          "content": "sm (64px) · success",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-ring-card-62",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#18181D",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-dark-ring-box-63",
+                          "width": 64,
+                          "height": 64,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "progress-dark-ring-track-64",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "cornerRadius": 999,
+                              "stroke": "#22222A",
+                              "strokeWidth": 5
+                            },
+                            {
+                              "type": "path",
+                              "id": "progress-dark-ring-arc-65",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "d": "M 32 5 A 27 27 0 0 1 47.87 53.84",
+                              "stroke": "#F87171",
+                              "strokeWidth": 5
+                            },
+                            {
+                              "type": "frame",
+                              "id": "progress-dark-ring-center-66",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 64,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "progress-dark-ring-err-61",
+                                  "d": "M 5 5 L 15 15 M 15 5 L 5 15",
+                                  "width": 20,
+                                  "height": 20,
+                                  "stroke": "#F87171",
+                                  "strokeWidth": 2.5
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-dark-ring-lbl-67",
+                          "content": "sm (64px) · error",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "progress-dark-rings-md-row-68",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-ring-card-70",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#18181D",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-dark-ring-box-71",
+                          "width": 96,
+                          "height": 96,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "progress-dark-ring-track-72",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "cornerRadius": 999,
+                              "stroke": "#22222A",
+                              "strokeWidth": 7
+                            },
+                            {
+                              "type": "path",
+                              "id": "progress-dark-ring-arc-73",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "d": "M 48 7 A 41 41 0 1 1 14.83 72.1",
+                              "stroke": "#7C3AED",
+                              "strokeWidth": 7
+                            },
+                            {
+                              "type": "frame",
+                              "id": "progress-dark-ring-center-74",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "progress-dark-ring-pct-69",
+                                  "content": "65%",
+                                  "fill": "#F8F9FA",
+                                  "fontFamily": "JetBrains Mono",
+                                  "fontSize": 18,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-dark-ring-lbl-75",
+                          "content": "md (96px) · default",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-ring-card-77",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#18181D",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-dark-ring-box-78",
+                          "width": 96,
+                          "height": 96,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "progress-dark-ring-track-79",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "cornerRadius": 999,
+                              "stroke": "#22222A",
+                              "strokeWidth": 7
+                            },
+                            {
+                              "type": "path",
+                              "id": "progress-dark-ring-arc-80",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "d": "M 48 7 A 41 41 0 1 1 47.93 7",
+                              "stroke": "#34D399",
+                              "strokeWidth": 7
+                            },
+                            {
+                              "type": "frame",
+                              "id": "progress-dark-ring-center-81",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "progress-dark-ring-chk-76",
+                                  "d": "M 4 10 L 8.5 14.5 L 16 6",
+                                  "width": 20,
+                                  "height": 20,
+                                  "stroke": "#34D399",
+                                  "strokeWidth": 2.5
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-dark-ring-lbl-82",
+                          "content": "md (96px) · success",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "progress-dark-ring-card-84",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#18181D",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "progress-dark-ring-box-85",
+                          "width": 96,
+                          "height": 96,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "progress-dark-ring-track-86",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "cornerRadius": 999,
+                              "stroke": "#22222A",
+                              "strokeWidth": 7
+                            },
+                            {
+                              "type": "path",
+                              "id": "progress-dark-ring-arc-87",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "d": "M 48 7 A 41 41 0 0 1 72.1 81.17",
+                              "stroke": "#F87171",
+                              "strokeWidth": 7
+                            },
+                            {
+                              "type": "frame",
+                              "id": "progress-dark-ring-center-88",
+                              "x": 0,
+                              "y": 0,
+                              "width": 96,
+                              "height": 96,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "progress-dark-ring-err-83",
+                                  "d": "M 5 5 L 15 15 M 15 5 L 5 15",
+                                  "width": 20,
+                                  "height": 20,
+                                  "stroke": "#F87171",
+                                  "strokeWidth": 2.5
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "progress-dark-ring-lbl-89",
+                          "content": "md (96px) · error",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

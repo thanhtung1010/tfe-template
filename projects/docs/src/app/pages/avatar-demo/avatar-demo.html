@@ -1,0 +1,79 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/avatar</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Avatar</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            User and entity representations supporting images with automatic fallback, initials,
+            <code class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs text-pi-highlight">pi/svg-loader</code>
+            icons, and stacked groups.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Sizes & Shapes"
+        description="Four sizes (24px, 32px, 40px, 48px) in circle and square shapes."
+        [htmlCode]="sizesShapesHtml"
+        defaultExpanded
+    >
+        <div class="flex flex-wrap items-end gap-8">
+            <div class="flex items-end gap-4">
+                <pi-avatar size="sm" text="JD" tone="primary" />
+                <pi-avatar size="md" text="JD" tone="primary" />
+                <pi-avatar size="lg" text="JD" tone="primary" />
+                <pi-avatar size="xl" text="JD" tone="primary" />
+            </div>
+
+            <div class="h-10 w-px bg-pi-border"></div>
+
+            <div class="flex items-end gap-4">
+                <pi-avatar size="sm" shape="square" text="AK" tone="info" />
+                <pi-avatar size="md" shape="square" text="AK" tone="info" />
+                <pi-avatar size="lg" shape="square" text="AK" tone="info" />
+                <pi-avatar size="xl" shape="square" text="AK" tone="info" />
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Types & Fallback"
+        description="Initials, default user icon fallback, and automatic image error fallback."
+        [htmlCode]="typesHtml"
+    >
+        <div class="flex flex-wrap items-center gap-4">
+            <pi-avatar size="lg" text="MR" tone="primary" />
+            <pi-avatar size="lg" text="TS" tone="success" />
+            <pi-avatar size="lg" tone="default" />
+            <pi-avatar size="lg" shape="square" tone="warning" />
+            <pi-avatar size="lg" src="/invalid-avatar.png" text="FB" tone="info" alt="Fallback demo" />
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Avatar Group"
+        description="Overlapping avatar stack with surface ring and automatic +N overflow counter."
+        [htmlCode]="groupHtml"
+    >
+        <div class="flex flex-wrap items-center gap-8">
+            <pi-avatar-group [max]="3" size="md">
+                <pi-avatar text="JD" tone="primary" />
+                <pi-avatar text="AK" tone="info" />
+                <pi-avatar text="MR" tone="success" />
+                <pi-avatar text="TS" tone="warning" />
+                <pi-avatar text="LP" tone="error" />
+                <pi-avatar text="NW" />
+            </pi-avatar-group>
+
+            <pi-avatar-group [max]="4" size="lg">
+                <pi-avatar size="lg" text="MR" tone="primary" />
+                <pi-avatar size="lg" text="TS" tone="success" />
+                <pi-avatar size="lg" text="AK" tone="info" />
+                <pi-avatar size="lg" text="JD" tone="warning" />
+                <pi-avatar size="lg" text="LP" tone="error" />
+                <pi-avatar size="lg" text="NW" />
+                <pi-avatar size="lg" text="RB" />
+            </pi-avatar-group>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

@@ -1,0 +1,94 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/result</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Result</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Full-section feedback states for operation outcomes, warnings, and HTTP error pages.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Semantic Statuses"
+        description="Success, info, warning, and error states with semantic icon badges and action slots."
+        [htmlCode]="statusesHtml"
+        defaultExpanded
+    >
+        <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg-subtle">
+                <pi-result
+                    status="success"
+                    title="Payment Successful"
+                    subTitle="Order #48291 has been confirmed. Receipt sent."
+                >
+                    <button piResultExtra pi-button variant="primary" type="button">View Order</button>
+                    <button piResultExtra pi-button type="button">Back to Home</button>
+                </pi-result>
+            </div>
+
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg-subtle">
+                <pi-result
+                    status="info"
+                    title="Verification Pending"
+                    subTitle="Reviewing your documents. Usually takes 1–2 days."
+                >
+                    <button piResultExtra pi-button variant="primary" type="button">Check Status</button>
+                    <button piResultExtra pi-button type="button">Learn More</button>
+                </pi-result>
+            </div>
+
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg-subtle">
+                <pi-result
+                    status="warning"
+                    title="Storage Almost Full"
+                    subTitle="92% of workspace quota used. Free up space soon."
+                >
+                    <button piResultExtra pi-button variant="primary" type="button">Manage Storage</button>
+                    <button piResultExtra pi-button type="button">Dismiss</button>
+                </pi-result>
+            </div>
+
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg-subtle">
+                <pi-result
+                    status="error"
+                    title="Submission Failed"
+                    subTitle="Network timeout while saving. Please try again."
+                >
+                    <button piResultExtra pi-button variant="primary" type="button">Try Again</button>
+                    <button piResultExtra pi-button type="button">Cancel</button>
+                </pi-result>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="HTTP & Empty-Style States"
+        description="Built-in 404 and 403 status badges with lg (40px) action buttons."
+        [htmlCode]="httpHtml"
+    >
+        <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg-subtle">
+                <pi-result
+                    status="404"
+                    title="Page Not Found"
+                    subTitle="The requested page could not be found or was moved."
+                >
+                    <button piResultExtra pi-button variant="primary" size="lg" type="button">Go Home</button>
+                    <button piResultExtra pi-button size="lg" type="button">Report Issue</button>
+                </pi-result>
+            </div>
+
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg-subtle">
+                <pi-result
+                    status="403"
+                    title="Access Denied"
+                    subTitle="You do not have permission to view this resource."
+                >
+                    <button piResultExtra pi-button variant="primary" size="lg" type="button">Request Access</button>
+                    <button piResultExtra pi-button size="lg" type="button">Back to Home</button>
+                </pi-result>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

@@ -1,0 +1,26 @@
+@if (hasItems()) {
+    @for (item of items(); track item) {
+        <ng-container [ngTemplateOutlet]="item.templateRef" />
+        @if (!$last && hasSplit()) {
+            @if (splitTemplate(); as tpl) {
+                <span
+                    class="inline-flex shrink-0 items-center select-none text-pi-text-muted"
+                    aria-hidden="true"
+                >
+                    <ng-container [ngTemplateOutlet]="tpl" />
+                </span>
+            } @else if (isPipeSplit()) {
+                <span [class]="pipeSeparatorClasses()" aria-hidden="true"></span>
+            } @else if (splitText(); as text) {
+                <span
+                    class="inline-flex shrink-0 items-center select-none text-xs text-pi-text-muted"
+                    aria-hidden="true"
+                >
+                    {{ text }}
+                </span>
+            }
+        }
+    }
+} @else {
+    <ng-content />
+}

@@ -1,0 +1,23 @@
+@if (isStatusMode()) {
+    <span class="inline-flex items-center gap-2">
+        <span [class]="statusDotClasses()"></span>
+        @if (text(); as label) {
+            <span class="text-sm font-medium text-pi-text">{{ label }}</span>
+        }
+    </span>
+} @else if (standalone()) {
+    @if (dot()) {
+        <span class="inline-block size-2.5 rounded-full bg-pi-error"></span>
+    } @else if (shouldShowCount()) {
+        <span [class]="standalonePillClasses()">{{ displayCount() }}</span>
+    }
+} @else {
+    <span class="relative inline-flex shrink-0">
+        <ng-content />
+        @if (dot()) {
+            <span [class]="attachedDotClasses()" aria-label="Notification dot"></span>
+        } @else if (shouldShowCount()) {
+            <span [class]="attachedCountClasses()">{{ displayCount() }}</span>
+        }
+    </span>
+}

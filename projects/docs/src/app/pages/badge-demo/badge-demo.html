@@ -1,0 +1,62 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/badge</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Badge</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Notification counters, dot indicators, semantic status dots, and standalone pill counts.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Attached Count & Dot"
+        description="Numeric counts with overflow formatting (99+) and dot mode attached to avatars or icons."
+        [htmlCode]="attachedHtml"
+        defaultExpanded
+    >
+        <div class="flex flex-wrap items-center gap-8">
+            <pi-badge [count]="5">
+                <pi-avatar shape="square" size="lg" text="PI" />
+            </pi-badge>
+            <pi-badge [count]="24">
+                <pi-avatar shape="square" size="lg" text="PI" />
+            </pi-badge>
+            <pi-badge [count]="128" [overflowCount]="99">
+                <pi-avatar shape="square" size="lg" text="PI" />
+            </pi-badge>
+            <pi-badge [count]="0" showZero>
+                <pi-avatar shape="square" size="lg" text="0" />
+            </pi-badge>
+            <pi-badge dot>
+                <pi-avatar shape="square" size="lg" text="PI" />
+            </pi-badge>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Standalone Status Dots"
+        description="Semantic status indicators with optional descriptive labels."
+        [htmlCode]="statusHtml"
+    >
+        <div class="flex flex-wrap items-center gap-6">
+            <pi-badge status="default" text="Default" />
+            <pi-badge status="processing" text="Processing" />
+            <pi-badge status="success" text="Success" />
+            <pi-badge status="warning" text="Warning" />
+            <pi-badge status="error" text="Error" />
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Standalone Pill Counts"
+        description="Inline count pills in default, primary, and subtle variants."
+        [htmlCode]="standaloneHtml"
+    >
+        <div class="flex flex-wrap items-center gap-4">
+            <pi-badge standalone [count]="12" variant="default" />
+            <pi-badge standalone [count]="8" variant="primary" />
+            <pi-badge standalone [count]="120" [overflowCount]="99" variant="subtle" />
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

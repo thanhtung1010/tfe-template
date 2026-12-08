@@ -1,0 +1,19 @@
+@if (loading()) {
+    <div class="flex items-start gap-4" aria-busy="true" aria-live="polite">
+        @if (avatar()) {
+            <div [class]="avatarClasses()" aria-hidden="true"></div>
+        }
+
+        <div class="min-w-0 flex-1 space-y-3">
+            @if (title()) {
+                <div [class]="titleClasses()" aria-hidden="true"></div>
+            }
+
+            @for (row of rowItems(); track row.index) {
+                <div [class]="row.widthClass" aria-hidden="true"></div>
+            }
+        </div>
+    </div>
+} @else {
+    <ng-content />
+}

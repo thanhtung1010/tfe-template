@@ -1,0 +1,14 @@
+<span [class]="containerClasses()">
+    @if (showImage()) {
+        <img
+            [src]="src()"
+            [alt]="alt()"
+            class="size-full object-cover"
+            (error)="onImageError()"
+        />
+    } @else if (showText()) {
+        <span>{{ initials() }}</span>
+    } @else {
+        <pi-svg-loader [name]="resolvedIcon()" [size]="iconSize()" />
+    }
+</span>

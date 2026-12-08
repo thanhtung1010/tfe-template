@@ -1,0 +1,171 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/layout</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">
+            Layout
+        </h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Semantic page-structure containers (<code class="font-mono text-xs text-pi-highlight">Header</code>,
+            <code class="font-mono text-xs text-pi-highlight">Sider</code>,
+            <code class="font-mono text-xs text-pi-highlight">Content</code>,
+            <code class="font-mono text-xs text-pi-highlight">Footer</code>) for classic, collapsible,
+            and nested app shells.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Classic Compositions (Top-Only & Top-Side-Content)"
+        description="Compose Header, Sider, Content, and Footer into standard single-column or sidebar-assisted layouts."
+        [htmlCode]="classicHtml"
+        defaultExpanded
+    >
+        <div class="grid gap-4 md:grid-cols-2">
+            <div class="overflow-hidden rounded-pi-lg border border-pi-border bg-pi-surface">
+                <div class="flex h-9 items-center justify-between border-b border-pi-border bg-pi-bg-subtle px-3.5">
+                    <span class="text-xs font-semibold text-pi-text-secondary">Top-Only Structure</span>
+                    <span class="font-mono text-[10.5px] text-pi-text-muted">Header / Content / Footer</span>
+                </div>
+                <div class="h-[200px] p-3.5">
+                    <pi-layout class="h-full overflow-hidden rounded-pi-md border border-pi-border">
+                        <pi-header [height]="36" class="!bg-pi-primary !text-pi-primary-fg !border-none !px-3.5 text-xs font-semibold">
+                            Header
+                        </pi-header>
+                        <pi-content class="flex items-center justify-center text-xs font-medium text-pi-text-secondary">
+                            Content (flex: 1)
+                        </pi-content>
+                        <pi-footer class="!py-2 text-center text-[11px]">Footer</pi-footer>
+                    </pi-layout>
+                </div>
+            </div>
+
+            <div class="overflow-hidden rounded-pi-lg border border-pi-border bg-pi-surface">
+                <div class="flex h-9 items-center justify-between border-b border-pi-border bg-pi-bg-subtle px-3.5">
+                    <span class="text-xs font-semibold text-pi-text-secondary">Top-Side-Content</span>
+                    <span class="font-mono text-[10.5px] text-pi-text-muted">Header + Sider / Content</span>
+                </div>
+                <div class="h-[200px] p-3.5">
+                    <pi-layout class="h-full overflow-hidden rounded-pi-md border border-pi-border">
+                        <pi-header [height]="36" class="!bg-pi-primary !text-pi-primary-fg !border-none !px-3.5 text-xs font-semibold">
+                            Header
+                        </pi-header>
+                        <pi-layout>
+                            <pi-sider [width]="96" class="!bg-pi-sweet !border-pi-sweet-border">
+                                <div class="flex h-full items-center justify-center text-xs font-semibold text-pi-on-sweet">
+                                    Sider
+                                </div>
+                            </pi-sider>
+                            <pi-content class="flex items-center justify-center text-xs font-medium text-pi-text-secondary">
+                                Content
+                            </pi-content>
+                        </pi-layout>
+                        <pi-footer class="!py-2 text-center text-[11px]">Footer</pi-footer>
+                    </pi-layout>
+                </div>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Collapsible Left Sider"
+        description="Bind [(collapsed)] on pi-sider to transition smoothly between full navigation and a 64px icon rail."
+        [htmlCode]="collapsibleHtml"
+    >
+        <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-pi-sm border border-pi-border bg-pi-surface px-2.5 py-1 font-mono text-xs text-pi-text-muted">
+                    {{ siderStatusLabel() }}
+                </span>
+                <button pi-button type="button" size="sm" variant="default" (click)="onToggleSider()">
+                    {{ toggleButtonLabel() }}
+                </button>
+            </div>
+
+            <div class="h-[240px] overflow-hidden rounded-pi-lg border border-pi-border">
+                <pi-layout class="h-full">
+                    <pi-sider
+                        collapsible
+                        [(collapsed)]="siderCollapsed"
+                        [width]="200"
+                        [collapsedWidth]="64"
+                        class="!bg-pi-sweet !border-pi-sweet-border"
+                    >
+                        <div class="space-y-1 p-2.5">
+                            <div class="flex h-8 items-center gap-2.5 rounded-pi-sm bg-pi-primary px-2.5 text-xs font-semibold text-pi-primary-fg">
+                                <pi-svg-loader name="home" [size]="15" />
+                                @if (!siderCollapsed()) {
+                                    <span class="truncate">Dashboard</span>
+                                }
+                            </div>
+                            <div class="flex h-8 items-center gap-2.5 rounded-pi-sm px-2.5 text-xs font-medium text-pi-on-sweet">
+                                <pi-svg-loader name="layers" [size]="15" />
+                                @if (!siderCollapsed()) {
+                                    <span class="truncate">Modules</span>
+                                }
+                            </div>
+                            <div class="flex h-8 items-center gap-2.5 rounded-pi-sm px-2.5 text-xs font-medium text-pi-on-sweet">
+                                <pi-svg-loader name="settings" [size]="15" />
+                                @if (!siderCollapsed()) {
+                                    <span class="truncate">Settings</span>
+                                }
+                            </div>
+                        </div>
+                    </pi-sider>
+
+                    <pi-layout>
+                        <pi-header [height]="44" class="!px-4 text-xs font-semibold">
+                            App Header
+                        </pi-header>
+                        <pi-content class="flex items-center justify-center p-4 text-xs text-pi-text-secondary">
+                            Main Workspace (click the bottom sider button or top toggle)
+                        </pi-content>
+                        <pi-footer class="!py-2.5 text-center text-[11px]">Footer</pi-footer>
+                    </pi-layout>
+                </pi-layout>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Nested Layouts (Header + Left Sider + Inner Content & Right Inspector)"
+        description="Nest pi-layout containers to combine primary navigation with a contextual right-hand inspector."
+        [htmlCode]="nestedHtml"
+    >
+        <div class="h-[220px] overflow-hidden rounded-pi-lg border border-pi-border">
+            <pi-layout class="h-full">
+                <pi-header [height]="40" class="!bg-pi-primary !text-pi-primary-fg !border-none !px-4 justify-between text-xs font-semibold">
+                    <span>Outer pi-header</span>
+                    <span class="font-mono text-[11px] opacity-90">Projects · Deployments · Logs</span>
+                </pi-header>
+                <pi-layout>
+                    <pi-sider [width]="148" class="!bg-pi-sweet !border-pi-sweet-border">
+                        <div class="space-y-1.5 p-3">
+                            <div class="text-[11px] font-bold text-pi-on-sweet">Left Sider</div>
+                            <div class="rounded-pi-sm bg-pi-primary px-2 py-1 text-[11px] font-semibold text-pi-primary-fg">
+                                Overview
+                            </div>
+                            <div class="px-2 py-1 text-[11px] text-pi-on-sweet">Activity</div>
+                        </div>
+                    </pi-sider>
+                    <pi-layout>
+                        <pi-layout>
+                            <pi-content class="flex items-center justify-center p-4 text-xs font-medium text-pi-text-secondary">
+                                Nested pi-content
+                            </pi-content>
+                            <pi-sider [width]="156" class="!border-e-0 !border-s border-pi-border">
+                                <div class="space-y-2 p-3">
+                                    <div class="text-xs font-semibold text-pi-text">Right Sider</div>
+                                    <div class="text-[11px] text-pi-text-muted">Inspector panel</div>
+                                    <div class="h-2 w-full rounded-full bg-pi-bg-subtle"></div>
+                                    <div class="h-2 w-2/3 rounded-full bg-pi-bg-subtle"></div>
+                                </div>
+                            </pi-sider>
+                        </pi-layout>
+                        <pi-footer class="!py-2 text-center text-[11px]">Nested pi-footer</pi-footer>
+                    </pi-layout>
+                </pi-layout>
+            </pi-layout>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

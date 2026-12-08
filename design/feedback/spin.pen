@@ -1,0 +1,1601 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "spin-light",
+      "name": "Spin — Light",
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#F8F9FA",
+      "stroke": "#E5E7EB",
+      "strokeWidth": 1,
+      "cornerRadius": 14,
+      "layout": "vertical",
+      "padding": 40,
+      "gap": 24,
+      "children": [
+        {
+          "type": "frame",
+          "id": "spin-light-hdr-52",
+          "width": "fill_container",
+          "height": "fit_content",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "spin-light-hdr-top-53",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "spin-light-badge-54",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#F4EEFD",
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spin-light-badge-tx-55",
+                      "content": "FEEDBACK · PI UI",
+                      "fill": "#6622CC",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spin-light-mode-pill-56",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#FFFFFF",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spin-light-mode-tx-57",
+                      "content": "Light Mode",
+                      "fill": "#6B7280",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "spin-light-title-58",
+              "content": "Spin",
+              "fill": "#131A22",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "spin-light-sub-59",
+              "content": "Indeterminate loading indicator for inline actions, cards, and container overlays.",
+              "fill": "#6B7280",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "400"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "spin-light-sec-60",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "spin-light-sec-hdr-61",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "spin-light-sec-title-62",
+                  "content": "Sizes",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "spin-light-sec-desc-63",
+                  "content": "Three scale tokens aligned to the 4px grid: sm (16px), md (24px), lg (36px).",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "spin-light-sizes-row-1",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "gap": 20,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "spin-light-size-card-2",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#F3F4F6",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 24,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-light-spin-stage-3",
+                      "width": 48,
+                      "height": 48,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-light-spin-box-4",
+                          "width": 16,
+                          "height": 16,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "spin-light-spin-track-5",
+                              "x": 0,
+                              "y": 0,
+                              "width": 16,
+                              "height": 16,
+                              "cornerRadius": 999,
+                              "stroke": "#E5E7EB",
+                              "strokeWidth": 2
+                            },
+                            {
+                              "type": "path",
+                              "id": "spin-light-spin-arc-6",
+                              "x": 0,
+                              "y": 0,
+                              "width": 16,
+                              "height": 16,
+                              "d": "M 8 2 A 6 6 0 1 1 2.36 10.05",
+                              "stroke": "#6622CC",
+                              "strokeWidth": 2
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-light-sz-lbl-7",
+                      "content": "sm · 16px",
+                      "fill": "#131A22",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-light-sz-desc-8",
+                      "content": "Inline controls",
+                      "fill": "#6B7280",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "400"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spin-light-size-card-9",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#F3F4F6",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 24,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-light-spin-stage-10",
+                      "width": 48,
+                      "height": 48,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-light-spin-box-11",
+                          "width": 24,
+                          "height": 24,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "spin-light-spin-track-12",
+                              "x": 0,
+                              "y": 0,
+                              "width": 24,
+                              "height": 24,
+                              "cornerRadius": 999,
+                              "stroke": "#E5E7EB",
+                              "strokeWidth": 2.5
+                            },
+                            {
+                              "type": "path",
+                              "id": "spin-light-spin-arc-13",
+                              "x": 0,
+                              "y": 0,
+                              "width": 24,
+                              "height": 24,
+                              "d": "M 12 2.5 A 9.5 9.5 0 1 1 3.07 15.25",
+                              "stroke": "#6622CC",
+                              "strokeWidth": 2.5
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-light-sz-lbl-14",
+                      "content": "md · 24px",
+                      "fill": "#131A22",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-light-sz-desc-15",
+                      "content": "Default container",
+                      "fill": "#6B7280",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "400"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spin-light-size-card-16",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#F3F4F6",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 24,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-light-spin-stage-17",
+                      "width": 48,
+                      "height": 48,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-light-spin-box-18",
+                          "width": 36,
+                          "height": 36,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "spin-light-spin-track-19",
+                              "x": 0,
+                              "y": 0,
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 999,
+                              "stroke": "#E5E7EB",
+                              "strokeWidth": 3.5
+                            },
+                            {
+                              "type": "path",
+                              "id": "spin-light-spin-arc-20",
+                              "x": 0,
+                              "y": 0,
+                              "width": 36,
+                              "height": 36,
+                              "d": "M 18 3.5 A 14.5 14.5 0 1 1 4.37 22.96",
+                              "stroke": "#6622CC",
+                              "strokeWidth": 3.5
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-light-sz-lbl-21",
+                      "content": "lg · 36px",
+                      "fill": "#131A22",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-light-sz-desc-22",
+                      "content": "Page / overlay",
+                      "fill": "#6B7280",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "400"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "spin-light-sec-64",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "spin-light-sec-hdr-65",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "spin-light-sec-title-66",
+                  "content": "Standalone & Tip Label",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "spin-light-sec-desc-67",
+                  "content": "Use standalone for compact slots or pair with a concise tip label underneath.",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "spin-light-var-row-23",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "gap": 20,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "spin-light-var-standalone-24",
+                  "width": "fill_container",
+                  "height": 132,
+                  "fill": "#F3F4F6",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 24,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-light-spin-box-25",
+                      "width": 24,
+                      "height": 24,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-light-spin-track-26",
+                          "x": 0,
+                          "y": 0,
+                          "width": 24,
+                          "height": 24,
+                          "cornerRadius": 999,
+                          "stroke": "#E5E7EB",
+                          "strokeWidth": 2.5
+                        },
+                        {
+                          "type": "path",
+                          "id": "spin-light-spin-arc-27",
+                          "x": 0,
+                          "y": 0,
+                          "width": 24,
+                          "height": 24,
+                          "d": "M 12 2.5 A 9.5 9.5 0 1 1 3.07 15.25",
+                          "stroke": "#6622CC",
+                          "strokeWidth": 2.5
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-light-var-st-lbl-28",
+                      "content": "Standalone",
+                      "fill": "#6B7280",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spin-light-var-tip-29",
+                  "width": "fill_container",
+                  "height": 132,
+                  "fill": "#F3F4F6",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 24,
+                  "gap": 10,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-light-spin-box-30",
+                      "width": 24,
+                      "height": 24,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-light-spin-track-31",
+                          "x": 0,
+                          "y": 0,
+                          "width": 24,
+                          "height": 24,
+                          "cornerRadius": 999,
+                          "stroke": "#E5E7EB",
+                          "strokeWidth": 2.5
+                        },
+                        {
+                          "type": "path",
+                          "id": "spin-light-spin-arc-32",
+                          "x": 0,
+                          "y": 0,
+                          "width": 24,
+                          "height": 24,
+                          "d": "M 12 2.5 A 9.5 9.5 0 1 1 3.07 15.25",
+                          "stroke": "#6622CC",
+                          "strokeWidth": 2.5
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-light-var-tip-tx-33",
+                      "content": "Loading data...",
+                      "fill": "#4B5563",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spin-light-var-tip-lg-34",
+                  "width": "fill_container",
+                  "height": 132,
+                  "fill": "#F3F4F6",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 24,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-light-spin-box-35",
+                      "width": 36,
+                      "height": 36,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-light-spin-track-36",
+                          "x": 0,
+                          "y": 0,
+                          "width": 36,
+                          "height": 36,
+                          "cornerRadius": 999,
+                          "stroke": "#E5E7EB",
+                          "strokeWidth": 3.5
+                        },
+                        {
+                          "type": "path",
+                          "id": "spin-light-spin-arc-37",
+                          "x": 0,
+                          "y": 0,
+                          "width": 36,
+                          "height": 36,
+                          "d": "M 18 3.5 A 14.5 14.5 0 1 1 4.37 22.96",
+                          "stroke": "#6622CC",
+                          "strokeWidth": 3.5
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-light-var-tip-lg-tx-38",
+                      "content": "Syncing workspace...",
+                      "fill": "#4B5563",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "spin-light-sec-68",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "spin-light-sec-hdr-69",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "spin-light-sec-title-70",
+                  "content": "Container Overlay Mode",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "spin-light-sec-desc-71",
+                  "content": "Translucent backdrop over a sample card with centered lg spinner and tip.",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "spin-light-overlay-wrap-39",
+              "width": "fill_container",
+              "height": 220,
+              "fill": "#F3F4F6",
+              "stroke": "#E5E7EB",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "clip": true,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "spin-light-bg-content-40",
+                  "x": 24,
+                  "y": 24,
+                  "width": 1024,
+                  "height": 172,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spin-light-bg-title-41",
+                      "content": "Analytics Overview",
+                      "fill": "#131A22",
+                      "fontFamily": "Inter",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-light-bg-sub-42",
+                      "content": "Monthly active users and conversion metrics for Q4.",
+                      "fill": "#6B7280",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "400"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "spin-light-bg-bars-43",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": [
+                        8,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-light-bg-r1-44",
+                          "width": 420,
+                          "height": 14,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "spin-light-bg-r2-45",
+                          "width": 680,
+                          "height": 14,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "spin-light-bg-r3-46",
+                          "width": 540,
+                          "height": 14,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 6
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spin-light-overlay-backdrop-47",
+                  "x": 0,
+                  "y": 0,
+                  "width": 1072,
+                  "height": 220,
+                  "fill": "#FFFFFFD9",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-light-spin-box-48",
+                      "width": 36,
+                      "height": 36,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-light-spin-track-49",
+                          "x": 0,
+                          "y": 0,
+                          "width": 36,
+                          "height": 36,
+                          "cornerRadius": 999,
+                          "stroke": "#E5E7EB",
+                          "strokeWidth": 3.5
+                        },
+                        {
+                          "type": "path",
+                          "id": "spin-light-spin-arc-50",
+                          "x": 0,
+                          "y": 0,
+                          "width": 36,
+                          "height": 36,
+                          "d": "M 18 3.5 A 14.5 14.5 0 1 1 4.37 22.96",
+                          "stroke": "#6622CC",
+                          "strokeWidth": 3.5
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-light-overlay-tip-51",
+                      "content": "Loading content...",
+                      "fill": "#131A22",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "spin-dark",
+      "name": "Spin — Dark",
+      "x": 1280,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#09090B",
+      "stroke": "#27272A",
+      "strokeWidth": 1,
+      "cornerRadius": 14,
+      "layout": "vertical",
+      "padding": 40,
+      "gap": 24,
+      "children": [
+        {
+          "type": "frame",
+          "id": "spin-dark-hdr-52",
+          "width": "fill_container",
+          "height": "fit_content",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "spin-dark-hdr-top-53",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "spin-dark-badge-54",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#21123B",
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spin-dark-badge-tx-55",
+                      "content": "FEEDBACK · PI UI",
+                      "fill": "#7C3AED",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spin-dark-mode-pill-56",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#141418",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spin-dark-mode-tx-57",
+                      "content": "Dark Mode",
+                      "fill": "#9CA3AF",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "spin-dark-title-58",
+              "content": "Spin",
+              "fill": "#F8F9FA",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "spin-dark-sub-59",
+              "content": "Indeterminate loading indicator for inline actions, cards, and container overlays.",
+              "fill": "#9CA3AF",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "400"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "spin-dark-sec-60",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "spin-dark-sec-hdr-61",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "spin-dark-sec-title-62",
+                  "content": "Sizes",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "spin-dark-sec-desc-63",
+                  "content": "Three scale tokens aligned to the 4px grid: sm (16px), md (24px), lg (36px).",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "spin-dark-sizes-row-1",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "gap": 20,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "spin-dark-size-card-2",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#18181D",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 24,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-dark-spin-stage-3",
+                      "width": 48,
+                      "height": 48,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-dark-spin-box-4",
+                          "width": 16,
+                          "height": 16,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "spin-dark-spin-track-5",
+                              "x": 0,
+                              "y": 0,
+                              "width": 16,
+                              "height": 16,
+                              "cornerRadius": 999,
+                              "stroke": "#22222A",
+                              "strokeWidth": 2
+                            },
+                            {
+                              "type": "path",
+                              "id": "spin-dark-spin-arc-6",
+                              "x": 0,
+                              "y": 0,
+                              "width": 16,
+                              "height": 16,
+                              "d": "M 8 2 A 6 6 0 1 1 2.36 10.05",
+                              "stroke": "#7C3AED",
+                              "strokeWidth": 2
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-dark-sz-lbl-7",
+                      "content": "sm · 16px",
+                      "fill": "#F8F9FA",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-dark-sz-desc-8",
+                      "content": "Inline controls",
+                      "fill": "#9CA3AF",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "400"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spin-dark-size-card-9",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#18181D",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 24,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-dark-spin-stage-10",
+                      "width": 48,
+                      "height": 48,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-dark-spin-box-11",
+                          "width": 24,
+                          "height": 24,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "spin-dark-spin-track-12",
+                              "x": 0,
+                              "y": 0,
+                              "width": 24,
+                              "height": 24,
+                              "cornerRadius": 999,
+                              "stroke": "#22222A",
+                              "strokeWidth": 2.5
+                            },
+                            {
+                              "type": "path",
+                              "id": "spin-dark-spin-arc-13",
+                              "x": 0,
+                              "y": 0,
+                              "width": 24,
+                              "height": 24,
+                              "d": "M 12 2.5 A 9.5 9.5 0 1 1 3.07 15.25",
+                              "stroke": "#7C3AED",
+                              "strokeWidth": 2.5
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-dark-sz-lbl-14",
+                      "content": "md · 24px",
+                      "fill": "#F8F9FA",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-dark-sz-desc-15",
+                      "content": "Default container",
+                      "fill": "#9CA3AF",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "400"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spin-dark-size-card-16",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#18181D",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 24,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-dark-spin-stage-17",
+                      "width": 48,
+                      "height": 48,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-dark-spin-box-18",
+                          "width": 36,
+                          "height": 36,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "spin-dark-spin-track-19",
+                              "x": 0,
+                              "y": 0,
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 999,
+                              "stroke": "#22222A",
+                              "strokeWidth": 3.5
+                            },
+                            {
+                              "type": "path",
+                              "id": "spin-dark-spin-arc-20",
+                              "x": 0,
+                              "y": 0,
+                              "width": 36,
+                              "height": 36,
+                              "d": "M 18 3.5 A 14.5 14.5 0 1 1 4.37 22.96",
+                              "stroke": "#7C3AED",
+                              "strokeWidth": 3.5
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-dark-sz-lbl-21",
+                      "content": "lg · 36px",
+                      "fill": "#F8F9FA",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-dark-sz-desc-22",
+                      "content": "Page / overlay",
+                      "fill": "#9CA3AF",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "400"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "spin-dark-sec-64",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "spin-dark-sec-hdr-65",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "spin-dark-sec-title-66",
+                  "content": "Standalone & Tip Label",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "spin-dark-sec-desc-67",
+                  "content": "Use standalone for compact slots or pair with a concise tip label underneath.",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "spin-dark-var-row-23",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "gap": 20,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "spin-dark-var-standalone-24",
+                  "width": "fill_container",
+                  "height": 132,
+                  "fill": "#18181D",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 24,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-dark-spin-box-25",
+                      "width": 24,
+                      "height": 24,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-dark-spin-track-26",
+                          "x": 0,
+                          "y": 0,
+                          "width": 24,
+                          "height": 24,
+                          "cornerRadius": 999,
+                          "stroke": "#22222A",
+                          "strokeWidth": 2.5
+                        },
+                        {
+                          "type": "path",
+                          "id": "spin-dark-spin-arc-27",
+                          "x": 0,
+                          "y": 0,
+                          "width": 24,
+                          "height": 24,
+                          "d": "M 12 2.5 A 9.5 9.5 0 1 1 3.07 15.25",
+                          "stroke": "#7C3AED",
+                          "strokeWidth": 2.5
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-dark-var-st-lbl-28",
+                      "content": "Standalone",
+                      "fill": "#9CA3AF",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spin-dark-var-tip-29",
+                  "width": "fill_container",
+                  "height": 132,
+                  "fill": "#18181D",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 24,
+                  "gap": 10,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-dark-spin-box-30",
+                      "width": 24,
+                      "height": 24,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-dark-spin-track-31",
+                          "x": 0,
+                          "y": 0,
+                          "width": 24,
+                          "height": 24,
+                          "cornerRadius": 999,
+                          "stroke": "#22222A",
+                          "strokeWidth": 2.5
+                        },
+                        {
+                          "type": "path",
+                          "id": "spin-dark-spin-arc-32",
+                          "x": 0,
+                          "y": 0,
+                          "width": 24,
+                          "height": 24,
+                          "d": "M 12 2.5 A 9.5 9.5 0 1 1 3.07 15.25",
+                          "stroke": "#7C3AED",
+                          "strokeWidth": 2.5
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-dark-var-tip-tx-33",
+                      "content": "Loading data...",
+                      "fill": "#D1D5DB",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spin-dark-var-tip-lg-34",
+                  "width": "fill_container",
+                  "height": 132,
+                  "fill": "#18181D",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 24,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-dark-spin-box-35",
+                      "width": 36,
+                      "height": 36,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-dark-spin-track-36",
+                          "x": 0,
+                          "y": 0,
+                          "width": 36,
+                          "height": 36,
+                          "cornerRadius": 999,
+                          "stroke": "#22222A",
+                          "strokeWidth": 3.5
+                        },
+                        {
+                          "type": "path",
+                          "id": "spin-dark-spin-arc-37",
+                          "x": 0,
+                          "y": 0,
+                          "width": 36,
+                          "height": 36,
+                          "d": "M 18 3.5 A 14.5 14.5 0 1 1 4.37 22.96",
+                          "stroke": "#7C3AED",
+                          "strokeWidth": 3.5
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-dark-var-tip-lg-tx-38",
+                      "content": "Syncing workspace...",
+                      "fill": "#D1D5DB",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "spin-dark-sec-68",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "spin-dark-sec-hdr-69",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "spin-dark-sec-title-70",
+                  "content": "Container Overlay Mode",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "spin-dark-sec-desc-71",
+                  "content": "Translucent backdrop over a sample card with centered lg spinner and tip.",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "spin-dark-overlay-wrap-39",
+              "width": "fill_container",
+              "height": 220,
+              "fill": "#18181D",
+              "stroke": "#27272A",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "clip": true,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "spin-dark-bg-content-40",
+                  "x": 24,
+                  "y": 24,
+                  "width": 1024,
+                  "height": 172,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spin-dark-bg-title-41",
+                      "content": "Analytics Overview",
+                      "fill": "#F8F9FA",
+                      "fontFamily": "Inter",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-dark-bg-sub-42",
+                      "content": "Monthly active users and conversion metrics for Q4.",
+                      "fill": "#9CA3AF",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "400"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "spin-dark-bg-bars-43",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": [
+                        8,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-dark-bg-r1-44",
+                          "width": 420,
+                          "height": 14,
+                          "fill": "#22222A",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "spin-dark-bg-r2-45",
+                          "width": 680,
+                          "height": 14,
+                          "fill": "#22222A",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "spin-dark-bg-r3-46",
+                          "width": 540,
+                          "height": 14,
+                          "fill": "#22222A",
+                          "cornerRadius": 6
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spin-dark-overlay-backdrop-47",
+                  "x": 0,
+                  "y": 0,
+                  "width": 1072,
+                  "height": 220,
+                  "fill": "#09090BD9",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spin-dark-spin-box-48",
+                      "width": 36,
+                      "height": 36,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spin-dark-spin-track-49",
+                          "x": 0,
+                          "y": 0,
+                          "width": 36,
+                          "height": 36,
+                          "cornerRadius": 999,
+                          "stroke": "#22222A",
+                          "strokeWidth": 3.5
+                        },
+                        {
+                          "type": "path",
+                          "id": "spin-dark-spin-arc-50",
+                          "x": 0,
+                          "y": 0,
+                          "width": 36,
+                          "height": 36,
+                          "d": "M 18 3.5 A 14.5 14.5 0 1 1 4.37 22.96",
+                          "stroke": "#7C3AED",
+                          "strokeWidth": 3.5
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "spin-dark-overlay-tip-51",
+                      "content": "Loading content...",
+                      "fill": "#F8F9FA",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

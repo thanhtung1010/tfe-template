@@ -1,0 +1,75 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/spin</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Spin</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Indeterminate loading indicator for inline controls, tip states, and container overlays.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Sizes"
+        description="Three scale tokens aligned to the 4px grid: sm (16px), md (24px), and lg (36px)."
+        [htmlCode]="sizesHtml"
+        defaultExpanded
+    >
+        <div class="flex flex-wrap items-center gap-8">
+            <div class="flex flex-col items-center gap-2">
+                <pi-spin size="sm" />
+                <span class="font-mono text-xs text-pi-text-muted">sm · 16px</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+                <pi-spin size="md" />
+                <span class="font-mono text-xs text-pi-text-muted">md · 24px</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+                <pi-spin size="lg" />
+                <span class="font-mono text-xs text-pi-text-muted">lg · 36px</span>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="With Tip Label"
+        description="Pair the spinner with a concise status message underneath."
+        [htmlCode]="tipHtml"
+    >
+        <div class="flex flex-wrap items-center gap-10">
+            <pi-spin size="md" tip="Loading data..." />
+            <pi-spin size="lg" tip="Syncing workspace..." />
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Container Overlay Mode"
+        description="Wrap projected content with overlay and toggle [spinning] to show a translucent loading backdrop."
+        [htmlCode]="overlayHtml"
+    >
+        <div class="space-y-4">
+            <pi-spin
+                [spinning]="overlaySpinning()"
+                overlay
+                tip="Loading content..."
+                class="rounded-pi-lg"
+            >
+                <div class="rounded-pi-lg border border-pi-border bg-pi-bg-subtle p-6">
+                    <h3 class="text-base font-semibold text-pi-text">Analytics Overview</h3>
+                    <p class="mt-1 text-sm text-pi-text-muted">
+                        Monthly active users and conversion metrics for Q4.
+                    </p>
+                    <div class="mt-4 space-y-2.5">
+                        <div class="h-3.5 w-2/5 rounded-pi-sm bg-pi-bg-muted"></div>
+                        <div class="h-3.5 w-4/5 rounded-pi-sm bg-pi-bg-muted"></div>
+                        <div class="h-3.5 w-3/5 rounded-pi-sm bg-pi-bg-muted"></div>
+                    </div>
+                </div>
+            </pi-spin>
+
+            <button pi-button size="sm" type="button" (click)="toggleOverlay()">
+                {{ overlaySpinning() ? 'Stop Loading' : 'Start Loading' }}
+            </button>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

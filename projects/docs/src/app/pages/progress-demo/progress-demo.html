@@ -1,0 +1,59 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/progress</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Progress</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Linear bars and circular SVG rings for determinate task completion and semantic status feedback.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Linear Bar — Statuses"
+        description="Semantic color mapping for default, success, warning, and error states."
+        [htmlCode]="linearHtml"
+        defaultExpanded
+    >
+        <div class="space-y-4">
+            <pi-progress [percent]="65" />
+            <pi-progress [percent]="100" status="success" />
+            <pi-progress [percent]="75" status="warning" />
+            <pi-progress [percent]="40" status="error" />
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Track Heights & Inside Label"
+        description="Supports sm (4px), md (8px), and pill-style inside percentage labels."
+        [htmlCode]="sizesHtml"
+    >
+        <div class="space-y-4">
+            <pi-progress [percent]="58" size="sm" />
+            <pi-progress [percent]="72" size="md" />
+            <pi-progress [percent]="68" labelPosition="inside" />
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Circular Ring"
+        description="Compact sm (64px) and standard md (96px) rings with percentage or semantic icons."
+        [htmlCode]="circleHtml"
+    >
+        <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-6">
+                <pi-progress type="circle" size="sm" [percent]="65" />
+                <pi-progress type="circle" size="sm" [percent]="100" status="success" />
+                <pi-progress type="circle" size="sm" [percent]="40" status="error" />
+                <pi-progress type="circle" size="md" [percent]="dynamicPercent()" />
+                <pi-progress type="circle" size="md" [percent]="100" status="success" />
+                <pi-progress type="circle" size="md" [percent]="40" status="error" />
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button pi-button size="sm" type="button" (click)="adjustPercent(-10)">-10%</button>
+                <button pi-button size="sm" type="button" (click)="adjustPercent(10)">+10%</button>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

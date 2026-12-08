@@ -1,0 +1,25 @@
+@if (overlay()) {
+    <div [class]="spinning() ? 'pointer-events-none select-none opacity-60 transition-opacity duration-200' : 'transition-opacity duration-200'">
+        <ng-content />
+    </div>
+}
+
+@if (spinning()) {
+    <div
+        role="status"
+        aria-live="polite"
+        [attr.aria-busy]="spinning()"
+        [class]="indicatorClasses()"
+    >
+        <pi-svg-loader
+            name="pi-spinner"
+            [size]="spinnerSize()"
+            class="animate-spin text-pi-primary"
+        />
+        @if (hasTip()) {
+            <span class="text-[13px] font-medium text-pi-text-secondary">{{ tip() }}</span>
+        } @else {
+            <span class="sr-only">Loading</span>
+        }
+    </div>
+}

@@ -43,6 +43,44 @@ export const routes: Routes = [
             ),
     },
     {
+        path: 'components/divider',
+        title: 'Divider — Pi UI',
+        loadComponent: () =>
+            import('./pages/divider-demo/divider-demo').then((m) => m.DividerDemoPageComponent),
+    },
+    {
+        path: 'components/flex',
+        title: 'Flex — Pi UI',
+        loadComponent: () =>
+            import('./pages/flex-demo/flex-demo').then((m) => m.FlexDemoPageComponent),
+    },
+    {
+        path: 'components/grid',
+        title: 'Grid — Pi UI',
+        loadComponent: () =>
+            import('./pages/grid-demo/grid-demo').then((m) => m.GridDemoPageComponent),
+    },
+    {
+        path: 'components/layout',
+        title: 'Layout — Pi UI',
+        loadComponent: () =>
+            import('./pages/layout-demo/layout-demo').then((m) => m.LayoutDemoPageComponent),
+    },
+    {
+        path: 'components/space',
+        title: 'Space — Pi UI',
+        loadComponent: () =>
+            import('./pages/space-demo/space-demo').then((m) => m.SpaceDemoPageComponent),
+    },
+    {
+        path: 'components/splitter',
+        title: 'Splitter — Pi UI',
+        loadComponent: () =>
+            import('./pages/splitter-demo/splitter-demo').then(
+                (m) => m.SplitterDemoPageComponent
+            ),
+    },
+    {
         path: 'components/input',
         title: 'Input — Pi UI',
         loadComponent: () =>
@@ -53,6 +91,58 @@ export const routes: Routes = [
         title: 'Alert — Pi UI',
         loadComponent: () =>
             import('./pages/alert-demo/alert-demo').then((m) => m.AlertDemoPageComponent),
+    },
+    {
+        path: 'components/avatar',
+        title: 'Avatar — Pi UI',
+        loadComponent: () =>
+            import('./pages/avatar-demo/avatar-demo').then((m) => m.AvatarDemoPageComponent),
+    },
+    {
+        path: 'components/badge',
+        title: 'Badge — Pi UI',
+        loadComponent: () =>
+            import('./pages/badge-demo/badge-demo').then((m) => m.BadgeDemoPageComponent),
+    },
+    {
+        path: 'components/tag',
+        title: 'Tag — Pi UI',
+        loadComponent: () =>
+            import('./pages/tag-demo/tag-demo').then((m) => m.TagDemoPageComponent),
+    },
+    {
+        path: 'components/empty',
+        title: 'Empty — Pi UI',
+        loadComponent: () =>
+            import('./pages/empty-demo/empty-demo').then((m) => m.EmptyDemoPageComponent),
+    },
+    {
+        path: 'components/spin',
+        title: 'Spin — Pi UI',
+        loadComponent: () =>
+            import('./pages/spin-demo/spin-demo').then((m) => m.SpinDemoPageComponent),
+    },
+    {
+        path: 'components/skeleton',
+        title: 'Skeleton — Pi UI',
+        loadComponent: () =>
+            import('./pages/skeleton-demo/skeleton-demo').then(
+                (m) => m.SkeletonDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/progress',
+        title: 'Progress — Pi UI',
+        loadComponent: () =>
+            import('./pages/progress-demo/progress-demo').then(
+                (m) => m.ProgressDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/result',
+        title: 'Result — Pi UI',
+        loadComponent: () =>
+            import('./pages/result-demo/result-demo').then((m) => m.ResultDemoPageComponent),
     },
     {
         path: '**',

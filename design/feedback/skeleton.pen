@@ -1,0 +1,1871 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "skeleton-light",
+      "name": "Skeleton — Light",
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#F8F9FA",
+      "stroke": "#E5E7EB",
+      "strokeWidth": 1,
+      "cornerRadius": 14,
+      "layout": "vertical",
+      "padding": 40,
+      "gap": 24,
+      "children": [
+        {
+          "type": "frame",
+          "id": "skeleton-light-hdr-69",
+          "width": "fill_container",
+          "height": "fit_content",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "skeleton-light-hdr-top-70",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "skeleton-light-badge-71",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#F4EEFD",
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "skeleton-light-badge-tx-72",
+                      "content": "FEEDBACK · PI UI",
+                      "fill": "#6622CC",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "skeleton-light-mode-pill-73",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#FFFFFF",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "skeleton-light-mode-tx-74",
+                      "content": "Light Mode",
+                      "fill": "#6B7280",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "skeleton-light-title-75",
+              "content": "Skeleton",
+              "fill": "#131A22",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "skeleton-light-sub-76",
+              "content": "Low-fidelity content placeholders that mirror layout geometry while data loads.",
+              "fill": "#6B7280",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "400"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "skeleton-light-sec-77",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "skeleton-light-sec-hdr-78",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "skeleton-light-sec-title-79",
+                  "content": "Primitives",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "skeleton-light-sec-desc-80",
+                  "content": "Atomic placeholder shapes for text, avatars, media blocks, buttons, and inputs.",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "skeleton-light-prim-grid-1",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "skeleton-light-prim-row-1-2",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-prim-text-3",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#F3F4F6",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "skeleton-light-pt-lbl-4",
+                          "content": "Text Lines (Paragraph)",
+                          "fill": "#4B5563",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-sk-bar-5",
+                          "width": "fill_container",
+                          "height": 14,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-sk-bar-6",
+                          "width": "fill_container",
+                          "height": 14,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-sk-bar-7",
+                          "width": 220,
+                          "height": 14,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 6
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-prim-avatar-8",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#F3F4F6",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "skeleton-light-pa-lbl-9",
+                          "content": "Circular Avatar (32px / 40px / 48px)",
+                          "fill": "#4B5563",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-pa-row-10",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "horizontal",
+                          "gap": 16,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-11",
+                              "width": 32,
+                              "height": 32,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 999
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-12",
+                              "width": 40,
+                              "height": 40,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 999
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-13",
+                              "width": 48,
+                              "height": 48,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 999
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "skeleton-light-prim-row-2-14",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-prim-img-15",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#F3F4F6",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "skeleton-light-pi-lbl-16",
+                          "content": "Rounded Square & Image Block",
+                          "fill": "#4B5563",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-pi-row-17",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "horizontal",
+                          "gap": 16,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-18",
+                              "width": 72,
+                              "height": 72,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 10
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-19",
+                              "width": 180,
+                              "height": 72,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 10
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-prim-ctrl-20",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#F3F4F6",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "skeleton-light-pc-lbl-21",
+                          "content": "Button (36px / 40px) & Input (40px)",
+                          "fill": "#4B5563",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-pc-row-22",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "horizontal",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-23",
+                              "width": 100,
+                              "height": 36,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-24",
+                              "width": 120,
+                              "height": 40,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-pc-inp-25",
+                              "width": 200,
+                              "height": 40,
+                              "fill": "#E5E7EB",
+                              "stroke": "#D1D5DB",
+                              "strokeWidth": 1,
+                              "cornerRadius": 8
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "skeleton-light-sec-81",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "skeleton-light-sec-hdr-82",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "skeleton-light-sec-title-83",
+                  "content": "Composed Presets",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "skeleton-light-sec-desc-84",
+                  "content": "Commonly composed list-item and card skeletons.",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "skeleton-light-presets-row-53",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "skeleton-light-list-preset-26",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#F3F4F6",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 20,
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "skeleton-light-lp-lbl-27",
+                      "content": "List-Item Skeleton (Avatar + 2 Lines)",
+                      "fill": "#4B5563",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-lp-item-28",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#FFFFFF",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 8,
+                      "layout": "horizontal",
+                      "padding": 14,
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-sk-bar-29",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 999
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-lp-lines-30",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-31",
+                              "width": 180,
+                              "height": 14,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 6
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-32",
+                              "width": 280,
+                              "height": 12,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 6
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-lp-item-33",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#FFFFFF",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 8,
+                      "layout": "horizontal",
+                      "padding": 14,
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-sk-bar-34",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 999
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-lp-lines-35",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-36",
+                              "width": 180,
+                              "height": 14,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 6
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-37",
+                              "width": 280,
+                              "height": 12,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 6
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-lp-item-38",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#FFFFFF",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 8,
+                      "layout": "horizontal",
+                      "padding": 14,
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-sk-bar-39",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 999
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-lp-lines-40",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-41",
+                              "width": 180,
+                              "height": 14,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 6
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-42",
+                              "width": 280,
+                              "height": 12,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 6
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "skeleton-light-card-preset-43",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#F3F4F6",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 20,
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "skeleton-light-cp-lbl-44",
+                      "content": "Card Skeleton (Cover + Title + Lines)",
+                      "fill": "#4B5563",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-cp-card-45",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#FFFFFF",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 16,
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-sk-bar-46",
+                          "width": "fill_container",
+                          "height": 120,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 8
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-sk-bar-47",
+                          "width": 180,
+                          "height": 18,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-sk-bar-48",
+                          "width": "fill_container",
+                          "height": 12,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-sk-bar-49",
+                          "width": 200,
+                          "height": 12,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-cp-foot-50",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "horizontal",
+                          "justifyContent": "space-between",
+                          "alignItems": "center",
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-51",
+                              "width": 96,
+                              "height": 36,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-light-sk-bar-52",
+                              "width": 36,
+                              "height": 36,
+                              "fill": "#E5E7EB",
+                              "cornerRadius": 999
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "skeleton-light-sec-85",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "skeleton-light-sec-hdr-86",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "skeleton-light-sec-title-87",
+                  "content": "States (Static vs Active Shimmer)",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "skeleton-light-sec-desc-88",
+                  "content": "Toggle animated shimmer sweep via the active state.",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "skeleton-light-states-row-54",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "skeleton-light-st-static-55",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#F3F4F6",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 20,
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-st-s-hdr-56",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "justifyContent": "space-between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "skeleton-light-st-s-title-57",
+                          "content": "static",
+                          "fill": "#131A22",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "skeleton-light-st-s-tag-58",
+                          "content": "No animation",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-sk-bar-59",
+                      "width": "fill_container",
+                      "height": 16,
+                      "fill": "#E5E7EB",
+                      "cornerRadius": 6
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-sk-bar-60",
+                      "width": 280,
+                      "height": 14,
+                      "fill": "#E5E7EB",
+                      "cornerRadius": 6
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "skeleton-light-st-active-61",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#F3F4F6",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 20,
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-st-a-hdr-62",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "justifyContent": "space-between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "skeleton-light-st-a-title-63",
+                          "content": "active (shimmer)",
+                          "fill": "#6622CC",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "skeleton-light-st-a-tag-64",
+                          "content": "Gradient sweep",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-shimmer-1-65",
+                      "width": "fill_container",
+                      "height": 16,
+                      "fill": "#E5E7EB",
+                      "cornerRadius": 6,
+                      "clip": true,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-sh-band-1-66",
+                          "x": 120,
+                          "y": 0,
+                          "width": 140,
+                          "height": 16,
+                          "fill": "#F3F4F6"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-light-shimmer-2-67",
+                      "width": 280,
+                      "height": 14,
+                      "fill": "#E5E7EB",
+                      "cornerRadius": 6,
+                      "clip": true,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "skeleton-light-sh-band-2-68",
+                          "x": 80,
+                          "y": 0,
+                          "width": 110,
+                          "height": 14,
+                          "fill": "#F3F4F6"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "skeleton-dark",
+      "name": "Skeleton — Dark",
+      "x": 1280,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#09090B",
+      "stroke": "#27272A",
+      "strokeWidth": 1,
+      "cornerRadius": 14,
+      "layout": "vertical",
+      "padding": 40,
+      "gap": 24,
+      "children": [
+        {
+          "type": "frame",
+          "id": "skeleton-dark-hdr-69",
+          "width": "fill_container",
+          "height": "fit_content",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "skeleton-dark-hdr-top-70",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "skeleton-dark-badge-71",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#21123B",
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "skeleton-dark-badge-tx-72",
+                      "content": "FEEDBACK · PI UI",
+                      "fill": "#7C3AED",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "skeleton-dark-mode-pill-73",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#141418",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "skeleton-dark-mode-tx-74",
+                      "content": "Dark Mode",
+                      "fill": "#9CA3AF",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "skeleton-dark-title-75",
+              "content": "Skeleton",
+              "fill": "#F8F9FA",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "skeleton-dark-sub-76",
+              "content": "Low-fidelity content placeholders that mirror layout geometry while data loads.",
+              "fill": "#9CA3AF",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "400"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "skeleton-dark-sec-77",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "skeleton-dark-sec-hdr-78",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "skeleton-dark-sec-title-79",
+                  "content": "Primitives",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "skeleton-dark-sec-desc-80",
+                  "content": "Atomic placeholder shapes for text, avatars, media blocks, buttons, and inputs.",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "skeleton-dark-prim-grid-1",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "skeleton-dark-prim-row-1-2",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-prim-text-3",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#18181D",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "skeleton-dark-pt-lbl-4",
+                          "content": "Text Lines (Paragraph)",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-sk-bar-5",
+                          "width": "fill_container",
+                          "height": 14,
+                          "fill": "#22222A",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-sk-bar-6",
+                          "width": "fill_container",
+                          "height": 14,
+                          "fill": "#22222A",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-sk-bar-7",
+                          "width": 220,
+                          "height": 14,
+                          "fill": "#22222A",
+                          "cornerRadius": 6
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-prim-avatar-8",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#18181D",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "skeleton-dark-pa-lbl-9",
+                          "content": "Circular Avatar (32px / 40px / 48px)",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-pa-row-10",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "horizontal",
+                          "gap": 16,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-11",
+                              "width": 32,
+                              "height": 32,
+                              "fill": "#22222A",
+                              "cornerRadius": 999
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-12",
+                              "width": 40,
+                              "height": 40,
+                              "fill": "#22222A",
+                              "cornerRadius": 999
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-13",
+                              "width": 48,
+                              "height": 48,
+                              "fill": "#22222A",
+                              "cornerRadius": 999
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "skeleton-dark-prim-row-2-14",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-prim-img-15",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#18181D",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "skeleton-dark-pi-lbl-16",
+                          "content": "Rounded Square & Image Block",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-pi-row-17",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "horizontal",
+                          "gap": 16,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-18",
+                              "width": 72,
+                              "height": 72,
+                              "fill": "#22222A",
+                              "cornerRadius": 10
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-19",
+                              "width": 180,
+                              "height": 72,
+                              "fill": "#22222A",
+                              "cornerRadius": 10
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-prim-ctrl-20",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#18181D",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 20,
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "skeleton-dark-pc-lbl-21",
+                          "content": "Button (36px / 40px) & Input (40px)",
+                          "fill": "#D1D5DB",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-pc-row-22",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "horizontal",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-23",
+                              "width": 100,
+                              "height": 36,
+                              "fill": "#22222A",
+                              "cornerRadius": 8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-24",
+                              "width": 120,
+                              "height": 40,
+                              "fill": "#22222A",
+                              "cornerRadius": 8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-pc-inp-25",
+                              "width": 200,
+                              "height": 40,
+                              "fill": "#22222A",
+                              "stroke": "#374151",
+                              "strokeWidth": 1,
+                              "cornerRadius": 8
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "skeleton-dark-sec-81",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "skeleton-dark-sec-hdr-82",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "skeleton-dark-sec-title-83",
+                  "content": "Composed Presets",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "skeleton-dark-sec-desc-84",
+                  "content": "Commonly composed list-item and card skeletons.",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "skeleton-dark-presets-row-53",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "skeleton-dark-list-preset-26",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#18181D",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 20,
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "skeleton-dark-lp-lbl-27",
+                      "content": "List-Item Skeleton (Avatar + 2 Lines)",
+                      "fill": "#D1D5DB",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-lp-item-28",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#141418",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 8,
+                      "layout": "horizontal",
+                      "padding": 14,
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-sk-bar-29",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "#22222A",
+                          "cornerRadius": 999
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-lp-lines-30",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-31",
+                              "width": 180,
+                              "height": 14,
+                              "fill": "#22222A",
+                              "cornerRadius": 6
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-32",
+                              "width": 280,
+                              "height": 12,
+                              "fill": "#22222A",
+                              "cornerRadius": 6
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-lp-item-33",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#141418",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 8,
+                      "layout": "horizontal",
+                      "padding": 14,
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-sk-bar-34",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "#22222A",
+                          "cornerRadius": 999
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-lp-lines-35",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-36",
+                              "width": 180,
+                              "height": 14,
+                              "fill": "#22222A",
+                              "cornerRadius": 6
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-37",
+                              "width": 280,
+                              "height": 12,
+                              "fill": "#22222A",
+                              "cornerRadius": 6
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-lp-item-38",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#141418",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 8,
+                      "layout": "horizontal",
+                      "padding": 14,
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-sk-bar-39",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "#22222A",
+                          "cornerRadius": 999
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-lp-lines-40",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-41",
+                              "width": 180,
+                              "height": 14,
+                              "fill": "#22222A",
+                              "cornerRadius": 6
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-42",
+                              "width": 280,
+                              "height": 12,
+                              "fill": "#22222A",
+                              "cornerRadius": 6
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "skeleton-dark-card-preset-43",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#18181D",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 20,
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "skeleton-dark-cp-lbl-44",
+                      "content": "Card Skeleton (Cover + Title + Lines)",
+                      "fill": "#D1D5DB",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-cp-card-45",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "fill": "#141418",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "padding": 16,
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-sk-bar-46",
+                          "width": "fill_container",
+                          "height": 120,
+                          "fill": "#22222A",
+                          "cornerRadius": 8
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-sk-bar-47",
+                          "width": 180,
+                          "height": 18,
+                          "fill": "#22222A",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-sk-bar-48",
+                          "width": "fill_container",
+                          "height": 12,
+                          "fill": "#22222A",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-sk-bar-49",
+                          "width": 200,
+                          "height": 12,
+                          "fill": "#22222A",
+                          "cornerRadius": 6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-cp-foot-50",
+                          "width": "fill_container",
+                          "height": "fit_content",
+                          "layout": "horizontal",
+                          "justifyContent": "space-between",
+                          "alignItems": "center",
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-51",
+                              "width": 96,
+                              "height": 36,
+                              "fill": "#22222A",
+                              "cornerRadius": 8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "skeleton-dark-sk-bar-52",
+                              "width": 36,
+                              "height": 36,
+                              "fill": "#22222A",
+                              "cornerRadius": 999
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "skeleton-dark-sec-85",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "skeleton-dark-sec-hdr-86",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "skeleton-dark-sec-title-87",
+                  "content": "States (Static vs Active Shimmer)",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "skeleton-dark-sec-desc-88",
+                  "content": "Toggle animated shimmer sweep via the active state.",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "skeleton-dark-states-row-54",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "skeleton-dark-st-static-55",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#18181D",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 20,
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-st-s-hdr-56",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "justifyContent": "space-between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "skeleton-dark-st-s-title-57",
+                          "content": "static",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "skeleton-dark-st-s-tag-58",
+                          "content": "No animation",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-sk-bar-59",
+                      "width": "fill_container",
+                      "height": 16,
+                      "fill": "#22222A",
+                      "cornerRadius": 6
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-sk-bar-60",
+                      "width": 280,
+                      "height": 14,
+                      "fill": "#22222A",
+                      "cornerRadius": 6
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "skeleton-dark-st-active-61",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "fill": "#18181D",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": 20,
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-st-a-hdr-62",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "justifyContent": "space-between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "skeleton-dark-st-a-title-63",
+                          "content": "active (shimmer)",
+                          "fill": "#7C3AED",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "skeleton-dark-st-a-tag-64",
+                          "content": "Gradient sweep",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-shimmer-1-65",
+                      "width": "fill_container",
+                      "height": 16,
+                      "fill": "#22222A",
+                      "cornerRadius": 6,
+                      "clip": true,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-sh-band-1-66",
+                          "x": 120,
+                          "y": 0,
+                          "width": 140,
+                          "height": 16,
+                          "fill": "#282833"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "skeleton-dark-shimmer-2-67",
+                      "width": 280,
+                      "height": 14,
+                      "fill": "#22222A",
+                      "cornerRadius": 6,
+                      "clip": true,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "skeleton-dark-sh-band-2-68",
+                          "x": 80,
+                          "y": 0,
+                          "width": 110,
+                          "height": 14,
+                          "fill": "#282833"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
