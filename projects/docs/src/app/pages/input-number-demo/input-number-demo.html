@@ -1,0 +1,83 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/input-number</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">InputNumber</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Numeric input with stacked or split steppers, <code class="font-mono text-xs">ArrowUp</code>/<code class="font-mono text-xs">ArrowDown</code>
+            keyboard support, clamping on blur, and <code class="font-mono text-xs">ControlValueAccessor</code>.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Sizes (32px, 36px, 40px)"
+        description="Small (32px), Medium (36px), and Large (40px — standard input height)."
+        [htmlCode]="sizesHtml"
+    >
+        <div class="grid max-w-2xl items-end gap-4 sm:grid-cols-3">
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-muted">sm (32px)</div>
+                <pi-input-number size="sm" [value]="10" />
+            </div>
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-muted">md (36px)</div>
+                <pi-input-number size="md" [value]="25" />
+            </div>
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-muted">lg (40px)</div>
+                <pi-input-number size="lg" [value]="100" />
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Stepper Controls (Stacked &amp; Split)"
+        description="Choose between right-side stacked up/down steppers or a split - / value / + layout."
+        [htmlCode]="controlsHtml"
+    >
+        <div class="grid max-w-xl gap-6 sm:grid-cols-2">
+            <div class="space-y-2">
+                <pi-input-number controlsMode="stacked" [(value)]="stackedValue" [min]="0" [max]="100" />
+                <p class="text-xs text-pi-text-muted">
+                    Stacked value: <span class="font-mono text-pi-text">{{ stackedValue() }}</span>
+                </p>
+            </div>
+            <div class="space-y-2">
+                <pi-input-number controlsMode="split" [(value)]="splitValue" [min]="0" [max]="50" />
+                <p class="text-xs text-pi-text-muted">
+                    Split value: <span class="font-mono text-pi-text">{{ splitValue() }}</span>
+                </p>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="States &amp; Formatting"
+        description="Default, disabled, error status, and currency/percentage prefix &amp; suffix."
+        [htmlCode]="statesHtml"
+    >
+        <div class="grid max-w-3xl gap-4 sm:grid-cols-3">
+            <pi-input-number [value]="12" />
+            <pi-input-number [value]="12" disabled />
+            <pi-input-number [value]="999" status="error" />
+            <pi-input-number [(value)]="currencyValue" prefix="$" [precision]="2" [step]="10" />
+            <pi-input-number [(value)]="percentValue" suffix="%" [step]="0.5" [min]="0" [max]="100" />
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Reactive Forms Integration"
+        description="Clamps to [0, 100] on blur and syncs with FormControl."
+        [htmlCode]="formsHtml"
+    >
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="w-56">
+                <pi-input-number [formControl]="reactiveControl" [min]="0" [max]="100" />
+            </div>
+            <span class="text-xs text-pi-text-muted">
+                FormControl value: <span class="font-mono text-pi-text">{{ reactiveValue() }}</span>
+            </span>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

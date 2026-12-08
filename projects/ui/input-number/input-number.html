@@ -1,0 +1,89 @@
+<div [class]="wrapperClasses()">
+    @if (isSplit()) {
+        <button
+            type="button"
+            aria-label="Decrease value"
+            [disabled]="!canDecrement()"
+            [class]="splitBtnClasses()"
+            (click)="onStepDown()"
+        >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+        </button>
+        <span class="h-full w-px shrink-0 bg-pi-border"></span>
+    }
+
+    <div class="flex min-w-0 flex-1 items-center gap-1.5 px-3">
+        @if (prefix(); as pre) {
+            <span [class]="affixClasses()">{{ pre }}</span>
+        }
+        <input
+            type="text"
+            inputmode="decimal"
+            role="spinbutton"
+            [class]="inputClasses()"
+            [value]="displayValue()"
+            [placeholder]="placeholder()"
+            [disabled]="isDisabled()"
+            [readOnly]="readonly()"
+            [attr.id]="inputId() || null"
+            [attr.name]="name() || null"
+            [attr.aria-label]="ariaLabel() || null"
+            [attr.aria-valuemin]="min() ?? null"
+            [attr.aria-valuemax]="max() ?? null"
+            [attr.aria-valuenow]="value() ?? null"
+            [attr.aria-invalid]="ariaInvalid()"
+            (input)="onNativeInput($event)"
+            (focus)="onNativeFocus()"
+            (blur)="onNativeBlur()"
+            (keydown)="onKeyDown($event)"
+        />
+        @if (suffix(); as suf) {
+            <span [class]="affixClasses()">{{ suf }}</span>
+        }
+    </div>
+
+    @if (isSplit()) {
+        <span class="h-full w-px shrink-0 bg-pi-border"></span>
+        <button
+            type="button"
+            aria-label="Increase value"
+            [disabled]="!canIncrement()"
+            [class]="splitBtnClasses()"
+            (click)="onStepUp()"
+        >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+        </button>
+    } @else {
+        <span class="h-full w-px shrink-0 bg-pi-border"></span>
+        <div class="flex h-full flex-col">
+            <button
+                type="button"
+                aria-label="Increase value"
+                [disabled]="!canIncrement()"
+                [class]="stackedBtnClasses()"
+                (click)="onStepUp()"
+            >
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="18 15 12 9 6 15" />
+                </svg>
+            </button>
+            <span class="h-px w-full bg-pi-border"></span>
+            <button
+                type="button"
+                aria-label="Decrease value"
+                [disabled]="!canDecrement()"
+                [class]="stackedBtnClasses()"
+                (click)="onStepDown()"
+            >
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+            </button>
+        </div>
+    }
+</div>

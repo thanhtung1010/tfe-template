@@ -1,0 +1,103 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/checkbox</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Checkbox</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Binary and indeterminate selection controls with <code class="font-mono text-xs">model()</code>
+            signals, <code class="font-mono text-xs">ControlValueAccessor</code>, and
+            <code class="font-mono text-xs">PiCheckboxGroup</code> support.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="States"
+        description="Unchecked, checked, indeterminate, disabled, and error states."
+        [htmlCode]="statesHtml"
+    >
+        <div class="flex flex-wrap items-center gap-6">
+            <pi-checkbox [(checked)]="basicChecked">
+                Checked ({{ basicChecked() }})
+            </pi-checkbox>
+            <pi-checkbox>Unchecked</pi-checkbox>
+            <pi-checkbox [indeterminate]="true">Indeterminate</pi-checkbox>
+            <pi-checkbox disabled>Disabled</pi-checkbox>
+            <pi-checkbox disabled [checked]="true">Disabled checked</pi-checkbox>
+            <pi-checkbox status="error" description="Required to continue.">
+                I agree to the privacy policy
+            </pi-checkbox>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Sizes &amp; Helper Descriptions"
+        description="Small (16px) and Medium (20px) boxes with aligned labels and optional helper text."
+        [htmlCode]="sizesHtml"
+    >
+        <div class="grid gap-4 sm:grid-cols-2">
+            <pi-checkbox size="sm" [checked]="true" description="Get notified about product releases.">
+                Compact email updates (16px)
+            </pi-checkbox>
+            <pi-checkbox size="md" [checked]="true" description="Require a verification code on sign-in.">
+                Two-factor authentication (20px)
+            </pi-checkbox>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="CheckboxGroup &amp; Select All"
+        description="Horizontal/vertical group layouts and a Select All parent with indeterminate state."
+        [htmlCode]="selectAllHtml"
+    >
+        <div class="grid gap-8 md:grid-cols-2">
+            <div class="space-y-3">
+                <div class="text-xs font-semibold uppercase tracking-wider text-pi-text-muted">
+                    Horizontal Group
+                </div>
+                <pi-checkbox-group [(value)]="groupSelection">
+                    <pi-checkbox value="react">React</pi-checkbox>
+                    <pi-checkbox value="angular">Angular</pi-checkbox>
+                    <pi-checkbox value="vue">Vue</pi-checkbox>
+                    <pi-checkbox value="svelte">Svelte</pi-checkbox>
+                </pi-checkbox-group>
+                <p class="text-xs text-pi-text-muted">
+                    Selected: <span class="font-mono text-pi-text">{{ groupSelection().join(', ') || 'none' }}</span>
+                </p>
+            </div>
+
+            <div class="space-y-2.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-pi-text-muted">
+                    Select All (Indeterminate)
+                </div>
+                <pi-checkbox
+                    [checked]="allChecked()"
+                    [indeterminate]="isIndeterminate()"
+                    (checkedChange)="onToggleAll($event)"
+                >
+                    Select all notifications
+                </pi-checkbox>
+                <pi-checkbox-group class="pl-7" direction="vertical" size="sm" [(value)]="selectedItems">
+                    <pi-checkbox value="direct">Direct messages</pi-checkbox>
+                    <pi-checkbox value="mentions">Mentions &amp; replies</pi-checkbox>
+                    <pi-checkbox value="weekly">Weekly summary</pi-checkbox>
+                </pi-checkbox-group>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Reactive Forms Integration"
+        description="Binds directly to FormControl via ControlValueAccessor."
+        [htmlCode]="formsHtml"
+    >
+        <div class="flex items-center justify-between gap-4">
+            <pi-checkbox [formControl]="reactiveControl">
+                Enable release notifications
+            </pi-checkbox>
+            <span class="text-xs text-pi-text-muted">
+                FormControl value: <span class="font-mono text-pi-text">{{ reactiveValue() }}</span>
+            </span>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

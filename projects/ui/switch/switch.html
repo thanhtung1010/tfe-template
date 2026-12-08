@@ -1,0 +1,51 @@
+<label [class]="rootClasses()">
+    <button
+        type="button"
+        role="switch"
+        [attr.id]="inputId() || null"
+        [attr.aria-checked]="ariaChecked()"
+        [attr.aria-label]="ariaLabel() || null"
+        [disabled]="isDisabled()"
+        [class]="trackClasses()"
+        (click)="onToggle()"
+        (focus)="onFocus()"
+        (blur)="onBlur()"
+    >
+        @if (hasInnerLabels() && checked()) {
+            <span [class]="innerLabelClasses()">{{ innerText() }}</span>
+        }
+
+        <span [class]="thumbClasses()" aria-hidden="true">
+            @if (loading()) {
+                <svg [class]="spinnerClasses()" viewBox="0 0 24 24" fill="none">
+                    <circle
+                        class="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        stroke-width="3"
+                    />
+                    <path
+                        class="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                    />
+                </svg>
+            }
+        </span>
+
+        @if (hasInnerLabels() && !checked()) {
+            <span [class]="innerLabelClasses()">{{ innerText() }}</span>
+        }
+    </button>
+
+    <span class="flex flex-col gap-0.5 empty:hidden">
+        <span [class]="labelClasses()" class="empty:hidden">
+            <ng-content />
+        </span>
+        @if (description(); as desc) {
+            <span [class]="descriptionClasses()">{{ desc }}</span>
+        }
+    </span>
+</label>

@@ -87,6 +87,34 @@ export const routes: Routes = [
             import('./pages/input-demo/input-demo').then((m) => m.InputDemoPageComponent),
     },
     {
+        path: 'components/checkbox',
+        title: 'Checkbox — Pi UI',
+        loadComponent: () =>
+            import('./pages/checkbox-demo/checkbox-demo').then(
+                (m) => m.CheckboxDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/radio',
+        title: 'Radio — Pi UI',
+        loadComponent: () =>
+            import('./pages/radio-demo/radio-demo').then((m) => m.RadioDemoPageComponent),
+    },
+    {
+        path: 'components/switch',
+        title: 'Switch — Pi UI',
+        loadComponent: () =>
+            import('./pages/switch-demo/switch-demo').then((m) => m.SwitchDemoPageComponent),
+    },
+    {
+        path: 'components/input-number',
+        title: 'InputNumber — Pi UI',
+        loadComponent: () =>
+            import('./pages/input-number-demo/input-number-demo').then(
+                (m) => m.InputNumberDemoPageComponent
+            ),
+    },
+    {
         path: 'components/alert',
         title: 'Alert — Pi UI',
         loadComponent: () =>

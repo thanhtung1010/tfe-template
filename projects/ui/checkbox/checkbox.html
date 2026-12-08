@@ -1,0 +1,53 @@
+<label [class]="rootClasses()">
+    <input
+        type="checkbox"
+        class="sr-only"
+        [checked]="isChecked()"
+        [indeterminate]="indeterminate()"
+        [disabled]="isDisabled()"
+        [attr.id]="inputId() || null"
+        [attr.name]="name() || null"
+        [attr.aria-label]="ariaLabel() || null"
+        [attr.aria-checked]="ariaChecked()"
+        [attr.aria-invalid]="ariaInvalid()"
+        (change)="onNativeChange($event)"
+        (focus)="onNativeFocus()"
+        (blur)="onNativeBlur()"
+    />
+
+    <span [class]="boxClasses()" aria-hidden="true">
+        @if (indeterminate()) {
+            <svg
+                [class]="iconSizeClass()"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+            >
+                <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+        } @else if (showCheckIcon()) {
+            <svg
+                [class]="iconSizeClass()"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <polyline points="20 6 9 17 4 12" />
+            </svg>
+        }
+    </span>
+
+    <span class="flex flex-col gap-0.5">
+        <span [class]="labelClasses()">
+            <ng-content />
+        </span>
+        @if (description(); as desc) {
+            <span [class]="descriptionClasses()">{{ desc }}</span>
+        }
+    </span>
+</label>
