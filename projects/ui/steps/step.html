@@ -1,0 +1,71 @@
+@if (isVertical()) {
+    <div class="flex items-stretch gap-3">
+        <div class="flex flex-col items-center">
+            <button
+                type="button"
+                [disabled]="!isClickable()"
+                [class]="indicatorClasses()"
+                [attr.aria-current]="resolvedStatus() === 'process' ? 'step' : null"
+                (click)="onSelect()"
+            >
+                @if (icon(); as customIcon) {
+                    <pi-svg-loader [name]="customIcon" [size]="iconSize()" />
+                } @else if (showCheckIcon()) {
+                    <pi-svg-loader name="pi-check" [size]="iconSize()" />
+                } @else if (showErrorIcon()) {
+                    <pi-svg-loader name="pi-close" [size]="iconSize()" />
+                } @else {
+                    <span>{{ displayNumber() }}</span>
+                }
+            </button>
+
+            @if (!isLast()) {
+                <div [class]="verticalConnectorClasses()"></div>
+            }
+        </div>
+
+        <button
+            type="button"
+            [disabled]="!isClickable()"
+            [class]="isLast() ? 'flex-1 pb-0 pt-0.5 text-left' : 'flex-1 pb-5 pt-0.5 text-left'"
+            (click)="onSelect()"
+        >
+            <div [class]="titleClasses()">{{ title() }}</div>
+            @if (description(); as desc) {
+                <div [class]="descriptionClasses()" class="mt-0.5">{{ desc }}</div>
+            }
+            <div class="empty:hidden"><ng-content /></div>
+        </button>
+    </div>
+} @else {
+    <button
+        type="button"
+        [disabled]="!isClickable()"
+        [class]="triggerClasses()"
+        [attr.aria-current]="resolvedStatus() === 'process' ? 'step' : null"
+        (click)="onSelect()"
+    >
+        <span [class]="indicatorClasses()">
+            @if (icon(); as customIcon) {
+                <pi-svg-loader [name]="customIcon" [size]="iconSize()" />
+            } @else if (showCheckIcon()) {
+                <pi-svg-loader name="pi-check" [size]="iconSize()" />
+            } @else if (showErrorIcon()) {
+                <pi-svg-loader name="pi-close" [size]="iconSize()" />
+            } @else {
+                <span>{{ displayNumber() }}</span>
+            }
+        </span>
+
+        <span class="min-w-0">
+            <span class="block whitespace-nowrap" [class]="titleClasses()">{{ title() }}</span>
+            @if (description(); as desc) {
+                <span class="mt-0.5 block whitespace-nowrap" [class]="descriptionClasses()">{{ desc }}</span>
+            }
+        </span>
+    </button>
+
+    @if (!isLast()) {
+        <div [class]="horizontalConnectorClasses()"></div>
+    }
+}

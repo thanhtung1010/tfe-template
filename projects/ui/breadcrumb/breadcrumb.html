@@ -1,0 +1,44 @@
+<nav [attr.aria-label]="ariaLabel()" class="flex flex-wrap items-center gap-1.5">
+    @if (hasItems()) {
+        <ol class="flex flex-wrap items-center gap-1.5">
+            @for (entry of renderedEntries(); track entry.key; let isLast = $last) {
+                <li class="inline-flex items-center gap-1.5">
+                    @if (entry.kind === 'ellipsis') {
+                        <button
+                            type="button"
+                            aria-label="Show collapsed breadcrumb items"
+                            class="inline-flex h-6 w-7 cursor-pointer items-center justify-center rounded-pi-sm border border-pi-border bg-pi-bg-subtle text-pi-text-muted transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                            (click)="onExpandEllipsis()"
+                        >
+                            <pi-svg-loader name="pi-more-horizontal" [size]="14" />
+                        </button>
+                    } @else if (entry.item; as item) {
+                        <pi-breadcrumb-item
+                            [label]="item.label"
+                            [href]="item.href"
+                            [routerLink]="item.routerLink"
+                            [icon]="item.icon"
+                            [active]="entry.active ?? false"
+                            [disabled]="item.disabled ?? false"
+                            (itemClick)="onItemClick(item)"
+                        />
+                    }
+
+                    @if (!isLast) {
+                        <span aria-hidden="true" class="inline-flex items-center text-pi-text-disabled select-none">
+                            @if (isChevronSeparator()) {
+                                <pi-svg-loader name="pi-chevron-right" [size]="14" />
+                            } @else {
+                                <span class="text-sm leading-none">{{ separator() }}</span>
+                            }
+                        </span>
+                    }
+                </li>
+            }
+        </ol>
+    } @else {
+        <ol class="flex flex-wrap items-center gap-1.5">
+            <ng-content />
+        </ol>
+    }
+</nav>

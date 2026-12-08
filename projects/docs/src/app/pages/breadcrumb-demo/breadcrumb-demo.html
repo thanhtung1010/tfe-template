@@ -1,0 +1,64 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/breadcrumb</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Breadcrumb</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Hierarchical trail showing the current page location with slash/chevron separators, leading icons, and middle-ellipsis overflow.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Separators"
+        description="Default slash (/) and custom chevron (>) separators between hierarchy levels."
+        [htmlCode]="separatorsHtml"
+        defaultExpanded
+    >
+        <div class="space-y-4">
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg px-4 py-3">
+                <pi-breadcrumb [items]="basicItems" (itemClick)="onItemClick($event)" />
+            </div>
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg px-4 py-3">
+                <pi-breadcrumb [items]="chevronItems" separator="chevron" (itemClick)="onItemClick($event)" />
+            </div>
+            @if (lastClicked(); as clicked) {
+                <p class="text-xs text-pi-text-muted">Last clicked item: <span class="font-semibold text-pi-text">{{ clicked }}</span></p>
+            }
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Leading Icons & Declarative Items"
+        description="Attach leading icons per item via data-driven items or declarative <pi-breadcrumb-item> children."
+        [htmlCode]="iconsHtml"
+    >
+        <div class="space-y-4">
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg px-4 py-3">
+                <pi-breadcrumb [items]="iconItems" separator="chevron" />
+            </div>
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg px-4 py-3">
+                <pi-breadcrumb>
+                    <pi-breadcrumb-item label="Overview" icon="pi-home" routerLink="/overview" />
+                    <span aria-hidden="true" class="text-sm text-pi-text-disabled select-none">/</span>
+                    <pi-breadcrumb-item label="Breadcrumb" icon="pi-file-text" active />
+                </pi-breadcrumb>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Collapsed Overflow (Middle Ellipsis)"
+        description="Set maxItems to collapse deep paths into an interactive ellipsis button."
+        [htmlCode]="overflowHtml"
+    >
+        <div class="space-y-4">
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg px-4 py-3">
+                <pi-breadcrumb [items]="overflowItems" [maxItems]="3" />
+            </div>
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg px-4 py-3">
+                <pi-breadcrumb [items]="overflowItems" [maxItems]="3" separator="chevron" />
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

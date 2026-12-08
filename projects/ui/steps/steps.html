@@ -1,0 +1,17 @@
+<div [class]="containerClasses()" role="list">
+    @if (hasDataSteps()) {
+        @for (item of steps(); track $index; let isLast = $last) {
+            <pi-step
+                [title]="item.title"
+                [description]="item.description ?? ''"
+                [icon]="item.icon"
+                [status]="item.status"
+                [disabled]="item.disabled ?? false"
+                [stepIndex]="$index"
+                [lastStep]="isLast"
+            />
+        }
+    } @else {
+        <ng-content />
+    }
+</div>

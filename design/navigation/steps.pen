@@ -1,0 +1,2913 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "steps-light",
+      "name": "Steps — Light",
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#F8F9FA",
+      "layout": "vertical",
+      "padding": 40,
+      "gap": 24,
+      "children": [
+        {
+          "type": "frame",
+          "id": "steps-light-hdr-8",
+          "width": "fill_container",
+          "height": "fit_content",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "steps-light-hdr-top-5",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "steps-light-badge-2",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#F4EEFD",
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "steps-light-tx-1",
+                      "content": "NAVIGATION · PI UI",
+                      "fill": "#6622CC",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-mode-pill-4",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#FFFFFF",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "steps-light-tx-3",
+                      "content": "Light Mode",
+                      "fill": "#6B7280",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "steps-light-tx-6",
+              "content": "Steps",
+              "fill": "#131A22",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "steps-light-tx-7",
+              "content": "Multi-step progress indicator supporting finish, process, wait, and error states across horizontal and vertical layouts.",
+              "fill": "#6B7280",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "400"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "steps-light-sec-68",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 20,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "steps-light-sec-hdr-67",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "steps-light-tx-65",
+                  "content": "Horizontal Steps & Statuses (md)",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "steps-light-tx-66",
+                  "content": "Standard 32px indicators showing finish (check), process (active primary), wait (muted), and error states.",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "steps-light-h-steps-box-36",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "alignItems": "center",
+              "gap": 16,
+              "padding": [
+                16,
+                20
+              ],
+              "fill": "#F8F9FA",
+              "stroke": "#E5E7EB",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-step-14",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-step-dot-10",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#F4EEFD",
+                      "stroke": "#6622CC",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "steps-light-ico-9",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#6622CC"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-h-step-txt-13",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-11",
+                          "content": "Account",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-12",
+                          "content": "Credentials verified",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-conn-15",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#6622CC",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-step-21",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-step-dot-17",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#6622CC",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-16",
+                          "content": "2",
+                          "fill": "#FFFFFF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-h-step-txt-20",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-18",
+                          "content": "Workspace",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-19",
+                          "content": "Configure team settings",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-conn-22",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#E5E7EB",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-step-28",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-step-dot-24",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#F3F4F6",
+                      "stroke": "#D1D5DB",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-23",
+                          "content": "3",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-h-step-txt-27",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-25",
+                          "content": "Billing",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-26",
+                          "content": "Select a plan",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-conn-29",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#E5E7EB",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-step-35",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-step-dot-31",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#F3F4F6",
+                      "stroke": "#D1D5DB",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-30",
+                          "content": "4",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-h-step-txt-34",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-32",
+                          "content": "Launch",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-33",
+                          "content": "Review and deploy",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "steps-light-h-steps-box-64",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "alignItems": "center",
+              "gap": 16,
+              "padding": [
+                16,
+                20
+              ],
+              "fill": "#F8F9FA",
+              "stroke": "#E5E7EB",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-step-42",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-step-dot-38",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#F4EEFD",
+                      "stroke": "#6622CC",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "steps-light-ico-37",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#6622CC"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-h-step-txt-41",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-39",
+                          "content": "Upload",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-40",
+                          "content": "Archive received",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-conn-43",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#6622CC",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-step-49",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-step-dot-45",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#FEF2F2",
+                      "stroke": "#DC2626",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "steps-light-ico-44",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "#DC2626"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-h-step-txt-48",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-46",
+                          "content": "Validate",
+                          "fill": "#DC2626",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-47",
+                          "content": "Schema check failed",
+                          "fill": "#991B1B",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-conn-50",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#E5E7EB",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-step-56",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-step-dot-52",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#F3F4F6",
+                      "stroke": "#D1D5DB",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-51",
+                          "content": "3",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-h-step-txt-55",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-53",
+                          "content": "Build",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-54",
+                          "content": "Pending validation",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-conn-57",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#E5E7EB",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-step-63",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-step-dot-59",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#F3F4F6",
+                      "stroke": "#D1D5DB",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-58",
+                          "content": "4",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-h-step-txt-62",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-60",
+                          "content": "Publish",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-61",
+                          "content": "Waiting on build",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "steps-light-sec-96",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 20,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "steps-light-sec-hdr-95",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "steps-light-tx-93",
+                  "content": "Compact Size (sm)",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "steps-light-tx-94",
+                  "content": "Dense 24px step indicators for toolbars, modals, and narrow containers.",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "steps-light-h-steps-box-92",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "alignItems": "center",
+              "gap": 12,
+              "padding": [
+                16,
+                20
+              ],
+              "fill": "#F8F9FA",
+              "stroke": "#E5E7EB",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-step-73",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-step-dot-70",
+                      "width": 24,
+                      "height": 24,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#F4EEFD",
+                      "stroke": "#6622CC",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "steps-light-ico-69",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#6622CC"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-h-step-txt-72",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-71",
+                          "content": "Select Source",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-conn-74",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#6622CC",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-step-79",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-step-dot-76",
+                      "width": 24,
+                      "height": 24,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#F4EEFD",
+                      "stroke": "#6622CC",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "steps-light-ico-75",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#6622CC"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-h-step-txt-78",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-77",
+                          "content": "Map Fields",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-conn-80",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#6622CC",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-step-85",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-step-dot-82",
+                      "width": 24,
+                      "height": 24,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#6622CC",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-81",
+                          "content": "3",
+                          "fill": "#FFFFFF",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-h-step-txt-84",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-83",
+                          "content": "Import Data",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-conn-86",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#E5E7EB",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-h-step-91",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-step-dot-88",
+                      "width": 24,
+                      "height": 24,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#F3F4F6",
+                      "stroke": "#D1D5DB",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-87",
+                          "content": "4",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-h-step-txt-90",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-89",
+                          "content": "Complete",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "steps-light-sec-132",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 20,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "steps-light-sec-hdr-131",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "steps-light-tx-129",
+                  "content": "Vertical Steps",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "steps-light-tx-130",
+                  "content": "Vertical progression with connecting rails and multi-line descriptions.",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "steps-light-v-steps-box-128",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "padding": [
+                20,
+                24
+              ],
+              "fill": "#F8F9FA",
+              "stroke": "#E5E7EB",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "gap": 6,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "steps-light-v-step-104",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "stretch",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-v-rail-100",
+                      "width": 32,
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "steps-light-step-dot-98",
+                          "width": 32,
+                          "height": 32,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 999,
+                          "fill": "#F4EEFD",
+                          "stroke": "#6622CC",
+                          "strokeWidth": 1,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "steps-light-ico-97",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "check",
+                              "library": "lucide",
+                              "fill": "#6622CC"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "steps-light-v-conn-99",
+                          "width": 2,
+                          "height": 36,
+                          "fill": "#6622CC",
+                          "cornerRadius": 1,
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-v-body-103",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        4,
+                        0,
+                        16,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-101",
+                          "content": "Repository Connected",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-102",
+                          "content": "Linked to github.com/acme/tfe-template on main branch.",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-v-step-112",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "stretch",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-v-rail-108",
+                      "width": 32,
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "steps-light-step-dot-106",
+                          "width": 32,
+                          "height": 32,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 999,
+                          "fill": "#6622CC",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "steps-light-tx-105",
+                              "content": "2",
+                              "fill": "#FFFFFF",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "steps-light-v-conn-107",
+                          "width": 2,
+                          "height": 36,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 1,
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-v-body-111",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        4,
+                        0,
+                        16,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-109",
+                          "content": "Environment Variables",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-110",
+                          "content": "Add API keys and configure SSR runtime secrets.",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-v-step-120",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "stretch",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-v-rail-116",
+                      "width": 32,
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "steps-light-step-dot-114",
+                          "width": 32,
+                          "height": 32,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 999,
+                          "fill": "#FEF2F2",
+                          "stroke": "#DC2626",
+                          "strokeWidth": 1,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "steps-light-ico-113",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "x",
+                              "library": "lucide",
+                              "fill": "#DC2626"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "steps-light-v-conn-115",
+                          "width": 2,
+                          "height": 36,
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 1,
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-v-body-119",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        4,
+                        0,
+                        16,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-117",
+                          "content": "Domain Verification",
+                          "fill": "#DC2626",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-118",
+                          "content": "TXT record not found for docs.acme.dev. Retry DNS check.",
+                          "fill": "#991B1B",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-light-v-step-127",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "stretch",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-light-v-rail-123",
+                      "width": 32,
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "steps-light-step-dot-122",
+                          "width": 32,
+                          "height": 32,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 999,
+                          "fill": "#F3F4F6",
+                          "stroke": "#D1D5DB",
+                          "strokeWidth": 1,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "steps-light-tx-121",
+                              "content": "4",
+                              "fill": "#6B7280",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-light-v-body-126",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        4,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-124",
+                          "content": "Production Rollout",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-light-tx-125",
+                          "content": "Deploy SSR bundle and warm edge cache.",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "steps-dark",
+      "name": "Steps — Dark",
+      "x": 1280,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#09090B",
+      "layout": "vertical",
+      "padding": 40,
+      "gap": 24,
+      "children": [
+        {
+          "type": "frame",
+          "id": "steps-dark-hdr-8",
+          "width": "fill_container",
+          "height": "fit_content",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "steps-dark-hdr-top-5",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "steps-dark-badge-2",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#21123B",
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "steps-dark-tx-1",
+                      "content": "NAVIGATION · PI UI",
+                      "fill": "#C5A6F4",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-mode-pill-4",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#141418",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "steps-dark-tx-3",
+                      "content": "Dark Mode",
+                      "fill": "#9CA3AF",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "steps-dark-tx-6",
+              "content": "Steps",
+              "fill": "#F8F9FA",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "steps-dark-tx-7",
+              "content": "Multi-step progress indicator supporting finish, process, wait, and error states across horizontal and vertical layouts.",
+              "fill": "#9CA3AF",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "400"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "steps-dark-sec-68",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 20,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "steps-dark-sec-hdr-67",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "steps-dark-tx-65",
+                  "content": "Horizontal Steps & Statuses (md)",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "steps-dark-tx-66",
+                  "content": "Standard 32px indicators showing finish (check), process (active primary), wait (muted), and error states.",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "steps-dark-h-steps-box-36",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "alignItems": "center",
+              "gap": 16,
+              "padding": [
+                16,
+                20
+              ],
+              "fill": "#09090B",
+              "stroke": "#27272A",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-step-14",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-step-dot-10",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#21123B",
+                      "stroke": "#7C3AED",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "steps-dark-ico-9",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#7C3AED"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-h-step-txt-13",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-11",
+                          "content": "Account",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-12",
+                          "content": "Credentials verified",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-conn-15",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#7C3AED",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-step-21",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-step-dot-17",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#7C3AED",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-16",
+                          "content": "2",
+                          "fill": "#FFFFFF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-h-step-txt-20",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-18",
+                          "content": "Workspace",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-19",
+                          "content": "Configure team settings",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-conn-22",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#27272A",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-step-28",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-step-dot-24",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#18181D",
+                      "stroke": "#374151",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-23",
+                          "content": "3",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-h-step-txt-27",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-25",
+                          "content": "Billing",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-26",
+                          "content": "Select a plan",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-conn-29",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#27272A",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-step-35",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-step-dot-31",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#18181D",
+                      "stroke": "#374151",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-30",
+                          "content": "4",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-h-step-txt-34",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-32",
+                          "content": "Launch",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-33",
+                          "content": "Review and deploy",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "steps-dark-h-steps-box-64",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "alignItems": "center",
+              "gap": 16,
+              "padding": [
+                16,
+                20
+              ],
+              "fill": "#09090B",
+              "stroke": "#27272A",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-step-42",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-step-dot-38",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#21123B",
+                      "stroke": "#7C3AED",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "steps-dark-ico-37",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#7C3AED"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-h-step-txt-41",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-39",
+                          "content": "Upload",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-40",
+                          "content": "Archive received",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-conn-43",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#7C3AED",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-step-49",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-step-dot-45",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#2C1014",
+                      "stroke": "#F87171",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "steps-dark-ico-44",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "#F87171"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-h-step-txt-48",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-46",
+                          "content": "Validate",
+                          "fill": "#F87171",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-47",
+                          "content": "Schema check failed",
+                          "fill": "#FCA5A5",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-conn-50",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#27272A",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-step-56",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-step-dot-52",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#18181D",
+                      "stroke": "#374151",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-51",
+                          "content": "3",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-h-step-txt-55",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-53",
+                          "content": "Build",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-54",
+                          "content": "Pending validation",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-conn-57",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#27272A",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-step-63",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-step-dot-59",
+                      "width": 32,
+                      "height": 32,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#18181D",
+                      "stroke": "#374151",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-58",
+                          "content": "4",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-h-step-txt-62",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-60",
+                          "content": "Publish",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-61",
+                          "content": "Waiting on build",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "steps-dark-sec-96",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 20,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "steps-dark-sec-hdr-95",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "steps-dark-tx-93",
+                  "content": "Compact Size (sm)",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "steps-dark-tx-94",
+                  "content": "Dense 24px step indicators for toolbars, modals, and narrow containers.",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "steps-dark-h-steps-box-92",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "alignItems": "center",
+              "gap": 12,
+              "padding": [
+                16,
+                20
+              ],
+              "fill": "#09090B",
+              "stroke": "#27272A",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-step-73",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-step-dot-70",
+                      "width": 24,
+                      "height": 24,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#21123B",
+                      "stroke": "#7C3AED",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "steps-dark-ico-69",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#7C3AED"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-h-step-txt-72",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-71",
+                          "content": "Select Source",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-conn-74",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#7C3AED",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-step-79",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-step-dot-76",
+                      "width": 24,
+                      "height": 24,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#21123B",
+                      "stroke": "#7C3AED",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "steps-dark-ico-75",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#7C3AED"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-h-step-txt-78",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-77",
+                          "content": "Map Fields",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-conn-80",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#7C3AED",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-step-85",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-step-dot-82",
+                      "width": 24,
+                      "height": 24,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#7C3AED",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-81",
+                          "content": "3",
+                          "fill": "#FFFFFF",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-h-step-txt-84",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-83",
+                          "content": "Import Data",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-conn-86",
+                  "width": "fill_container",
+                  "height": 2,
+                  "fill": "#27272A",
+                  "cornerRadius": 1,
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-h-step-91",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-step-dot-88",
+                      "width": 24,
+                      "height": 24,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 999,
+                      "fill": "#18181D",
+                      "stroke": "#374151",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-87",
+                          "content": "4",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-h-step-txt-90",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-89",
+                          "content": "Complete",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "steps-dark-sec-132",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 20,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "steps-dark-sec-hdr-131",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "steps-dark-tx-129",
+                  "content": "Vertical Steps",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "steps-dark-tx-130",
+                  "content": "Vertical progression with connecting rails and multi-line descriptions.",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "steps-dark-v-steps-box-128",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "padding": [
+                20,
+                24
+              ],
+              "fill": "#09090B",
+              "stroke": "#27272A",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "gap": 6,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "steps-dark-v-step-104",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "stretch",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-v-rail-100",
+                      "width": 32,
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "steps-dark-step-dot-98",
+                          "width": 32,
+                          "height": 32,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 999,
+                          "fill": "#21123B",
+                          "stroke": "#7C3AED",
+                          "strokeWidth": 1,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "steps-dark-ico-97",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "check",
+                              "library": "lucide",
+                              "fill": "#7C3AED"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "steps-dark-v-conn-99",
+                          "width": 2,
+                          "height": 36,
+                          "fill": "#7C3AED",
+                          "cornerRadius": 1,
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-v-body-103",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        4,
+                        0,
+                        16,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-101",
+                          "content": "Repository Connected",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-102",
+                          "content": "Linked to github.com/acme/tfe-template on main branch.",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-v-step-112",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "stretch",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-v-rail-108",
+                      "width": 32,
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "steps-dark-step-dot-106",
+                          "width": 32,
+                          "height": 32,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 999,
+                          "fill": "#7C3AED",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "steps-dark-tx-105",
+                              "content": "2",
+                              "fill": "#FFFFFF",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "steps-dark-v-conn-107",
+                          "width": 2,
+                          "height": 36,
+                          "fill": "#27272A",
+                          "cornerRadius": 1,
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-v-body-111",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        4,
+                        0,
+                        16,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-109",
+                          "content": "Environment Variables",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-110",
+                          "content": "Add API keys and configure SSR runtime secrets.",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-v-step-120",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "stretch",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-v-rail-116",
+                      "width": 32,
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "steps-dark-step-dot-114",
+                          "width": 32,
+                          "height": 32,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 999,
+                          "fill": "#2C1014",
+                          "stroke": "#F87171",
+                          "strokeWidth": 1,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "steps-dark-ico-113",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "x",
+                              "library": "lucide",
+                              "fill": "#F87171"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "steps-dark-v-conn-115",
+                          "width": 2,
+                          "height": 36,
+                          "fill": "#27272A",
+                          "cornerRadius": 1,
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-v-body-119",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        4,
+                        0,
+                        16,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-117",
+                          "content": "Domain Verification",
+                          "fill": "#F87171",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-118",
+                          "content": "TXT record not found for docs.acme.dev. Retry DNS check.",
+                          "fill": "#FCA5A5",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "steps-dark-v-step-127",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "stretch",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-v-rail-123",
+                      "width": 32,
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "steps-dark-step-dot-122",
+                          "width": 32,
+                          "height": 32,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 999,
+                          "fill": "#18181D",
+                          "stroke": "#374151",
+                          "strokeWidth": 1,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "steps-dark-tx-121",
+                              "content": "4",
+                              "fill": "#9CA3AF",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "steps-dark-v-body-126",
+                      "width": "fill_container",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        4,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-124",
+                          "content": "Production Rollout",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "steps-dark-tx-125",
+                          "content": "Deploy SSR bundle and warm edge cache.",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

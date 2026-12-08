@@ -1,0 +1,37 @@
+<div [class]="containerClasses()">
+    <div class="mb-3 empty:hidden"><ng-content select="[piPageHeaderBreadcrumb]" /></div>
+
+    <div class="flex w-full flex-wrap items-start justify-between gap-4">
+        <div class="flex min-w-0 flex-1 items-start gap-3.5">
+            @if (showBack()) {
+                <button
+                    type="button"
+                    [attr.aria-label]="backAriaLabel()"
+                    class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-pi-md border border-pi-border bg-pi-surface text-pi-text-secondary transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                    (click)="onBackClick()"
+                >
+                    <pi-svg-loader name="pi-arrow-left" [size]="16" />
+                </button>
+            }
+
+            <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    @if (title(); as heading) {
+                        <h2 class="truncate text-xl leading-7 font-bold tracking-[-0.01em] text-pi-text">
+                            {{ heading }}
+                        </h2>
+                    }
+                    <div class="flex shrink-0 items-center gap-2 empty:hidden"><ng-content select="[piPageHeaderTags]" /></div>
+                </div>
+
+                @if (subTitle(); as sub) {
+                    <p class="text-[13px] leading-5 text-pi-text-muted">{{ sub }}</p>
+                }
+            </div>
+        </div>
+
+        <div class="flex shrink-0 flex-wrap items-center gap-2.5 empty:hidden"><ng-content select="[piPageHeaderExtra]" /></div>
+    </div>
+
+    <div class="mt-4 border-t border-pi-border pt-3.5 empty:hidden"><ng-content /></div>
+</div>

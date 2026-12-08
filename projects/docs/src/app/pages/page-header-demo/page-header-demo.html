@@ -1,0 +1,75 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/page-header</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">PageHeader</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Top-of-view header combining optional back navigation, status tags, right-aligned actions, breadcrumbs, and summary metadata.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Standard Header"
+        description="Optional back button, title, status tag, subtitle, and far-right action buttons (md 36px & lg 40px)."
+        [htmlCode]="standardHtml"
+        defaultExpanded
+    >
+        <div class="space-y-4">
+            <pi-page-header
+                showBack
+                title="Design Tokens v2.4"
+                subTitle="Semantic color, spacing, and typography tokens for Pi UI."
+                (backClick)="onBack()"
+            >
+                <pi-tag piPageHeaderTags color="success">Published</pi-tag>
+                <ng-container piPageHeaderExtra>
+                    <button pi-button size="md" type="button">Export</button>
+                    <button pi-button size="md" variant="primary" type="button">New Release</button>
+                </ng-container>
+            </pi-page-header>
+
+            <pi-page-header
+                title="Component Registry"
+                subTitle="Browse and manage standalone Angular v22+ UI primitives."
+            >
+                <pi-tag piPageHeaderTags color="info">Beta</pi-tag>
+                <ng-container piPageHeaderExtra>
+                    <button pi-button size="lg" type="button">Docs</button>
+                    <button pi-button size="lg" variant="primary" type="button">Create Component</button>
+                </ng-container>
+            </pi-page-header>
+
+            @if (backCount() > 0) {
+                <p class="text-xs text-pi-text-muted">Back button clicked {{ backCount() }} time(s).</p>
+            }
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Composed Header (Breadcrumb + Metadata)"
+        description="Top breadcrumb trail, action bar, subtle divider, and bottom summary metadata."
+        [htmlCode]="composedHtml"
+    >
+        <pi-page-header
+            showBack
+            title="Workspace Settings"
+            subTitle="Manage billing, member permissions, and deployment environments."
+            (backClick)="onBack()"
+        >
+            <pi-breadcrumb piPageHeaderBreadcrumb [items]="breadcrumbItems" separator="chevron" />
+            <pi-tag piPageHeaderTags color="primary">Enterprise</pi-tag>
+            <ng-container piPageHeaderExtra>
+                <button pi-button size="md" type="button">Discard</button>
+                <button pi-button size="md" variant="primary" type="button">Save Changes</button>
+            </ng-container>
+
+            <div class="flex flex-wrap items-center gap-6 text-[13px]">
+                <div><span class="text-pi-text-muted">Owner:</span> <span class="font-medium text-pi-text">Design Ops</span></div>
+                <div><span class="text-pi-text-muted">Updated:</span> <span class="font-medium text-pi-text">2 hours ago</span></div>
+                <div><span class="text-pi-text-muted">Members:</span> <span class="font-medium text-pi-text">18 active</span></div>
+                <div><span class="text-pi-text-muted">Region:</span> <span class="font-medium text-pi-text">us-west-2</span></div>
+            </div>
+        </pi-page-header>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

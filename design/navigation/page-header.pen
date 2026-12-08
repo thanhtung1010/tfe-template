@@ -1,0 +1,2091 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "page-header-light",
+      "name": "PageHeader — Light",
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#F8F9FA",
+      "layout": "vertical",
+      "padding": 40,
+      "gap": 24,
+      "children": [
+        {
+          "type": "frame",
+          "id": "page-header-light-hdr-8",
+          "width": "fill_container",
+          "height": "fit_content",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "page-header-light-hdr-top-5",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "page-header-light-badge-2",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#F4EEFD",
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "page-header-light-tx-1",
+                      "content": "NAVIGATION · PI UI",
+                      "fill": "#6622CC",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "page-header-light-mode-pill-4",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#FFFFFF",
+                  "stroke": "#E5E7EB",
+                  "strokeWidth": 1,
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "page-header-light-tx-3",
+                      "content": "Light Mode",
+                      "fill": "#6B7280",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "page-header-light-tx-6",
+              "content": "PageHeader",
+              "fill": "#131A22",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "page-header-light-tx-7",
+              "content": "Top-of-view header combining optional back navigation, status tags, actions, breadcrumbs, and metadata.",
+              "fill": "#6B7280",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "400"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "page-header-light-sec-44",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 20,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "page-header-light-sec-hdr-43",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "page-header-light-tx-41",
+                  "content": "Standard Header (md 36px & lg 40px Actions)",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "page-header-light-tx-42",
+                  "content": "Optional back button, title, status tag, subtitle, and right-aligned action buttons.",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "page-header-light-ph-std-25",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "padding": [
+                16,
+                20
+              ],
+              "fill": "#F8F9FA",
+              "stroke": "#E5E7EB",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "page-header-light-ph-left-17",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "page-header-light-ico-btn-10",
+                      "width": 36,
+                      "height": 36,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 8,
+                      "fill": "#FFFFFF",
+                      "stroke": "#E5E7EB",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-light-ico-9",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "arrow-left",
+                          "library": "lucide",
+                          "fill": "#4B5563"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-light-ph-titles-16",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "page-header-light-ph-title-row-14",
+                          "width": "fit_content",
+                          "height": "fit_content",
+                          "layout": "horizontal",
+                          "alignItems": "center",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "page-header-light-tx-11",
+                              "content": "Design Tokens v2.4",
+                              "fill": "#131A22",
+                              "fontFamily": "Inter",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "page-header-light-tag-13",
+                              "width": "fit_content",
+                              "height": 24,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "padding": [
+                                0,
+                                10
+                              ],
+                              "cornerRadius": 999,
+                              "fill": "#ECFDF5",
+                              "stroke": "#A7F3D0",
+                              "strokeWidth": 1,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "page-header-light-tx-12",
+                                  "content": "Published",
+                                  "fill": "#065F46",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-15",
+                          "content": "Semantic color, spacing, and typography tokens for Pi UI.",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "page-header-light-ph-actions-24",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "page-header-light-btn-20",
+                      "width": "fit_content",
+                      "height": 36,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "cornerRadius": 8,
+                      "fill": "#FFFFFF",
+                      "stroke": "#D1D5DB",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-light-ico-18",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "download",
+                          "library": "lucide",
+                          "fill": "#4B5563"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-19",
+                          "content": "Export",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-light-btn-23",
+                      "width": "fit_content",
+                      "height": 36,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "cornerRadius": 8,
+                      "fill": "#6622CC",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-light-ico-21",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "plus",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-22",
+                          "content": "New Release",
+                          "fill": "#FFFFFF",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "page-header-light-ph-std-40",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "padding": [
+                16,
+                20
+              ],
+              "fill": "#F8F9FA",
+              "stroke": "#E5E7EB",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "page-header-light-ph-left-32",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "page-header-light-ph-titles-31",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "page-header-light-ph-title-row-29",
+                          "width": "fit_content",
+                          "height": "fit_content",
+                          "layout": "horizontal",
+                          "alignItems": "center",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "page-header-light-tx-26",
+                              "content": "Component Registry",
+                              "fill": "#131A22",
+                              "fontFamily": "Inter",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "page-header-light-tag-28",
+                              "width": "fit_content",
+                              "height": 24,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "padding": [
+                                0,
+                                10
+                              ],
+                              "cornerRadius": 999,
+                              "fill": "#EFF6FF",
+                              "stroke": "#BFDBFE",
+                              "strokeWidth": 1,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "page-header-light-tx-27",
+                                  "content": "Beta",
+                                  "fill": "#1E40AF",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-30",
+                          "content": "Browse and manage standalone Angular v22+ UI primitives.",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "page-header-light-ph-actions-39",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "page-header-light-btn-35",
+                      "width": "fit_content",
+                      "height": 40,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "cornerRadius": 8,
+                      "fill": "#FFFFFF",
+                      "stroke": "#D1D5DB",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-light-ico-33",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "download",
+                          "library": "lucide",
+                          "fill": "#4B5563"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-34",
+                          "content": "Export",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-light-btn-38",
+                      "width": "fit_content",
+                      "height": 40,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "cornerRadius": 8,
+                      "fill": "#6622CC",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-light-ico-36",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "plus",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-37",
+                          "content": "New Release",
+                          "fill": "#FFFFFF",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "page-header-light-sec-92",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#FFFFFF",
+          "stroke": "#E5E7EB",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 20,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "page-header-light-sec-hdr-91",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "page-header-light-tx-89",
+                  "content": "Composed Header (Breadcrumb + Divider + Metadata)",
+                  "fill": "#131A22",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "page-header-light-tx-90",
+                  "content": "Full context header with top breadcrumb trail, action bar, divider, and bottom summary metadata.",
+                  "fill": "#6B7280",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "page-header-light-ph-comp-88",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "padding": [
+                18,
+                20
+              ],
+              "fill": "#F8F9FA",
+              "stroke": "#E5E7EB",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "gap": 14,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "page-header-light-ph-bc-53",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "page-header-light-ico-45",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "home",
+                      "library": "lucide",
+                      "fill": "#6B7280"
+                    },
+                    {
+                      "type": "text",
+                      "id": "page-header-light-tx-46",
+                      "content": "Home",
+                      "fill": "#6B7280",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "400"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "page-header-light-ico-47",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "#9CA3AF"
+                    },
+                    {
+                      "type": "text",
+                      "id": "page-header-light-tx-48",
+                      "content": "Projects",
+                      "fill": "#6B7280",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "400"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "page-header-light-ico-49",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "#9CA3AF"
+                    },
+                    {
+                      "type": "text",
+                      "id": "page-header-light-tx-50",
+                      "content": "tfe-template",
+                      "fill": "#6B7280",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "400"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "page-header-light-ico-51",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "#9CA3AF"
+                    },
+                    {
+                      "type": "text",
+                      "id": "page-header-light-tx-52",
+                      "content": "Settings",
+                      "fill": "#131A22",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "page-header-light-ph-comp-main-69",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "justifyContent": "space-between",
+                  "alignItems": "center",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "page-header-light-ph-comp-left-62",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "alignItems": "center",
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "page-header-light-ico-btn-55",
+                          "width": 36,
+                          "height": 36,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 8,
+                          "fill": "#FFFFFF",
+                          "stroke": "#E5E7EB",
+                          "strokeWidth": 1,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "page-header-light-ico-54",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "arrow-left",
+                              "library": "lucide",
+                              "fill": "#4B5563"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "page-header-light-ph-comp-titles-61",
+                          "width": "fit_content",
+                          "height": "fit_content",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "page-header-light-ph-comp-trow-59",
+                              "width": "fit_content",
+                              "height": "fit_content",
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "gap": 10,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "page-header-light-tx-56",
+                                  "content": "Workspace Settings",
+                                  "fill": "#131A22",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 20,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "page-header-light-tag-58",
+                                  "width": "fit_content",
+                                  "height": 24,
+                                  "layout": "horizontal",
+                                  "alignItems": "center",
+                                  "padding": [
+                                    0,
+                                    10
+                                  ],
+                                  "cornerRadius": 999,
+                                  "fill": "#F4EEFD",
+                                  "stroke": "#E3D4FA",
+                                  "strokeWidth": 1,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "page-header-light-tx-57",
+                                      "content": "Enterprise",
+                                      "fill": "#6622CC",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "page-header-light-tx-60",
+                              "content": "Manage billing, member permissions, and deployment environments.",
+                              "fill": "#6B7280",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "400"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-light-ph-comp-acts-68",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "alignItems": "center",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "page-header-light-btn-64",
+                          "width": "fit_content",
+                          "height": 36,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "cornerRadius": 8,
+                          "fill": "#FFFFFF",
+                          "stroke": "#D1D5DB",
+                          "strokeWidth": 1,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "page-header-light-tx-63",
+                              "content": "Discard",
+                              "fill": "#131A22",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "page-header-light-btn-67",
+                          "width": "fit_content",
+                          "height": 36,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "cornerRadius": 8,
+                          "fill": "#6622CC",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "page-header-light-ico-65",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "check",
+                              "library": "lucide",
+                              "fill": "#FFFFFF"
+                            },
+                            {
+                              "type": "text",
+                              "id": "page-header-light-tx-66",
+                              "content": "Save Changes",
+                              "fill": "#FFFFFF",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "page-header-light-div-70",
+                  "width": "fill_container",
+                  "height": 1,
+                  "fill": "#E5E7EB",
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "page-header-light-ph-meta-row-87",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "page-header-light-meta-74",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-light-ico-71",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "user",
+                          "library": "lucide",
+                          "fill": "#6B7280"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-72",
+                          "content": "Owner:",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-73",
+                          "content": "Design Ops",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-light-meta-78",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-light-ico-75",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "clock",
+                          "library": "lucide",
+                          "fill": "#6B7280"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-76",
+                          "content": "Updated:",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-77",
+                          "content": "2 hours ago",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-light-meta-82",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-light-ico-79",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "users",
+                          "library": "lucide",
+                          "fill": "#6B7280"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-80",
+                          "content": "Members:",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-81",
+                          "content": "18 active",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-light-meta-86",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-light-ico-83",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "globe",
+                          "library": "lucide",
+                          "fill": "#6B7280"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-84",
+                          "content": "Region:",
+                          "fill": "#6B7280",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-light-tx-85",
+                          "content": "us-west-2",
+                          "fill": "#131A22",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "page-header-dark",
+      "name": "PageHeader — Dark",
+      "x": 1280,
+      "y": 0,
+      "width": 1200,
+      "height": "fit_content",
+      "fill": "#09090B",
+      "layout": "vertical",
+      "padding": 40,
+      "gap": 24,
+      "children": [
+        {
+          "type": "frame",
+          "id": "page-header-dark-hdr-8",
+          "width": "fill_container",
+          "height": "fit_content",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "page-header-dark-hdr-top-5",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "page-header-dark-badge-2",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#21123B",
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "page-header-dark-tx-1",
+                      "content": "NAVIGATION · PI UI",
+                      "fill": "#C5A6F4",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "page-header-dark-mode-pill-4",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "fill": "#141418",
+                  "stroke": "#27272A",
+                  "strokeWidth": 1,
+                  "cornerRadius": 999,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "page-header-dark-tx-3",
+                      "content": "Dark Mode",
+                      "fill": "#9CA3AF",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "page-header-dark-tx-6",
+              "content": "PageHeader",
+              "fill": "#F8F9FA",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "page-header-dark-tx-7",
+              "content": "Top-of-view header combining optional back navigation, status tags, actions, breadcrumbs, and metadata.",
+              "fill": "#9CA3AF",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "400"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "page-header-dark-sec-44",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 20,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "page-header-dark-sec-hdr-43",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "page-header-dark-tx-41",
+                  "content": "Standard Header (md 36px & lg 40px Actions)",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "page-header-dark-tx-42",
+                  "content": "Optional back button, title, status tag, subtitle, and right-aligned action buttons.",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "page-header-dark-ph-std-25",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "padding": [
+                16,
+                20
+              ],
+              "fill": "#09090B",
+              "stroke": "#27272A",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "page-header-dark-ph-left-17",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "page-header-dark-ico-btn-10",
+                      "width": 36,
+                      "height": 36,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 8,
+                      "fill": "#141418",
+                      "stroke": "#27272A",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-dark-ico-9",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "arrow-left",
+                          "library": "lucide",
+                          "fill": "#D1D5DB"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-dark-ph-titles-16",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "page-header-dark-ph-title-row-14",
+                          "width": "fit_content",
+                          "height": "fit_content",
+                          "layout": "horizontal",
+                          "alignItems": "center",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "page-header-dark-tx-11",
+                              "content": "Design Tokens v2.4",
+                              "fill": "#F8F9FA",
+                              "fontFamily": "Inter",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "page-header-dark-tag-13",
+                              "width": "fit_content",
+                              "height": 24,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "padding": [
+                                0,
+                                10
+                              ],
+                              "cornerRadius": 999,
+                              "fill": "#06281E",
+                              "stroke": "#065F46",
+                              "strokeWidth": 1,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "page-header-dark-tx-12",
+                                  "content": "Published",
+                                  "fill": "#6EE7B7",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-15",
+                          "content": "Semantic color, spacing, and typography tokens for Pi UI.",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "page-header-dark-ph-actions-24",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "page-header-dark-btn-20",
+                      "width": "fit_content",
+                      "height": 36,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "cornerRadius": 8,
+                      "fill": "#141418",
+                      "stroke": "#374151",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-dark-ico-18",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "download",
+                          "library": "lucide",
+                          "fill": "#D1D5DB"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-19",
+                          "content": "Export",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-dark-btn-23",
+                      "width": "fit_content",
+                      "height": 36,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "cornerRadius": 8,
+                      "fill": "#7C3AED",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-dark-ico-21",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "plus",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-22",
+                          "content": "New Release",
+                          "fill": "#FFFFFF",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "page-header-dark-ph-std-40",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "horizontal",
+              "justifyContent": "space-between",
+              "alignItems": "center",
+              "padding": [
+                16,
+                20
+              ],
+              "fill": "#09090B",
+              "stroke": "#27272A",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "page-header-dark-ph-left-32",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "page-header-dark-ph-titles-31",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "page-header-dark-ph-title-row-29",
+                          "width": "fit_content",
+                          "height": "fit_content",
+                          "layout": "horizontal",
+                          "alignItems": "center",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "page-header-dark-tx-26",
+                              "content": "Component Registry",
+                              "fill": "#F8F9FA",
+                              "fontFamily": "Inter",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "page-header-dark-tag-28",
+                              "width": "fit_content",
+                              "height": 24,
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "padding": [
+                                0,
+                                10
+                              ],
+                              "cornerRadius": 999,
+                              "fill": "#0C1E3A",
+                              "stroke": "#1E3A8A",
+                              "strokeWidth": 1,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "page-header-dark-tx-27",
+                                  "content": "Beta",
+                                  "fill": "#93C5FD",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-30",
+                          "content": "Browse and manage standalone Angular v22+ UI primitives.",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "page-header-dark-ph-actions-39",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "page-header-dark-btn-35",
+                      "width": "fit_content",
+                      "height": 40,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "cornerRadius": 8,
+                      "fill": "#141418",
+                      "stroke": "#374151",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-dark-ico-33",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "download",
+                          "library": "lucide",
+                          "fill": "#D1D5DB"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-34",
+                          "content": "Export",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-dark-btn-38",
+                      "width": "fit_content",
+                      "height": 40,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "cornerRadius": 8,
+                      "fill": "#7C3AED",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-dark-ico-36",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "plus",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-37",
+                          "content": "New Release",
+                          "fill": "#FFFFFF",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "page-header-dark-sec-92",
+          "width": "fill_container",
+          "height": "fit_content",
+          "fill": "#141418",
+          "stroke": "#27272A",
+          "strokeWidth": 1,
+          "cornerRadius": 14,
+          "padding": 24,
+          "gap": 20,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "page-header-dark-sec-hdr-91",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "page-header-dark-tx-89",
+                  "content": "Composed Header (Breadcrumb + Divider + Metadata)",
+                  "fill": "#F8F9FA",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "page-header-dark-tx-90",
+                  "content": "Full context header with top breadcrumb trail, action bar, divider, and bottom summary metadata.",
+                  "fill": "#9CA3AF",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "400"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "page-header-dark-ph-comp-88",
+              "width": "fill_container",
+              "height": "fit_content",
+              "layout": "vertical",
+              "padding": [
+                18,
+                20
+              ],
+              "fill": "#09090B",
+              "stroke": "#27272A",
+              "strokeWidth": 1,
+              "cornerRadius": 10,
+              "gap": 14,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "page-header-dark-ph-bc-53",
+                  "width": "fit_content",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "page-header-dark-ico-45",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "home",
+                      "library": "lucide",
+                      "fill": "#9CA3AF"
+                    },
+                    {
+                      "type": "text",
+                      "id": "page-header-dark-tx-46",
+                      "content": "Home",
+                      "fill": "#9CA3AF",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "400"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "page-header-dark-ico-47",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "#4B5563"
+                    },
+                    {
+                      "type": "text",
+                      "id": "page-header-dark-tx-48",
+                      "content": "Projects",
+                      "fill": "#9CA3AF",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "400"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "page-header-dark-ico-49",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "#4B5563"
+                    },
+                    {
+                      "type": "text",
+                      "id": "page-header-dark-tx-50",
+                      "content": "tfe-template",
+                      "fill": "#9CA3AF",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "400"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "page-header-dark-ico-51",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "#4B5563"
+                    },
+                    {
+                      "type": "text",
+                      "id": "page-header-dark-tx-52",
+                      "content": "Settings",
+                      "fill": "#F8F9FA",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "page-header-dark-ph-comp-main-69",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "justifyContent": "space-between",
+                  "alignItems": "center",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "page-header-dark-ph-comp-left-62",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "alignItems": "center",
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "page-header-dark-ico-btn-55",
+                          "width": 36,
+                          "height": 36,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 8,
+                          "fill": "#141418",
+                          "stroke": "#27272A",
+                          "strokeWidth": 1,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "page-header-dark-ico-54",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "arrow-left",
+                              "library": "lucide",
+                              "fill": "#D1D5DB"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "page-header-dark-ph-comp-titles-61",
+                          "width": "fit_content",
+                          "height": "fit_content",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "page-header-dark-ph-comp-trow-59",
+                              "width": "fit_content",
+                              "height": "fit_content",
+                              "layout": "horizontal",
+                              "alignItems": "center",
+                              "gap": 10,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "page-header-dark-tx-56",
+                                  "content": "Workspace Settings",
+                                  "fill": "#F8F9FA",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 20,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "page-header-dark-tag-58",
+                                  "width": "fit_content",
+                                  "height": 24,
+                                  "layout": "horizontal",
+                                  "alignItems": "center",
+                                  "padding": [
+                                    0,
+                                    10
+                                  ],
+                                  "cornerRadius": 999,
+                                  "fill": "#21123B",
+                                  "stroke": "#361073",
+                                  "strokeWidth": 1,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "page-header-dark-tx-57",
+                                      "content": "Enterprise",
+                                      "fill": "#C5A6F4",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "page-header-dark-tx-60",
+                              "content": "Manage billing, member permissions, and deployment environments.",
+                              "fill": "#9CA3AF",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "400"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-dark-ph-comp-acts-68",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "alignItems": "center",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "page-header-dark-btn-64",
+                          "width": "fit_content",
+                          "height": 36,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "cornerRadius": 8,
+                          "fill": "#141418",
+                          "stroke": "#374151",
+                          "strokeWidth": 1,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "page-header-dark-tx-63",
+                              "content": "Discard",
+                              "fill": "#F8F9FA",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "page-header-dark-btn-67",
+                          "width": "fit_content",
+                          "height": 36,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "cornerRadius": 8,
+                          "fill": "#7C3AED",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "page-header-dark-ico-65",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "check",
+                              "library": "lucide",
+                              "fill": "#FFFFFF"
+                            },
+                            {
+                              "type": "text",
+                              "id": "page-header-dark-tx-66",
+                              "content": "Save Changes",
+                              "fill": "#FFFFFF",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "page-header-dark-div-70",
+                  "width": "fill_container",
+                  "height": 1,
+                  "fill": "#27272A",
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "page-header-dark-ph-meta-row-87",
+                  "width": "fill_container",
+                  "height": "fit_content",
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "page-header-dark-meta-74",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-dark-ico-71",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "user",
+                          "library": "lucide",
+                          "fill": "#9CA3AF"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-72",
+                          "content": "Owner:",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-73",
+                          "content": "Design Ops",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-dark-meta-78",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-dark-ico-75",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "clock",
+                          "library": "lucide",
+                          "fill": "#9CA3AF"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-76",
+                          "content": "Updated:",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-77",
+                          "content": "2 hours ago",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-dark-meta-82",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-dark-ico-79",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "users",
+                          "library": "lucide",
+                          "fill": "#9CA3AF"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-80",
+                          "content": "Members:",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-81",
+                          "content": "18 active",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "page-header-dark-meta-86",
+                      "width": "fit_content",
+                      "height": "fit_content",
+                      "layout": "horizontal",
+                      "alignItems": "center",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "page-header-dark-ico-83",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "globe",
+                          "library": "lucide",
+                          "fill": "#9CA3AF"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-84",
+                          "content": "Region:",
+                          "fill": "#9CA3AF",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "400"
+                        },
+                        {
+                          "type": "text",
+                          "id": "page-header-dark-tx-85",
+                          "content": "us-west-2",
+                          "fill": "#F8F9FA",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -173,6 +173,36 @@ export const routes: Routes = [
             import('./pages/result-demo/result-demo').then((m) => m.ResultDemoPageComponent),
     },
     {
+        path: 'components/breadcrumb',
+        title: 'Breadcrumb — Pi UI',
+        loadComponent: () =>
+            import('./pages/breadcrumb-demo/breadcrumb-demo').then(
+                (m) => m.BreadcrumbDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/page-header',
+        title: 'PageHeader — Pi UI',
+        loadComponent: () =>
+            import('./pages/page-header-demo/page-header-demo').then(
+                (m) => m.PageHeaderDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/steps',
+        title: 'Steps — Pi UI',
+        loadComponent: () =>
+            import('./pages/steps-demo/steps-demo').then((m) => m.StepsDemoPageComponent),
+    },
+    {
+        path: 'components/pagination',
+        title: 'Pagination — Pi UI',
+        loadComponent: () =>
+            import('./pages/pagination-demo/pagination-demo').then(
+                (m) => m.PaginationDemoPageComponent
+            ),
+    },
+    {
         path: '**',
         redirectTo: 'overview',
     },

@@ -1,0 +1,124 @@
+<nav aria-label="Pagination" [class]="containerClasses()">
+    @if (showTotal() && !simple()) {
+        <div class="text-[13px] text-pi-text-muted">{{ totalRangeText() }}</div>
+    }
+
+    @if (simple()) {
+        <div class="flex items-center gap-2">
+            <button
+                type="button"
+                aria-label="Previous page"
+                [disabled]="isPrevDisabled()"
+                [class]="prevButtonClasses()"
+                (click)="onPrev()"
+            >
+                <pi-svg-loader name="pi-chevron-left" [size]="iconSize()" />
+            </button>
+
+            <input
+                type="text"
+                inputmode="numeric"
+                aria-label="Current page"
+                [value]="currentPage()"
+                [disabled]="disabled()"
+                [class]="simpleInputClasses()"
+                (keydown.enter)="onSimpleInputCommit($event)"
+                (blur)="onSimpleInputCommit($event)"
+            />
+
+            <span class="text-[13px] font-medium text-pi-text-muted select-none">
+                / {{ totalPages() }}
+            </span>
+
+            <button
+                type="button"
+                aria-label="Next page"
+                [disabled]="isNextDisabled()"
+                [class]="nextButtonClasses()"
+                (click)="onNext()"
+            >
+                <pi-svg-loader name="pi-chevron-right" [size]="iconSize()" />
+            </button>
+        </div>
+    } @else {
+        <div class="flex flex-wrap items-center gap-3">
+            <div [class]="listGapClasses()">
+                <button
+                    type="button"
+                    aria-label="Previous page"
+                    [disabled]="isPrevDisabled()"
+                    [class]="prevButtonClasses()"
+                    (click)="onPrev()"
+                >
+                    <pi-svg-loader name="pi-chevron-left" [size]="iconSize()" />
+                </button>
+
+                @for (item of pageItems(); track item.key) {
+                    @if (item.kind === 'jump-prev') {
+                        <button
+                            type="button"
+                            aria-label="Previous 5 pages"
+                            [disabled]="disabled()"
+                            [class]="item.classes"
+                            (click)="onJumpPrev()"
+                        >
+                            ...
+                        </button>
+                    } @else if (item.kind === 'jump-next') {
+                        <button
+                            type="button"
+                            aria-label="Next 5 pages"
+                            [disabled]="disabled()"
+                            [class]="item.classes"
+                            (click)="onJumpNext()"
+                        >
+                            ...
+                        </button>
+                    } @else if (item.page; as pageNum) {
+                        <button
+                            type="button"
+                            [disabled]="disabled()"
+                            [class]="item.classes"
+                            [attr.aria-current]="item.active ? 'page' : null"
+                            (click)="goToPage(pageNum)"
+                        >
+                            {{ pageNum }}
+                        </button>
+                    }
+                }
+
+                <button
+                    type="button"
+                    aria-label="Next page"
+                    [disabled]="isNextDisabled()"
+                    [class]="nextButtonClasses()"
+                    (click)="onNext()"
+                >
+                    <pi-svg-loader name="pi-chevron-right" [size]="iconSize()" />
+                </button>
+            </div>
+
+            @if (showSizeChanger()) {
+                <div class="relative inline-flex items-center">
+                    <select
+                        aria-label="Items per page"
+                        [disabled]="disabled()"
+                        [class]="selectClasses()"
+                        (change)="onPageSizeChange($event)"
+                    >
+                        @for (opt of pageSizeOptions(); track opt) {
+                            <option [value]="opt" [selected]="opt === pageSize()">
+                                {{ opt }} / page
+                            </option>
+                        }
+                    </select>
+                    <pi-svg-loader
+                        name="pi-chevron-down"
+                        [size]="14"
+                        class="pointer-events-none absolute right-2.5 text-pi-text-muted"
+                    />
+                </div>
+            }
+        </div>
+    }
+</nav>

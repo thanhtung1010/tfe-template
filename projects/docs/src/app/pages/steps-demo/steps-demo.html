@@ -1,0 +1,71 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/steps</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Steps</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Multi-step progress indicator supporting finish, process, wait, and error states across horizontal and vertical layouts.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Interactive Horizontal Steps"
+        description="Click any step or use the controls below to switch the active step."
+        [htmlCode]="interactiveHtml"
+        defaultExpanded
+    >
+        <div class="space-y-5">
+            <div class="overflow-x-auto rounded-pi-lg border border-pi-border bg-pi-bg p-5">
+                <pi-steps [(current)]="interactiveStep" clickable>
+                    <pi-step title="Account" description="Credentials verified" />
+                    <pi-step title="Workspace" description="Configure team settings" />
+                    <pi-step title="Billing" description="Select a plan" />
+                    <pi-step title="Launch" description="Review and deploy" />
+                </pi-steps>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button pi-button size="sm" type="button" [disabled]="interactiveStep() === 0" (click)="onPrev()">
+                    Previous
+                </button>
+                <button
+                    pi-button
+                    size="sm"
+                    variant="primary"
+                    type="button"
+                    [disabled]="interactiveStep() === basicSteps.length - 1"
+                    (click)="onNext()"
+                >
+                    Next Step
+                </button>
+                <span class="ml-2 text-xs text-pi-text-muted">Current index: {{ interactiveStep() }}</span>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Error State & Compact Size (sm)"
+        description="Explicit error state indicator and compact 24px step circles."
+        [htmlCode]="statusSizesHtml"
+    >
+        <div class="space-y-4">
+            <div class="overflow-x-auto rounded-pi-lg border border-pi-border bg-pi-bg p-5">
+                <pi-steps [steps]="errorSteps" [current]="1" />
+            </div>
+            <div class="overflow-x-auto rounded-pi-lg border border-pi-border bg-pi-bg p-5">
+                <pi-steps [steps]="compactSteps" [current]="2" size="sm" />
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Vertical Steps"
+        description="Vertical progression with connecting rails and multi-line descriptions."
+        [htmlCode]="verticalHtml"
+    >
+        <div class="rounded-pi-lg border border-pi-border bg-pi-bg p-5">
+            <pi-steps direction="vertical" [steps]="verticalSteps" [current]="1" clickable />
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

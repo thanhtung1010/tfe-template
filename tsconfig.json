@@ -40,7 +40,11 @@
             "pi/spin": ["./projects/ui/spin/index.ts"],
             "pi/skeleton": ["./projects/ui/skeleton/index.ts"],
             "pi/progress": ["./projects/ui/progress/index.ts"],
-            "pi/result": ["./projects/ui/result/index.ts"]
+            "pi/result": ["./projects/ui/result/index.ts"],
+            "pi/breadcrumb": ["./projects/ui/breadcrumb/index.ts"],
+            "pi/page-header": ["./projects/ui/page-header/index.ts"],
+            "pi/steps": ["./projects/ui/steps/index.ts"],
+            "pi/pagination": ["./projects/ui/pagination/index.ts"]
         }
     },
     "angularCompilerOptions": {

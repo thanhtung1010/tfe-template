@@ -88,14 +88,34 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
     {
         name: 'Navigation',
         items: [
-            { title: 'Breadcrumb', status: 'planned', entryPoint: 'pi/breadcrumb' },
+            {
+                title: 'Breadcrumb',
+                route: '/components/breadcrumb',
+                status: 'ready',
+                entryPoint: 'pi/breadcrumb',
+            },
             { title: 'Dropdown', status: 'planned', entryPoint: 'pi/dropdown' },
             { title: 'Menu', status: 'planned', entryPoint: 'pi/menu' },
-            { title: 'Pagination', status: 'planned', entryPoint: 'pi/pagination' },
-            { title: 'Steps', status: 'planned', entryPoint: 'pi/steps' },
+            {
+                title: 'Pagination',
+                route: '/components/pagination',
+                status: 'ready',
+                entryPoint: 'pi/pagination',
+            },
+            {
+                title: 'Steps',
+                route: '/components/steps',
+                status: 'ready',
+                entryPoint: 'pi/steps',
+            },
             { title: 'Tabs', status: 'planned', entryPoint: 'pi/tabs' },
             { title: 'Anchor', status: 'planned', entryPoint: 'pi/anchor' },
-            { title: 'PageHeader', status: 'planned', entryPoint: 'pi/page-header' },
+            {
+                title: 'PageHeader',
+                route: '/components/page-header',
+                status: 'ready',
+                entryPoint: 'pi/page-header',
+            },
         ],
     },
     {
