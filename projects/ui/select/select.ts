@@ -13,8 +13,10 @@ import {
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { EmptyComponent } from 'pi/empty';
 import { PiOverlayService } from 'pi/internal/overlay';
 import { IconComponent } from 'pi/icon';
+import { TagComponent } from 'pi/tag';
 import { IPiSelectOption, PI_SELECT_SIZE } from './select.types';
 
 const SIZE_CLASSES: Record<PI_SELECT_SIZE, string> = {
@@ -25,7 +27,7 @@ const SIZE_CLASSES: Record<PI_SELECT_SIZE, string> = {
 
 @Component({
     selector: 'pi-select',
-    imports: [IconComponent],
+    imports: [EmptyComponent, IconComponent, TagComponent],
     templateUrl: './select.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -152,8 +154,7 @@ export class PiSelect implements ControlValueAccessor {
         }
     }
 
-    protected removeTag(event: Event, val: string): void {
-        event.stopPropagation();
+    protected removeTag(val: string): void {
         if (this.isDisabled()) return;
         this._commit(this.selectedArray().filter((v) => v !== val));
     }

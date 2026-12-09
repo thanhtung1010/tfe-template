@@ -12,17 +12,16 @@
             <span class="truncate text-pi-text-muted">{{ placeholder() }}</span>
         } @else if (multiple()) {
             @for (item of selectedLabels(); track item.value) {
-                <span class="inline-flex h-6 items-center gap-1 rounded-pi-sm border border-pi-sweet-border bg-pi-sweet px-2 text-xs font-medium text-pi-on-sweet">
-                    <span>{{ item.label }}</span>
-                    <button
-                        type="button"
-                        aria-label="Remove"
-                        class="cursor-pointer hover:text-pi-primary"
-                        (click)="removeTag($event, item.value)"
-                    >
-                        <pi-icon name="x" [size]="11" />
-                    </button>
-                </span>
+                <pi-tag
+                    variant="primary"
+                    size="sm"
+                    bordered
+                    closable
+                    (click)="$event.stopPropagation()"
+                    (closed)="removeTag(item.value)"
+                >
+                    {{ item.label }}
+                </pi-tag>
             }
         } @else {
             <span class="truncate text-pi-text">{{ selectedLabels()[0]?.label }}</span>
@@ -82,7 +81,7 @@
                     }
                 </button>
             } @empty {
-                <div class="py-4 text-center text-xs text-pi-text-muted">No options found</div>
+                <pi-empty size="sm" description="No options found" />
             }
         </div>
     </div>

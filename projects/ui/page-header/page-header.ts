@@ -7,11 +7,11 @@ import {
     input,
     output,
 } from '@angular/core';
-import { IconComponent } from 'pi/icon';
+import { ButtonComponent } from 'pi/button';
 
 @Component({
     selector: 'pi-page-header',
-    imports: [IconComponent],
+    imports: [ButtonComponent],
     templateUrl: './page-header.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {

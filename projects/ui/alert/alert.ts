@@ -8,6 +8,7 @@ import {
     output,
     signal,
 } from '@angular/core';
+import { ButtonComponent } from 'pi/button';
 import { IconComponent } from 'pi/icon';
 import { PI_ALERT_TYPE } from './alert.types';
 
@@ -41,7 +42,7 @@ const TYPE_DEFAULT_ICONS: Record<PI_ALERT_TYPE, string> = {
 
 @Component({
     selector: 'pi-alert',
-    imports: [IconComponent],
+    imports: [ButtonComponent, IconComponent],
     templateUrl: './alert.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {

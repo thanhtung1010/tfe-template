@@ -7,6 +7,7 @@ import {
     input,
     model,
 } from '@angular/core';
+import { PiCheckbox } from 'pi/checkbox';
 import { IconComponent } from 'pi/icon';
 import { IPiTreeNode } from './tree.types';
 
@@ -21,7 +22,7 @@ function collectDescendantKeys(node: IPiTreeNode): string[] {
 
 @Component({
     selector: 'pi-tree',
-    imports: [IconComponent],
+    imports: [IconComponent, PiCheckbox],
     templateUrl: './tree.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {

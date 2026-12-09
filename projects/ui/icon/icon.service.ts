@@ -342,31 +342,16 @@ export class IconService {
             return null;
         }
 
-        let wrapper = body.querySelector<HTMLElement>('div[data-pi-icon-sprites="true"]');
-        if (!wrapper) {
-            wrapper = this._document.createElement('div');
-            wrapper.setAttribute('data-pi-icon-sprites', 'true');
-            wrapper.setAttribute('aria-hidden', 'true');
-            wrapper.style.position = 'absolute';
-            wrapper.style.width = '0';
-            wrapper.style.height = '0';
-            wrapper.style.overflow = 'hidden';
-            wrapper.style.pointerEvents = 'none';
-            body.insertBefore(wrapper, body.firstChild);
-        }
-
-        let svgContainer = wrapper.querySelector<SVGSVGElement>(
-            'svg[data-pi-icon-sprite-container="true"]'
-        );
+        let svgContainer = body.querySelector<SVGSVGElement>('svg[data-pi-icon-sprites="true"]');
         if (!svgContainer) {
             svgContainer = this._document.createElementNS(
                 'http://www.w3.org/2000/svg',
                 'svg'
             );
-            svgContainer.setAttribute('data-pi-icon-sprite-container', 'true');
+            svgContainer.setAttribute('data-pi-icon-sprites', 'true');
             svgContainer.setAttribute('aria-hidden', 'true');
             svgContainer.style.display = 'none';
-            wrapper.appendChild(svgContainer);
+            body.insertBefore(svgContainer, body.firstChild);
         }
 
         return svgContainer;

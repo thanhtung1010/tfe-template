@@ -26,9 +26,12 @@
 
         @if (closable()) {
             <button
+                pi-button
+                variant="text"
+                size="sm"
                 type="button"
                 aria-label="Close alert"
-                class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-pi-sm p-0.5 text-pi-text-muted transition-colors hover:text-pi-text"
+                class="!h-auto !min-w-0 shrink-0 !p-0.5 text-pi-text-muted hover:text-pi-text"
                 (click)="onClose()"
             >
                 @if (closeText(); as label) {

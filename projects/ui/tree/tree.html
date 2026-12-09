@@ -22,20 +22,14 @@
             }
 
             @if (checkable()) {
-                <button
-                    type="button"
-                    aria-label="Toggle check"
-                    [disabled]="row.node.disabled"
-                    class="flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-sm border transition-colors"
-                    [class]="row.isChecked || row.isIndeterminate ? 'border-pi-primary bg-pi-primary text-pi-primary-fg' : 'border-pi-border-strong bg-pi-surface'"
-                    (click)="toggleCheck(row.node, row.isChecked)"
-                >
-                    @if (row.isChecked) {
-                        <pi-icon name="check" [size]="11" />
-                    } @else if (row.isIndeterminate) {
-                        <pi-icon name="minus" [size]="11" />
-                    }
-                </button>
+                <pi-checkbox
+                    size="sm"
+                    ariaLabel="Toggle check"
+                    [disabled]="row.node.disabled ?? false"
+                    [checked]="row.isChecked"
+                    [indeterminate]="row.isIndeterminate"
+                    (checkedChange)="toggleCheck(row.node, row.isChecked)"
+                />
             }
 
             <button

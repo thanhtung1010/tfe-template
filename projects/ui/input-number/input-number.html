@@ -7,9 +7,7 @@
             [class]="splitBtnClasses()"
             (click)="onStepDown()"
         >
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
+            <pi-icon name="minus" [size]="14" />
         </button>
         <span class="h-full w-px shrink-0 bg-pi-border"></span>
     }
@@ -53,10 +51,7 @@
             [class]="splitBtnClasses()"
             (click)="onStepUp()"
         >
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
+            <pi-icon name="plus" [size]="14" />
         </button>
     } @else {
         <span class="h-full w-px shrink-0 bg-pi-border"></span>
@@ -68,9 +63,7 @@
                 [class]="stackedBtnClasses()"
                 (click)="onStepUp()"
             >
-                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="18 15 12 9 6 15" />
-                </svg>
+                <pi-icon name="chevron-up" [size]="12" />
             </button>
             <span class="h-px w-full bg-pi-border"></span>
             <button
@@ -80,9 +73,7 @@
                 [class]="stackedBtnClasses()"
                 (click)="onStepDown()"
             >
-                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9" />
-                </svg>
+                <pi-icon name="chevron-down" [size]="12" />
             </button>
         </div>
     }

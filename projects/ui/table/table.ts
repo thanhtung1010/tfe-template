@@ -8,12 +8,16 @@ import {
     model,
     signal,
 } from '@angular/core';
+import { ButtonComponent } from 'pi/button';
+import { PiCheckbox } from 'pi/checkbox';
+import { EmptyComponent } from 'pi/empty';
 import { IconComponent } from 'pi/icon';
+import { SpinComponent } from 'pi/spin';
 import { IPiTableColumn, PI_TABLE_SORT_DIR } from './table.types';
 
 @Component({
     selector: 'pi-table',
-    imports: [IconComponent],
+    imports: [ButtonComponent, EmptyComponent, IconComponent, PiCheckbox, SpinComponent],
     templateUrl: './table.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {

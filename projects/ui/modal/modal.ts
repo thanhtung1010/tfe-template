@@ -13,6 +13,7 @@ import {
     output,
     viewChild,
 } from '@angular/core';
+import { ButtonComponent } from 'pi/button';
 import { PiOverlayService } from 'pi/internal/overlay';
 import { IconComponent } from 'pi/icon';
 
@@ -21,7 +22,7 @@ export class PiModalFooterDirective {}
 
 @Component({
     selector: 'pi-modal',
-    imports: [IconComponent],
+    imports: [ButtonComponent, IconComponent],
     templateUrl: './modal.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {

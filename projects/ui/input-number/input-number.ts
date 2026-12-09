@@ -12,6 +12,7 @@ import {
     signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { IconComponent } from 'pi/icon';
 import {
     PI_INPUT_NUMBER_CONTROLS_MODE,
     PI_INPUT_NUMBER_SIZE,
@@ -38,6 +39,7 @@ function parseOptionalNumber(v: unknown): number | undefined {
 
 @Component({
     selector: 'pi-input-number',
+    imports: [IconComponent],
     templateUrl: './input-number.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [

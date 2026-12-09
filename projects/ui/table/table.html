@@ -5,19 +5,13 @@
                 <tr>
                     @if (selectable()) {
                         <th class="w-11 px-4 py-3">
-                            <button
-                                type="button"
-                                aria-label="Select all rows"
-                                class="flex h-4 w-4 cursor-pointer items-center justify-center rounded-sm border transition-colors"
-                                [class]="allSelected() || indeterminate() ? 'border-pi-primary bg-pi-primary text-pi-primary-fg' : 'border-pi-border-strong bg-pi-surface'"
-                                (click)="toggleAll()"
-                            >
-                                @if (allSelected()) {
-                                    <pi-icon name="check" [size]="11" />
-                                } @else if (indeterminate()) {
-                                    <pi-icon name="minus" [size]="11" />
-                                }
-                            </button>
+                            <pi-checkbox
+                                size="sm"
+                                ariaLabel="Select all rows"
+                                [checked]="allSelected()"
+                                [indeterminate]="indeterminate()"
+                                (checkedChange)="toggleAll()"
+                            />
                         </th>
                     }
                     @for (col of columns(); track col.key) {
@@ -42,10 +36,7 @@
                 @if (loading()) {
                     <tr>
                         <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="px-4 py-10 text-center">
-                            <div class="inline-flex items-center gap-2 text-pi-text-muted">
-                                <pi-icon name="loader-circle" [size]="18" class="animate-spin text-pi-primary" />
-                                <span>Loading data…</span>
-                            </div>
+                            <pi-spin size="sm" tip="Loading data…" />
                         </td>
                     </tr>
                 } @else {
@@ -53,17 +44,12 @@
                         <tr [class]="row.selected ? 'bg-pi-bg-selected/60' : 'hover:bg-pi-bg-subtle/60'">
                             @if (selectable()) {
                                 <td class="px-4 py-3">
-                                    <button
-                                        type="button"
-                                        aria-label="Select row"
-                                        class="flex h-4 w-4 cursor-pointer items-center justify-center rounded-sm border transition-colors"
-                                        [class]="row.selected ? 'border-pi-primary bg-pi-primary text-pi-primary-fg' : 'border-pi-border-strong bg-pi-surface'"
-                                        (click)="toggleRow(row.key)"
-                                    >
-                                        @if (row.selected) {
-                                            <pi-icon name="check" [size]="11" />
-                                        }
-                                    </button>
+                                    <pi-checkbox
+                                        size="sm"
+                                        ariaLabel="Select row"
+                                        [checked]="row.selected"
+                                        (checkedChange)="toggleRow(row.key)"
+                                    />
                                 </td>
                             }
                             @for (cell of row.cells; track $index) {
@@ -72,8 +58,8 @@
                         </tr>
                     } @empty {
                         <tr>
-                            <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="px-4 py-10 text-center text-pi-text-muted">
-                                {{ emptyText() }}
+                            <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="px-4 py-8 text-center">
+                                <pi-empty size="sm" [description]="emptyText()" />
                             </td>
                         </tr>
                     }
@@ -86,23 +72,25 @@
         <span>Total {{ totalCount() }} items · Page {{ page() }} of {{ totalPages() }}</span>
         <div class="flex items-center gap-1.5">
             <button
+                pi-button
+                variant="default"
+                size="sm"
+                icon="chevron-left"
                 type="button"
                 aria-label="Previous page"
                 [disabled]="page() <= 1"
-                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-pi-md border border-pi-border-strong bg-pi-surface text-pi-text hover:bg-pi-surface-hover disabled:cursor-not-allowed disabled:opacity-40"
                 (click)="prevPage()"
-            >
-                <pi-icon name="chevron-left" [size]="14" />
-            </button>
+            ></button>
             <button
+                pi-button
+                variant="default"
+                size="sm"
+                icon="chevron-right"
                 type="button"
                 aria-label="Next page"
                 [disabled]="page() >= totalPages()"
-                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-pi-md border border-pi-border-strong bg-pi-surface text-pi-text hover:bg-pi-surface-hover disabled:cursor-not-allowed disabled:opacity-40"
                 (click)="nextPage()"
-            >
-                <pi-icon name="chevron-right" [size]="14" />
-            </button>
+            ></button>
         </div>
     </div>
 </div>

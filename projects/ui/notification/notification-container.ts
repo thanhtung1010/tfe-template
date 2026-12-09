@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ButtonComponent } from 'pi/button';
 import { IconComponent } from 'pi/icon';
 import { PiNotificationService } from './notification.service';
 import { IPiNotificationItem, PI_NOTIFICATION_TYPE } from './notification.types';
@@ -19,7 +20,7 @@ const TYPE_COLOR: Record<PI_NOTIFICATION_TYPE, string> = {
 
 @Component({
     selector: 'pi-notification-container',
-    imports: [IconComponent],
+    imports: [ButtonComponent, IconComponent],
     template: `
         <div
             aria-live="polite"
@@ -36,13 +37,15 @@ const TYPE_COLOR: Record<PI_NOTIFICATION_TYPE, string> = {
                             <h4 class="text-sm font-semibold text-pi-text">{{ item.title }}</h4>
                         </div>
                         <button
+                            pi-button
+                            variant="text"
+                            size="sm"
+                            icon="x"
                             type="button"
                             aria-label="Close notification"
-                            class="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-muted transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                            class="!h-6 !w-6 shrink-0 text-pi-text-muted"
                             (click)="dismiss(item.id)"
-                        >
-                            <pi-icon name="x" [size]="14" />
-                        </button>
+                        ></button>
                     </div>
 
                     @if (item.description) {
@@ -54,8 +57,10 @@ const TYPE_COLOR: Record<PI_NOTIFICATION_TYPE, string> = {
                     @if (item.actionText) {
                         <div class="flex justify-end gap-2 pt-1">
                             <button
+                                pi-button
+                                variant="primary"
+                                size="sm"
                                 type="button"
-                                class="inline-flex h-8 cursor-pointer items-center justify-center rounded-pi-md bg-pi-primary px-3 text-xs font-semibold text-pi-primary-fg hover:bg-pi-primary-hover"
                                 (click)="triggerAction(item)"
                             >
                                 {{ item.actionText }}

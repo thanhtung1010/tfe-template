@@ -12,12 +12,13 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
+import { ButtonComponent } from 'pi/button';
 import { PI_OVERLAY_PLACEMENT, PiOverlayService } from 'pi/internal/overlay';
 import { IconComponent } from 'pi/icon';
 
 @Component({
     selector: 'pi-popconfirm',
-    imports: [IconComponent],
+    imports: [ButtonComponent, IconComponent],
     template: `
         <span #triggerRef class="inline-flex" (click)="toggle()">
             <ng-content />
@@ -36,16 +37,15 @@ import { IconComponent } from 'pi/icon';
                     <span class="text-[13px] font-semibold text-pi-text">{{ title() }}</span>
                 </div>
                 <div class="mt-3 flex justify-end gap-2">
-                    <button
-                        type="button"
-                        class="inline-flex h-8 cursor-pointer items-center justify-center rounded-pi-md border border-pi-border-strong bg-pi-surface px-3 text-xs font-semibold text-pi-text hover:bg-pi-surface-hover"
-                        (click)="onCancel()"
-                    >
+                    <button pi-button variant="default" size="sm" type="button" (click)="onCancel()">
                         {{ cancelText() }}
                     </button>
                     <button
+                        pi-button
+                        variant="primary"
+                        [danger]="danger()"
+                        size="sm"
                         type="button"
-                        [class]="confirmBtnClasses()"
                         (click)="onConfirm()"
                     >
                         {{ confirmText() }}

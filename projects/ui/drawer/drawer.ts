@@ -13,15 +13,15 @@ import {
     output,
     viewChild,
 } from '@angular/core';
+import { ButtonComponent } from 'pi/button';
 import { PiOverlayService } from 'pi/internal/overlay';
-import { IconComponent } from 'pi/icon';
 
 @Directive({ selector: '[piDrawerFooter]' })
 export class PiDrawerFooterDirective {}
 
 @Component({
     selector: 'pi-drawer',
-    imports: [IconComponent],
+    imports: [ButtonComponent],
     templateUrl: './drawer.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
