@@ -90,7 +90,7 @@ export class ButtonDemoPageComponent {
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Shows spinner via pi-svg-loader and locks interaction.',
+            description: 'Shows spinner via pi-icon and locks interaction.',
         },
         {
             name: 'disabled',
@@ -104,7 +104,7 @@ export class ButtonDemoPageComponent {
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Icon name passed to <pi-svg-loader>.',
+            description: 'Icon name passed to <pi-icon>.',
         },
         {
             name: 'iconPosition',

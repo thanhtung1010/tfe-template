@@ -6,7 +6,7 @@ import {
     inject,
     input,
 } from '@angular/core';
-import { PI_ICON_SPINNER, SvgLoaderComponent, SvgLoaderService } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { PI_SPIN_SIZE } from './spin.types';
 
 const SPIN_PIXEL_SIZES: Record<PI_SPIN_SIZE, number> = {
@@ -17,7 +17,7 @@ const SPIN_PIXEL_SIZES: Record<PI_SPIN_SIZE, number> = {
 
 @Component({
     selector: 'pi-spin',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './spin.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -25,18 +25,11 @@ const SPIN_PIXEL_SIZES: Record<PI_SPIN_SIZE, number> = {
     },
 })
 export class SpinComponent {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly size = input<PI_SPIN_SIZE>('md');
     readonly tip = input<string>('');
     readonly spinning = input(true, { transform: booleanAttribute });
     readonly overlay = input(false, { transform: booleanAttribute });
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-spinner': PI_ICON_SPINNER,
-        });
-    }
 
     protected readonly hostClasses = computed(() =>
         this.overlay() ? 'relative block' : 'inline-flex flex-col items-center justify-center'

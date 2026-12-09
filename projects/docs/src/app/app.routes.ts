@@ -13,11 +13,11 @@ export const routes: Routes = [
             import('./pages/overview/overview').then((m) => m.OverviewPageComponent),
     },
     {
-        path: 'components/svg-loader',
-        title: 'SvgLoader — Pi UI',
+        path: 'components/icon',
+        title: 'Icon — Pi UI',
         loadComponent: () =>
-            import('./pages/svg-loader-demo/svg-loader-demo').then(
-                (m) => m.SvgLoaderDemoPageComponent
+            import('./pages/icon-demo/icon-demo').then(
+                (m) => m.IconDemoPageComponent
             ),
     },
     {
@@ -36,7 +36,7 @@ export const routes: Routes = [
     },
     {
         path: 'components/float-button',
-        title: 'FloatButton — Pi UI',
+        title: 'Float Button — Pi UI',
         loadComponent: () =>
             import('./pages/float-button-demo/float-button-demo').then(
                 (m) => m.FloatButtonDemoPageComponent
@@ -108,7 +108,7 @@ export const routes: Routes = [
     },
     {
         path: 'components/input-number',
-        title: 'InputNumber — Pi UI',
+        title: 'Input Number — Pi UI',
         loadComponent: () =>
             import('./pages/input-number-demo/input-number-demo').then(
                 (m) => m.InputNumberDemoPageComponent
@@ -182,7 +182,7 @@ export const routes: Routes = [
     },
     {
         path: 'components/page-header',
-        title: 'PageHeader — Pi UI',
+        title: 'Page Header — Pi UI',
         loadComponent: () =>
             import('./pages/page-header-demo/page-header-demo').then(
                 (m) => m.PageHeaderDemoPageComponent
@@ -336,7 +336,7 @@ export const routes: Routes = [
     },
     {
         path: 'components/date-picker',
-        title: 'DatePicker — Pi UI',
+        title: 'Date Picker — Pi UI',
         loadComponent: () =>
             import('./pages/date-picker-demo/date-picker-demo').then(
                 (m) => m.DatePickerDemoPageComponent
@@ -344,7 +344,7 @@ export const routes: Routes = [
     },
     {
         path: 'components/time-picker',
-        title: 'TimePicker — Pi UI',
+        title: 'Time Picker — Pi UI',
         loadComponent: () =>
             import('./pages/time-picker-demo/time-picker-demo').then(
                 (m) => m.TimePickerDemoPageComponent

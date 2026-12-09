@@ -65,7 +65,7 @@ export class ResultDemoPageComponent {
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Overrides the default status icon via <pi-svg-loader>.',
+            description: 'Overrides the default status icon via <pi-icon>.',
         },
         {
             name: '[piResultExtra]',

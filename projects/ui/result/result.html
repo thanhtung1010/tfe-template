@@ -1,7 +1,7 @@
 <div class="flex flex-col items-center justify-center px-6 py-8 text-center">
     @if (showIconBadge()) {
         <div [class]="badgeClasses()">
-            <pi-svg-loader [name]="resolvedIconName()" [size]="28" />
+            <pi-icon [name]="resolvedIconName()" [size]="28" />
         </div>
     } @else {
         <div class="inline-flex h-14 min-w-[72px] items-center justify-center rounded-pi-xl border border-pi-border-strong bg-pi-surface px-4 font-mono text-xl font-bold text-pi-primary">

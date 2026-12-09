@@ -15,17 +15,17 @@ export class MenuDemoPageComponent {
     protected readonly collapsed = signal(false);
 
     protected readonly items: readonly IPiMenuItem[] = [
-        { key: 'overview', label: 'Overview', icon: 'pi-home' },
+        { key: 'overview', label: 'Overview', icon: 'home' },
         {
             key: 'components',
             label: 'Components',
-            icon: 'pi-layers',
+            icon: 'layers',
             children: [
                 { key: 'buttons', label: 'Buttons' },
                 { key: 'navigation', label: 'Navigation' },
             ],
         },
-        { key: 'files', label: 'Assets', icon: 'pi-folder', badge: '4' },
+        { key: 'files', label: 'Assets', icon: 'folder', badge: '4' },
     ];
 
     protected readonly code = `<pi-menu [items]="items" [(selectedKey)]="selectedKey" [collapsed]="collapsed()" />`;

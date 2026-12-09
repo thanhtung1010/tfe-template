@@ -17,7 +17,7 @@
         "moduleResolution": "bundler",
         "paths": {
             "pi": ["./projects/ui/src/index.ts"],
-            "pi/svg-loader": ["./projects/ui/svg-loader/index.ts"],
+            "pi/icon": ["./projects/ui/icon/index.ts"],
             "pi/button": ["./projects/ui/button/index.ts"],
             "pi/input": ["./projects/ui/input/index.ts"],
             "pi/checkbox": ["./projects/ui/checkbox/index.ts"],

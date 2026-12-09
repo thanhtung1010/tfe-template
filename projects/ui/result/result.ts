@@ -5,14 +5,7 @@ import {
     inject,
     input,
 } from '@angular/core';
-import {
-    PI_ICON_CHECK,
-    PI_ICON_CLOSE,
-    PI_ICON_INFO_CIRCLE,
-    PI_ICON_WARNING_CIRCLE,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { PI_RESULT_STATUS } from './result.types';
 
 type SEMANTIC_RESULT_STATUS = 'success' | 'info' | 'warning' | 'error';
@@ -25,15 +18,15 @@ const STATUS_BADGE_CLASSES: Record<SEMANTIC_RESULT_STATUS, string> = {
 };
 
 const STATUS_DEFAULT_ICONS: Record<SEMANTIC_RESULT_STATUS, string> = {
-    success: 'pi-check',
-    info: 'pi-info-circle',
-    warning: 'pi-warning-circle',
-    error: 'pi-close',
+    success: 'check',
+    info: 'info',
+    warning: 'circle-alert',
+    error: 'x',
 };
 
 @Component({
     selector: 'pi-result',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './result.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -41,21 +34,11 @@ const STATUS_DEFAULT_ICONS: Record<SEMANTIC_RESULT_STATUS, string> = {
     },
 })
 export class ResultComponent {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly status = input<PI_RESULT_STATUS>('info');
     readonly title = input<string>('');
     readonly subTitle = input<string>('');
     readonly icon = input<string | undefined>(undefined);
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-check': PI_ICON_CHECK,
-            'pi-info-circle': PI_ICON_INFO_CIRCLE,
-            'pi-warning-circle': PI_ICON_WARNING_CIRCLE,
-            'pi-close': PI_ICON_CLOSE,
-        });
-    }
 
     protected readonly isHttpStatus = computed(() => {
         const s = this.status();
@@ -70,7 +53,7 @@ export class ResultComponent {
         const custom = this.icon();
         if (custom) return custom;
         const s = this.status();
-        return s === '404' || s === '403' ? 'pi-info-circle' : STATUS_DEFAULT_ICONS[s];
+        return s === '404' || s === '403' ? 'info' : STATUS_DEFAULT_ICONS[s];
     });
 
     protected readonly badgeClasses = computed(() => {

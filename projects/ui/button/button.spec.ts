@@ -32,7 +32,7 @@ describe('ButtonComponent', () => {
 
         expect(fixture.nativeElement.getAttribute('aria-busy')).toBe('true');
         expect(fixture.nativeElement.getAttribute('aria-disabled')).toBe('true');
-        expect(fixture.nativeElement.querySelector('pi-svg-loader')).toBeTruthy();
+        expect(fixture.nativeElement.querySelector('pi-icon')).toBeTruthy();
     });
 
     it('should block click events when disabled', () => {

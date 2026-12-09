@@ -8,7 +8,7 @@
     <span [class]="displayText() ? 'truncate text-pi-text' : 'truncate text-pi-text-muted'">
         {{ displayText() || placeholder() }}
     </span>
-    <pi-svg-loader name="pi-calendar" [size]="15" class="shrink-0 text-pi-text-muted" />
+    <pi-icon name="calendar" [size]="15" class="shrink-0 text-pi-text-muted" />
 </button>
 
 @if (open()) {
@@ -26,7 +26,7 @@
                 class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-secondary hover:bg-pi-surface-hover"
                 (click)="prevMonth()"
             >
-                <pi-svg-loader name="pi-chevron-left" [size]="15" />
+                <pi-icon name="chevron-left" [size]="15" />
             </button>
             <span class="text-sm font-semibold text-pi-text">{{ monthLabel() }}</span>
             <button
@@ -35,7 +35,7 @@
                 class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-secondary hover:bg-pi-surface-hover"
                 (click)="nextMonth()"
             >
-                <pi-svg-loader name="pi-chevron-right" [size]="15" />
+                <pi-icon name="chevron-right" [size]="15" />
             </button>
         </div>
 

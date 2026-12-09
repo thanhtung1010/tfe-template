@@ -18,7 +18,7 @@
 
     /* Custom elements default to display:inline, which breaks vertical margins and space-y-*. */
     docs-overview-page,
-    docs-svg-loader-demo-page,
+    docs-icon-demo-page,
     docs-button-demo-page,
     docs-typography-demo-page,
     docs-float-button-demo-page,

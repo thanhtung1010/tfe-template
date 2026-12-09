@@ -8,15 +8,7 @@ import {
     output,
     signal,
 } from '@angular/core';
-import {
-    PI_ICON_CHECK_CIRCLE,
-    PI_ICON_CLOSE,
-    PI_ICON_ERROR_CIRCLE,
-    PI_ICON_INFO_CIRCLE,
-    PI_ICON_WARNING_CIRCLE,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { PI_ALERT_TYPE } from './alert.types';
 
 const TYPE_CONTAINER_CLASSES: Record<PI_ALERT_TYPE, string> = {
@@ -41,15 +33,15 @@ const TYPE_TEXT_CLASSES: Record<PI_ALERT_TYPE, string> = {
 };
 
 const TYPE_DEFAULT_ICONS: Record<PI_ALERT_TYPE, string> = {
-    info: 'pi-info-circle',
-    success: 'pi-check-circle',
-    warning: 'pi-warning-circle',
-    error: 'pi-error-circle',
+    info: 'info',
+    success: 'circle-check',
+    warning: 'circle-alert',
+    error: 'circle-x',
 };
 
 @Component({
     selector: 'pi-alert',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './alert.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -57,7 +49,6 @@ const TYPE_DEFAULT_ICONS: Record<PI_ALERT_TYPE, string> = {
     },
 })
 export class AlertComponent {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly type = input<PI_ALERT_TYPE>('info');
     readonly title = input<string>('');
@@ -73,16 +64,6 @@ export class AlertComponent {
     protected readonly visible = signal(true);
 
     protected readonly hostClasses = computed(() => (this.visible() ? 'block' : 'hidden'));
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-info-circle': PI_ICON_INFO_CIRCLE,
-            'pi-check-circle': PI_ICON_CHECK_CIRCLE,
-            'pi-warning-circle': PI_ICON_WARNING_CIRCLE,
-            'pi-error-circle': PI_ICON_ERROR_CIRCLE,
-            'pi-close': PI_ICON_CLOSE,
-        });
-    }
 
     protected readonly shouldShowIcon = computed(() => this.showIcon() || this.banner());
 

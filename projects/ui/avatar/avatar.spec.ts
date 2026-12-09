@@ -41,7 +41,7 @@ describe('AvatarComponent', () => {
     it('should fall back to icon when no src or text is provided', () => {
         fixture.detectChanges();
 
-        expect(fixture.nativeElement.querySelector('pi-svg-loader')).toBeTruthy();
+        expect(fixture.nativeElement.querySelector('pi-icon')).toBeTruthy();
     });
 
     it('should fall back to text/icon when image fails to load', () => {

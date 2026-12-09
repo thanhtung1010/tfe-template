@@ -7,11 +7,8 @@ import {
     inject,
     input,
 } from '@angular/core';
-import { SvgLoaderComponent, SvgLoaderService } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { PI_EMPTY_VARIANT } from './empty.types';
-
-const PI_ICON_INBOX =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>';
 
 @Directive({
     selector: '[piEmptyIcon]',
@@ -20,7 +17,7 @@ export class EmptyIconDirective {}
 
 @Component({
     selector: 'pi-empty',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './empty.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -28,12 +25,11 @@ export class EmptyIconDirective {}
     },
 })
 export class EmptyComponent {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly variant = input<PI_EMPTY_VARIANT>('default');
     readonly title = input<string>('No data');
     readonly description = input<string>('');
-    readonly icon = input<string>('pi-inbox');
+    readonly icon = input<string>('inbox');
 
     protected readonly customIcon = contentChild(EmptyIconDirective);
 
@@ -69,11 +65,6 @@ export class EmptyComponent {
             : 'max-w-sm text-sm text-pi-text-muted'
     );
 
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-inbox': PI_ICON_INBOX,
-        });
-    }
 }
 
 export { EmptyComponent as PiEmpty };

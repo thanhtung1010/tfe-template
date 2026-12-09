@@ -7,13 +7,7 @@ import {
     input,
     model,
 } from '@angular/core';
-import {
-    PI_ICON_CHEVRON_DOWN,
-    PI_ICON_CHEVRON_LEFT,
-    PI_ICON_CHEVRON_RIGHT,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { PI_PAGINATION_SIZE } from './pagination.types';
 
 interface IPaginationToken {
@@ -26,7 +20,7 @@ interface IPaginationToken {
 
 @Component({
     selector: 'pi-pagination',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './pagination.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -34,7 +28,6 @@ interface IPaginationToken {
     },
 })
 export class PaginationComponent {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly page = model<number>(1);
     readonly pageSize = model<number>(20);
@@ -45,14 +38,6 @@ export class PaginationComponent {
     readonly showTotal = input(false, { transform: booleanAttribute });
     readonly showSizeChanger = input(false, { transform: booleanAttribute });
     readonly pageSizeOptions = input<ReadonlyArray<number>>([10, 20, 50, 100]);
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-chevron-left': PI_ICON_CHEVRON_LEFT,
-            'pi-chevron-right': PI_ICON_CHEVRON_RIGHT,
-            'pi-chevron-down': PI_ICON_CHEVRON_DOWN,
-        });
-    }
 
     protected readonly totalPages = computed(() =>
         Math.max(1, Math.ceil(this.total() / Math.max(1, this.pageSize())))

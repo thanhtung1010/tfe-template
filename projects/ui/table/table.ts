@@ -8,25 +8,12 @@ import {
     model,
     signal,
 } from '@angular/core';
-import {
-    PI_ICON_CHECK,
-    PI_ICON_CHEVRON_LEFT,
-    PI_ICON_CHEVRON_RIGHT,
-    PI_ICON_SPINNER,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { IPiTableColumn, PI_TABLE_SORT_DIR } from './table.types';
-
-const SORT_SVG =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>';
-
-const MINUS_SVG =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></svg>';
 
 @Component({
     selector: 'pi-table',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './table.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -34,7 +21,6 @@ const MINUS_SVG =
     },
 })
 export class PiTable {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly columns = input<readonly IPiTableColumn[]>([]);
     readonly data = input<readonly Record<string, unknown>[]>([]);
@@ -48,17 +34,6 @@ export class PiTable {
 
     protected readonly sortKey = signal<string>('');
     protected readonly sortDir = signal<PI_TABLE_SORT_DIR>(null);
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-check': PI_ICON_CHECK,
-            'pi-minus': MINUS_SVG,
-            'pi-sort': SORT_SVG,
-            'pi-spinner': PI_ICON_SPINNER,
-            'pi-chevron-left': PI_ICON_CHEVRON_LEFT,
-            'pi-chevron-right': PI_ICON_CHEVRON_RIGHT,
-        });
-    }
 
     protected readonly sortedData = computed(() => {
         const list = [...this.data()];

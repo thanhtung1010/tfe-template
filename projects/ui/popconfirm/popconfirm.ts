@@ -13,11 +13,11 @@ import {
     viewChild,
 } from '@angular/core';
 import { PI_OVERLAY_PLACEMENT, PiOverlayService } from 'pi/internal/overlay';
-import { PI_ICON_WARNING_CIRCLE, SvgLoaderComponent, SvgLoaderService } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 
 @Component({
     selector: 'pi-popconfirm',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     template: `
         <span #triggerRef class="inline-flex" (click)="toggle()">
             <ng-content />
@@ -32,7 +32,7 @@ import { PI_ICON_WARNING_CIRCLE, SvgLoaderComponent, SvgLoaderService } from 'pi
                 [style.left.px]="coords().left"
             >
                 <div class="flex items-start gap-2.5">
-                    <pi-svg-loader name="pi-warning-circle" [size]="16" class="mt-0.5 shrink-0 text-pi-warning" />
+                    <pi-icon name="circle-alert" [size]="16" class="mt-0.5 shrink-0 text-pi-warning" />
                     <span class="text-[13px] font-semibold text-pi-text">{{ title() }}</span>
                 </div>
                 <div class="mt-3 flex justify-end gap-2">
@@ -61,7 +61,6 @@ import { PI_ICON_WARNING_CIRCLE, SvgLoaderComponent, SvgLoaderService } from 'pi
 })
 export class PiPopconfirm {
     private readonly _overlay = inject(PiOverlayService);
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly title = input<string>('Are you sure?');
     readonly confirmText = input<string>('Confirm');
@@ -86,7 +85,6 @@ export class PiPopconfirm {
     });
 
     constructor() {
-        this._svgService.registerIcons({ 'pi-warning-circle': PI_ICON_WARNING_CIRCLE });
 
         effect((onCleanup) => {
             if (!this.open()) return;

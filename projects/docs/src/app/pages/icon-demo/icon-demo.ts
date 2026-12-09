@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { ButtonComponent } from 'pi/button';
 import { InputComponent } from 'pi/input';
-import { SvgLoaderComponent, SvgLoaderService } from 'pi/svg-loader';
+import { IconComponent, IconService } from 'pi/icon';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -171,20 +171,20 @@ const CATEGORY_KEYWORDS: Record<Exclude<ICON_CATEGORY, 'All'>, readonly string[]
 };
 
 @Component({
-    selector: 'docs-svg-loader-demo-page',
+    selector: 'docs-icon-demo-page',
     imports: [
         DemoCardComponent,
         ApiTableComponent,
-        SvgLoaderComponent,
+        IconComponent,
         ButtonComponent,
         InputComponent,
     ],
-    templateUrl: './svg-loader-demo.html',
+    templateUrl: './icon-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SvgLoaderDemoPageComponent {
+export class IconDemoPageComponent {
     private readonly _platformId = inject(PLATFORM_ID);
-    private readonly _svgService = inject(SvgLoaderService);
+    private readonly _iconService = inject(IconService);
 
     protected readonly rotation = signal(45);
     protected readonly searchQuery = signal('');
@@ -193,15 +193,8 @@ export class SvgLoaderDemoPageComponent {
     protected readonly copiedIconName = signal<string>('rocket');
     protected readonly recentlyCopied = signal<string | null>(null);
 
-    constructor() {
-        this._svgService.registerIcon(
-            'demo-badge',
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2Z"/></svg>'
-        );
-    }
-
     protected readonly allIcons = computed<readonly string[]>(() => {
-        const loaded = this._svgService.spriteSymbols();
+        const loaded = this._iconService.spriteSymbols();
         if (loaded.length === 0) {
             return STARTER_SPRITE_ICONS;
         }
@@ -212,8 +205,8 @@ export class SvgLoaderDemoPageComponent {
     });
 
     protected readonly totalIconCount = computed(() => {
-        const loaded = this._svgService.spriteSymbols();
-        return loaded.length > 0 ? loaded.length : 2506;
+        const loaded = this._iconService.spriteSymbols();
+        return loaded.length > 0 ? loaded.length : 2538;
     });
 
     protected readonly filteredIcons = computed<readonly string[]>(() => {
@@ -248,7 +241,7 @@ export class SvgLoaderDemoPageComponent {
     );
 
     protected readonly copiedSnippet = computed(
-        () => `<pi-svg-loader name="${this.copiedIconName()}" />`
+        () => `<pi-icon name="${this.copiedIconName()}" />`
     );
 
     protected readonly categoryPills = computed<readonly IIconCategoryPill[]>(() => {
@@ -279,14 +272,23 @@ export class SvgLoaderDemoPageComponent {
         });
     });
 
-    protected readonly inlineHtml = `<pi-svg-loader name="demo-badge" [size]="28" class="text-pi-highlight" />
-<pi-svg-loader name="sparkles" [size]="28" [spin]="true" class="text-pi-warning" />
-<pi-svg-loader name="rocket" [size]="28" [rotate]="rotation()" class="text-pi-success" />`;
+    protected readonly inlineHtml = `<pi-icon name="star" [size]="28" class="text-pi-highlight" label="Featured" />
+<pi-icon name="sparkles" [size]="28" [spin]="true" class="text-pi-warning" />
+<pi-icon name="rocket" [size]="28" [rotate]="rotation()" class="text-pi-success" />`;
 
-    protected readonly inlineTs = `private readonly _svgService = inject(SvgLoaderService);
+    protected readonly inlineTs = `// 1. Configure default sprite sheet in app.config.ts
+providePiIcon({ spriteUrl: '/assets/svg/sprite.svg' });
 
-constructor() {
-    this._svgService.registerIcon('demo-badge', '<svg viewBox="0 0 24 24">...</svg>');
+// 2. Dynamically register custom icons or additional sprites (SSR-safe)
+private readonly _iconService = inject(IconService);
+
+async loadCustomIcons(): Promise<void> {
+    await this._iconService.registerIcon('brand-logo', '/assets/svg/brand-logo.svg');
+    await this._iconService.registerIcons({
+        'custom-a': '/assets/svg/custom-a.svg',
+        'custom-b': '/assets/svg/custom-b.svg',
+    });
+    await this._iconService.registerSprite('/assets/svg/extra-sprite.svg');
 }`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
@@ -362,7 +364,7 @@ constructor() {
     }
 
     protected async onCopyIcon(iconName: string): Promise<void> {
-        const snippet = `<pi-svg-loader name="${iconName}" />`;
+        const snippet = `<pi-icon name="${iconName}" />`;
         this.copiedIconName.set(iconName);
         this.recentlyCopied.set(iconName);
 

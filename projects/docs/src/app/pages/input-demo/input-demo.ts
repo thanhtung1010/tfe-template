@@ -143,7 +143,7 @@ protected readonly profileForm = form(this._signalModel, (path) => {
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Icons rendered via <pi-svg-loader>.',
+            description: 'Icons rendered via <pi-icon>.',
         },
         {
             name: 'addonBefore / addonAfter',

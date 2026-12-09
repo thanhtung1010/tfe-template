@@ -6,17 +6,12 @@ import {
     inject,
     input,
 } from '@angular/core';
-import {
-    PI_ICON_CHECK,
-    PI_ICON_CLOSE,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { PI_STEPS_CONTEXT, PI_STEP_STATUS } from './steps.types';
 
 @Component({
     selector: 'pi-step',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './step.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -25,7 +20,6 @@ import { PI_STEPS_CONTEXT, PI_STEP_STATUS } from './steps.types';
 })
 export class StepComponent {
     private readonly _ctx = inject(PI_STEPS_CONTEXT, { optional: true });
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly title = input<string>('');
     readonly description = input<string>('');
@@ -34,13 +28,6 @@ export class StepComponent {
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly stepIndex = input<number | undefined>(undefined);
     readonly lastStep = input<boolean | undefined>(undefined);
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-check': PI_ICON_CHECK,
-            'pi-close': PI_ICON_CLOSE,
-        });
-    }
 
     protected readonly resolvedIndex = computed(() => {
         const explicit = this.stepIndex();

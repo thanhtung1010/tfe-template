@@ -1,7 +1,7 @@
 @if (visible()) {
     <div [class]="containerClasses()" [attr.role]="ariaRole()">
         @if (shouldShowIcon()) {
-            <pi-svg-loader
+            <pi-icon
                 [name]="resolvedIconName()"
                 [size]="iconSize()"
                 [class]="iconClasses()"
@@ -34,7 +34,7 @@
                 @if (closeText(); as label) {
                     <span class="text-xs font-medium">{{ label }}</span>
                 } @else {
-                    <pi-svg-loader name="pi-close" [size]="14" />
+                    <pi-icon name="x" [size]="14" />
                 }
             </button>
         }

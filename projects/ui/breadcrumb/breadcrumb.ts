@@ -7,12 +7,7 @@ import {
     output,
     signal,
 } from '@angular/core';
-import {
-    PI_ICON_CHEVRON_RIGHT,
-    PI_ICON_MORE_HORIZONTAL,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { BreadcrumbItemComponent } from './breadcrumb-item';
 import { IBreadcrumbItem, PI_BREADCRUMB_SEPARATOR } from './breadcrumb.types';
 
@@ -25,7 +20,7 @@ interface IRenderedBreadcrumbEntry {
 
 @Component({
     selector: 'pi-breadcrumb',
-    imports: [BreadcrumbItemComponent, SvgLoaderComponent],
+    imports: [BreadcrumbItemComponent, IconComponent],
     templateUrl: './breadcrumb.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -33,7 +28,6 @@ interface IRenderedBreadcrumbEntry {
     },
 })
 export class BreadcrumbComponent {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly items = input<ReadonlyArray<IBreadcrumbItem>>([]);
     readonly separator = input<PI_BREADCRUMB_SEPARATOR>('/');
@@ -43,13 +37,6 @@ export class BreadcrumbComponent {
     readonly itemClick = output<IBreadcrumbItem>();
 
     protected readonly expanded = signal(false);
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-chevron-right': PI_ICON_CHEVRON_RIGHT,
-            'pi-more-horizontal': PI_ICON_MORE_HORIZONTAL,
-        });
-    }
 
     protected readonly isChevronSeparator = computed(() => {
         const sep = this.separator();

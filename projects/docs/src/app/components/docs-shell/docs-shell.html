@@ -14,7 +14,7 @@
 
             <a routerLink="/overview" class="flex items-center gap-2.5 no-underline">
                 <span class="flex size-8 items-center justify-center rounded-pi-md bg-pi-primary text-pi-primary-fg">
-                    <pi-svg-loader name="layers" [size]="18" />
+                    <pi-icon name="layers" [size]="18" />
                 </span>
                 <div class="flex items-center gap-2">
                     <span class="text-[17px] font-bold tracking-tight text-pi-text">pi</span>
@@ -38,7 +38,7 @@
                 [attr.aria-label]="themeService.themeLabel()"
                 (click)="onToggleTheme()"
             >
-                <pi-svg-loader [name]="themeService.themeIcon()" [size]="14" />
+                <pi-icon [name]="themeService.themeIcon()" [size]="14" />
             </button>
         </div>
     </header>
@@ -61,7 +61,7 @@
                         class="flex items-center gap-2 rounded-pi-md border border-transparent px-3 py-2 text-[13.5px] font-medium text-pi-text-secondary no-underline transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
                         (click)="onCloseMobileMenu()"
                     >
-                        <pi-svg-loader name="home" [size]="15" />
+                        <pi-icon name="home" [size]="15" />
                         <span>Overview</span>
                     </a>
                 </div>

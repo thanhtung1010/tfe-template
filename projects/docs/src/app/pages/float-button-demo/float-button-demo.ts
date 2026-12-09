@@ -73,7 +73,7 @@ export class FloatButtonDemoPageComponent implements AfterViewInit {
             kind: 'input',
             type: 'string | undefined',
             defaultValue: "'sparkles'",
-            description: 'Icon name rendered via <pi-svg-loader> (defaults to arrow-up in backTop mode).',
+            description: 'Icon name rendered via <pi-icon> (defaults to arrow-up in backTop mode).',
         },
         {
             name: 'type',

@@ -1,28 +1,25 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SvgLoaderComponent } from './svg-loader';
-import { SvgLoaderService } from './svg-loader.service';
-import { providePiSvgLoader } from './svg-loader.tokens';
+import { IconComponent } from './icon';
+import { IconService } from './icon.service';
+import { providePiIcon } from './icon.tokens';
 
-describe('SvgLoaderComponent', () => {
-    let fixture: ComponentFixture<SvgLoaderComponent>;
-    let service: SvgLoaderService;
+describe('IconComponent', () => {
+    let fixture: ComponentFixture<IconComponent>;
+    let service: IconService;
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [SvgLoaderComponent],
+            imports: [IconComponent],
             providers: [
-                providePiSvgLoader({
+                providePiIcon({
                     defaultSize: 20,
                     symbolPrefix: 'icon-',
-                    icons: {
-                        'inline-star': '<svg viewBox="0 0 24 24"><path d="M12 2l2 7h7l-5.5 4 2 7-5.5-4-5.5 4 2-7L3 9h7z"/></svg>',
-                    },
                 }),
             ],
         }).compileComponents();
 
-        fixture = TestBed.createComponent(SvgLoaderComponent);
-        service = TestBed.inject(SvgLoaderService);
+        fixture = TestBed.createComponent(IconComponent);
+        service = TestBed.inject(IconService);
     });
 
     it('should create', () => {
@@ -40,27 +37,25 @@ describe('SvgLoaderComponent', () => {
         expect(fixture.nativeElement.getAttribute('aria-hidden')).toBe('true');
     });
 
-    it('should render sanitized inline registered icons and expose label accessibility', () => {
-        fixture.componentRef.setInput('name', 'inline-star');
-        fixture.componentRef.setInput('label', 'Star icon');
+    it('should expose label accessibility and transform inputs', () => {
+        fixture.componentRef.setInput('name', 'sparkles');
+        fixture.componentRef.setInput('label', 'Sparkles icon');
         fixture.componentRef.setInput('size', 28);
         fixture.componentRef.setInput('spin', true);
         fixture.detectChanges();
 
         expect(fixture.nativeElement.querySelector('svg')).toBeTruthy();
         expect(fixture.nativeElement.getAttribute('role')).toBe('img');
-        expect(fixture.nativeElement.getAttribute('aria-label')).toBe('Star icon');
+        expect(fixture.nativeElement.getAttribute('aria-label')).toBe('Sparkles icon');
         expect(fixture.nativeElement.style.width).toBe('28px');
         expect(fixture.nativeElement.className).toContain('animate-spin');
     });
 
-    it('should strip unsafe script tags when registering icons', () => {
-        service.registerIcon(
-            'xss-test',
+    it('should strip unsafe script tags when sanitizing svg', () => {
+        const sanitized = service.sanitizeSvg(
             '<svg viewBox="0 0 24 24"><script>alert(1)</script><path onload="alert(2)" d="M0 0h24v24H0z"/></svg>'
         );
 
-        const sanitized = service.getInlineIcon('xss-test') ?? '';
         expect(sanitized).not.toContain('<script');
         expect(sanitized).not.toContain('onload');
     });

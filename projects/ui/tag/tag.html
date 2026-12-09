@@ -10,9 +10,9 @@
         (keydown.space)="$event.preventDefault(); onTagClick()"
     >
         @if (checkable() && checked() && !icon()) {
-            <pi-svg-loader name="pi-check" [size]="iconSize()" class="shrink-0" />
+            <pi-icon name="check" [size]="iconSize()" class="shrink-0" />
         } @else if (icon(); as iconName) {
-            <pi-svg-loader [name]="iconName" [size]="iconSize()" class="shrink-0" />
+            <pi-icon [name]="iconName" [size]="iconSize()" class="shrink-0" />
         }
 
         <span class="truncate">
@@ -27,7 +27,7 @@
                 class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xs p-0.5 opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed"
                 (click)="onClose($event)"
             >
-                <pi-svg-loader name="pi-close" [size]="12" />
+                <pi-icon name="x" [size]="12" />
             </button>
         }
     </span>

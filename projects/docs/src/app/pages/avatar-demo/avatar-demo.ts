@@ -61,8 +61,8 @@ export class AvatarDemoPageComponent {
             name: 'icon',
             kind: 'input',
             type: 'string | undefined',
-            defaultValue: "'pi-user'",
-            description: 'Icon name passed to <pi-svg-loader> when no image or text is set.',
+            defaultValue: "'user'",
+            description: 'Icon name passed to <pi-icon> when no image or text is set.',
         },
         {
             name: 'size',

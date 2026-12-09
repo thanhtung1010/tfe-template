@@ -12,7 +12,7 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
-import { PI_ICON_CHECK, PI_ICON_COPY, SvgLoaderComponent, SvgLoaderService } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import {
     PI_TYPOGRAPHY_COLOR,
     PI_TYPOGRAPHY_VARIANT,
@@ -95,7 +95,7 @@ function transformCopyable(value: unknown): boolean | string {
 
 @Component({
     selector: 'pi-typography, [pi-typography], [pi-text]',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './typography.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -105,7 +105,6 @@ function transformCopyable(value: unknown): boolean | string {
 export class TypographyComponent {
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
-    private readonly _svgService = inject(SvgLoaderService);
     private readonly _isCustomTag =
         this._elementRef.nativeElement.tagName.toLowerCase() === 'pi-typography';
     private readonly _projectedContent =
@@ -128,20 +127,13 @@ export class TypographyComponent {
 
     private readonly _justCopied = signal(false);
 
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-copy': PI_ICON_COPY,
-            'pi-check': PI_ICON_CHECK,
-        });
-    }
-
     protected readonly isCopyable = computed(() => {
         const val = this.copyable();
         return val === true || (typeof val === 'string' && val.length > 0);
     });
 
     protected readonly copyIconName = computed(() =>
-        this._justCopied() ? 'pi-check' : 'pi-copy'
+        this._justCopied() ? 'check' : 'copy'
     );
 
     protected readonly copyButtonLabel = computed(() =>

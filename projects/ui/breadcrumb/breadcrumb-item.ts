@@ -8,18 +8,11 @@ import {
     output,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-    PI_ICON_FILE_TEXT,
-    PI_ICON_FOLDER,
-    PI_ICON_HOME,
-    PI_ICON_LAYERS,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 
 @Component({
     selector: 'pi-breadcrumb-item',
-    imports: [RouterLink, SvgLoaderComponent],
+    imports: [RouterLink, IconComponent],
     templateUrl: './breadcrumb-item.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -27,7 +20,6 @@ import {
     },
 })
 export class BreadcrumbItemComponent {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly label = input<string>('');
     readonly href = input<string | undefined>(undefined);
@@ -37,15 +29,6 @@ export class BreadcrumbItemComponent {
     readonly disabled = input(false, { transform: booleanAttribute });
 
     readonly itemClick = output<MouseEvent>();
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-home': PI_ICON_HOME,
-            'pi-folder': PI_ICON_FOLDER,
-            'pi-layers': PI_ICON_LAYERS,
-            'pi-file-text': PI_ICON_FILE_TEXT,
-        });
-    }
 
     protected readonly hasRouterLink = computed(() => this.routerLink() !== undefined && !this.active() && !this.disabled());
     protected readonly hasHref = computed(() => this.href() !== undefined && !this.hasRouterLink() && !this.active() && !this.disabled());

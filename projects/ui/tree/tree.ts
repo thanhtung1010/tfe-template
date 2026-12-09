@@ -7,19 +7,8 @@ import {
     input,
     model,
 } from '@angular/core';
-import {
-    PI_ICON_CHECK,
-    PI_ICON_CHEVRON_DOWN,
-    PI_ICON_CHEVRON_RIGHT,
-    PI_ICON_FILE_TEXT,
-    PI_ICON_FOLDER,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { IPiTreeNode } from './tree.types';
-
-const MINUS_SVG =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></svg>';
 
 function collectDescendantKeys(node: IPiTreeNode): string[] {
     const keys: string[] = [];
@@ -32,7 +21,7 @@ function collectDescendantKeys(node: IPiTreeNode): string[] {
 
 @Component({
     selector: 'pi-tree',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './tree.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -40,7 +29,6 @@ function collectDescendantKeys(node: IPiTreeNode): string[] {
     },
 })
 export class PiTree {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly nodes = input<readonly IPiTreeNode[]>([]);
     readonly checkable = input(false, { transform: booleanAttribute });
@@ -48,17 +36,6 @@ export class PiTree {
     readonly expandedKeys = model<readonly string[]>([]);
     readonly checkedKeys = model<readonly string[]>([]);
     readonly selectedKey = model<string>('');
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-chevron-down': PI_ICON_CHEVRON_DOWN,
-            'pi-chevron-right': PI_ICON_CHEVRON_RIGHT,
-            'pi-check': PI_ICON_CHECK,
-            'pi-minus': MINUS_SVG,
-            'pi-folder': PI_ICON_FOLDER,
-            'pi-file-text': PI_ICON_FILE_TEXT,
-        });
-    }
 
     protected readonly visibleRows = computed(() => {
         const expanded = new Set(this.expandedKeys());

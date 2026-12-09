@@ -15,13 +15,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
-import {
-    PI_ICON_CLOSE_CIRCLE,
-    PI_ICON_EYE,
-    PI_ICON_EYE_OFF,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { PI_INPUT_SIZE, PI_INPUT_STATUS, PI_INPUT_TYPE, PI_INPUT_VARIANT } from './input.types';
 
 const SIZE_WRAPPER_CLASSES: Record<PI_INPUT_SIZE, string> = {
@@ -38,7 +32,7 @@ const ADDON_SIZE_CLASSES: Record<PI_INPUT_SIZE, string> = {
 
 @Component({
     selector: 'pi-input',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './input.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -53,7 +47,6 @@ const ADDON_SIZE_CLASSES: Record<PI_INPUT_SIZE, string> = {
     },
 })
 export class InputComponent implements ControlValueAccessor, FormValueControl<string> {
-    private readonly _svgService = inject(SvgLoaderService);
     private readonly _nativeInput = viewChild<ElementRef<HTMLInputElement>>('nativeInput');
 
     readonly value = model<string>('');
@@ -93,14 +86,6 @@ export class InputComponent implements ControlValueAccessor, FormValueControl<st
     private _onChange: (value: string) => void = () => undefined;
     private _onTouched: () => void = () => undefined;
 
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-close-circle': PI_ICON_CLOSE_CIRCLE,
-            'pi-eye': PI_ICON_EYE,
-            'pi-eye-off': PI_ICON_EYE_OFF,
-        });
-    }
-
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
 
     protected readonly effectiveStatus = computed<PI_INPUT_STATUS>(() => {
@@ -127,7 +112,7 @@ export class InputComponent implements ControlValueAccessor, FormValueControl<st
     );
 
     protected readonly passwordIconName = computed(() =>
-        this._passwordVisible() ? 'pi-eye' : 'pi-eye-off'
+        this._passwordVisible() ? 'eye' : 'eye-off'
     );
 
     protected readonly passwordToggleLabel = computed(() =>

@@ -7,7 +7,7 @@ import {
     inject,
     input,
 } from '@angular/core';
-import { PI_ICON_SPINNER, SvgLoaderComponent, SvgLoaderService } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import {
     PI_BUTTON_ICON_POSITION,
     PI_BUTTON_SHAPE,
@@ -29,7 +29,7 @@ const CIRCLE_SIZE_CLASSES: Record<PI_BUTTON_SIZE, string> = {
 
 @Component({
     selector: 'button[pi-button], a[pi-button]',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './button.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -43,7 +43,6 @@ const CIRCLE_SIZE_CLASSES: Record<PI_BUTTON_SIZE, string> = {
 })
 export class ButtonComponent {
     private readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
-    private readonly _svgService = inject(SvgLoaderService);
     private readonly _isAnchor = this._elementRef.nativeElement.tagName.toLowerCase() === 'a';
 
     readonly variant = input<PI_BUTTON_VARIANT>('default');
@@ -56,10 +55,6 @@ export class ButtonComponent {
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly icon = input<string | undefined>(undefined);
     readonly iconPosition = input<PI_BUTTON_ICON_POSITION>('start');
-
-    constructor() {
-        this._svgService.registerIcon('pi-spinner', PI_ICON_SPINNER);
-    }
 
     protected readonly isDisabled = computed(() => this.disabled() || this.loading());
 
@@ -80,7 +75,7 @@ export class ButtonComponent {
     );
 
     protected readonly activeIcon = computed(() =>
-        this.loading() ? 'pi-spinner' : this.icon()
+        this.loading() ? 'loader-circle' : this.icon()
     );
 
     protected readonly showStartIcon = computed(

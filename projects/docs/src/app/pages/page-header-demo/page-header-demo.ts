@@ -23,7 +23,7 @@ export class PageHeaderDemoPageComponent {
     protected readonly backCount = signal(0);
 
     protected readonly breadcrumbItems: readonly IBreadcrumbItem[] = [
-        { label: 'Home', icon: 'pi-home', routerLink: '/overview' },
+        { label: 'Home', icon: 'home', routerLink: '/overview' },
         { label: 'Projects' },
         { label: 'tfe-template' },
         { label: 'Settings' },

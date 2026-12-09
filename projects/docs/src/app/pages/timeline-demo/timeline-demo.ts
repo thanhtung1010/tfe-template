@@ -11,10 +11,10 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 })
 export class TimelineDemoPageComponent {
     protected readonly items: readonly IPiTimelineItem[] = [
-        { title: 'Build triggered', timestamp: '10:00 AM', description: 'Started production build pipeline for v2.4.0.', tone: 'primary', icon: 'pi-sparkles' },
+        { title: 'Build triggered', timestamp: '10:00 AM', description: 'Started production build pipeline for v2.4.0.', tone: 'primary', icon: 'sparkles' },
         { title: 'Unit tests passed', timestamp: '10:04 AM', description: 'All 148 component specs passed with 0 warnings.', tone: 'success' },
         { title: 'Bundle size warning', timestamp: '10:06 AM', description: 'Docs chunk exceeded 240 kB budget threshold.', tone: 'warning' },
-        { title: 'Staging deploy failed', timestamp: '10:09 AM', description: 'Health check timed out on port 8080.', tone: 'error', icon: 'pi-error-circle' },
+        { title: 'Staging deploy failed', timestamp: '10:09 AM', description: 'Health check timed out on port 8080.', tone: 'error', icon: 'circle-x' },
     ];
 
     protected readonly code = `<pi-timeline [items]="items" />`;

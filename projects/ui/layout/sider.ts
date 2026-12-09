@@ -11,28 +11,24 @@ import {
     model,
     output,
 } from '@angular/core';
-import { SvgLoaderComponent, SvgLoaderService } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { PI_LAYOUT_BREAKPOINT_WIDTHS, PI_LAYOUT_SIDER_BREAKPOINT } from './layout.types';
-
-const PI_ICON_CHEVRON_LEFT =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
-
-const PI_ICON_CHEVRON_RIGHT =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
 
 @Component({
     selector: 'pi-sider',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './sider.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'flex shrink-0 flex-col overflow-hidden border-e border-pi-border bg-pi-surface text-pi-text transition-[width] duration-200',
+        class: 'flex shrink-0 flex-col overflow-hidden border-e border-pi-border bg-pi-surface text-pi-text transition-[width,min-width,max-width,flex-basis] duration-200 ease-out',
         '[style.width]': 'resolvedWidth()',
+        '[style.min-width]': 'resolvedWidth()',
+        '[style.max-width]': 'resolvedWidth()',
+        '[style.flex-basis]': 'resolvedWidth()',
     },
 })
 export class SiderComponent {
     private readonly _platformId = inject(PLATFORM_ID);
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly width = input<number | string>(240);
     readonly collapsedWidth = input<number | string>(64);
@@ -44,10 +40,6 @@ export class SiderComponent {
     readonly breakpointChange = output<boolean>();
 
     constructor() {
-        this._svgService.registerIcons({
-            'pi-chevron-left': PI_ICON_CHEVRON_LEFT,
-            'pi-chevron-right': PI_ICON_CHEVRON_RIGHT,
-        });
 
         effect((onCleanup) => {
             const bp = this.breakpoint();
@@ -77,7 +69,7 @@ export class SiderComponent {
 
     protected readonly toggleIconName = computed(() => {
         const pointRight = this.collapsed() !== this.reverseArrow();
-        return pointRight ? 'pi-chevron-right' : 'pi-chevron-left';
+        return pointRight ? 'chevron-right' : 'chevron-left';
     });
 
     protected readonly toggleLabel = computed(() =>

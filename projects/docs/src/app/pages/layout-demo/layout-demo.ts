@@ -7,7 +7,7 @@ import {
     LayoutComponent,
     SiderComponent,
 } from 'pi/layout';
-import { SvgLoaderComponent } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -22,7 +22,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
         ContentComponent,
         FooterComponent,
         ButtonComponent,
-        SvgLoaderComponent,
+        IconComponent,
     ],
     templateUrl: './layout-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -39,6 +39,12 @@ export class LayoutDemoPageComponent {
 
     protected readonly toggleButtonLabel = computed(() =>
         this.siderCollapsed() ? 'Expand Sider' : 'Collapse Sider'
+    );
+
+    protected readonly siderLabelClasses = computed(() =>
+        this.siderCollapsed()
+            ? 'whitespace-nowrap pr-2.5 transition-opacity duration-100 ease-in opacity-0 pointer-events-none'
+            : 'whitespace-nowrap pr-2.5 transition-opacity duration-200 delay-75 ease-out opacity-100'
     );
 
     protected readonly classicHtml = `<pi-layout>

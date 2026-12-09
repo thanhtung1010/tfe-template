@@ -12,12 +12,12 @@ import {
     viewChild,
 } from '@angular/core';
 import { PI_OVERLAY_PLACEMENT, PiOverlayService } from 'pi/internal/overlay';
-import { SvgLoaderComponent } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { IPiDropdownItem } from './dropdown.types';
 
 @Component({
     selector: 'pi-dropdown',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     template: `
         <span #triggerRef class="inline-flex" (click)="toggle()">
             <ng-content />
@@ -44,7 +44,7 @@ import { IPiDropdownItem } from './dropdown.types';
                     >
                         <span class="flex min-w-0 items-center gap-2">
                             @if (item.icon) {
-                                <pi-svg-loader [name]="item.icon" [size]="14" class="shrink-0" />
+                                <pi-icon [name]="item.icon" [size]="14" class="shrink-0" />
                             }
                             <span class="truncate">{{ item.label }}</span>
                         </span>

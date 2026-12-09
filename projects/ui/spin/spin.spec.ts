@@ -33,7 +33,7 @@ describe('SpinComponent', () => {
         fixture.detectChanges();
 
         expect(fixture.nativeElement.querySelector('[role="status"]')).toBeTruthy();
-        expect(fixture.nativeElement.querySelector('pi-svg-loader')).toBeTruthy();
+        expect(fixture.nativeElement.querySelector('pi-icon')).toBeTruthy();
         expect(fixture.nativeElement.textContent).toContain('Loading data...');
     });
 

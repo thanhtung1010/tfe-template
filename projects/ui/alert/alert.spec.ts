@@ -25,7 +25,7 @@ describe('AlertComponent', () => {
 
         expect(fixture.nativeElement.textContent).toContain('Saved');
         expect(fixture.nativeElement.textContent).toContain('Your changes are live.');
-        expect(fixture.nativeElement.querySelector('pi-svg-loader')).toBeTruthy();
+        expect(fixture.nativeElement.querySelector('pi-icon')).toBeTruthy();
         expect(fixture.nativeElement.querySelector('[role="status"]')).toBeTruthy();
     });
 

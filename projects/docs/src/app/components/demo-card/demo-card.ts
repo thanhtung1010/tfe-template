@@ -11,11 +11,11 @@ import {
     signal,
 } from '@angular/core';
 import { ButtonComponent } from 'pi/button';
-import { SvgLoaderComponent } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 
 @Component({
     selector: 'docs-demo-card',
-    imports: [ButtonComponent, SvgLoaderComponent],
+    imports: [ButtonComponent, IconComponent],
     templateUrl: './demo-card.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {

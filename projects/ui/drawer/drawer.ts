@@ -14,14 +14,14 @@ import {
     viewChild,
 } from '@angular/core';
 import { PiOverlayService } from 'pi/internal/overlay';
-import { PI_ICON_CLOSE, SvgLoaderComponent, SvgLoaderService } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 
 @Directive({ selector: '[piDrawerFooter]' })
 export class PiDrawerFooterDirective {}
 
 @Component({
     selector: 'pi-drawer',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './drawer.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -30,7 +30,6 @@ export class PiDrawerFooterDirective {}
 })
 export class PiDrawer {
     private readonly _overlay = inject(PiOverlayService);
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly open = model<boolean>(false);
     readonly title = input<string>('');
@@ -58,7 +57,6 @@ export class PiDrawer {
     });
 
     constructor() {
-        this._svgService.registerIcons({ 'pi-close': PI_ICON_CLOSE });
 
         effect((onCleanup) => {
             if (!this.open()) return;

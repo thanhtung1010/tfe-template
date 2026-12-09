@@ -11,14 +11,7 @@ import {
     output,
     signal,
 } from '@angular/core';
-import {
-    PI_ICON_ARROW_UP,
-    PI_ICON_CLOSE,
-    PI_ICON_PLUS,
-    PI_ICON_SPARKLES,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import {
     PI_FLOAT_BUTTON_SHAPE,
     PI_FLOAT_BUTTON_SIZE,
@@ -66,7 +59,7 @@ function transformBackTop(value: unknown): boolean | number {
 
 @Component({
     selector: 'pi-float-button',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './float-button.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -75,7 +68,6 @@ function transformBackTop(value: unknown): boolean | number {
 })
 export class FloatButtonComponent {
     private readonly _platformId = inject(PLATFORM_ID);
-    private readonly _svgService = inject(SvgLoaderService);
 
     protected readonly tooltipId = `pi-float-tip-${++nextFloatTooltipSeq}`;
 
@@ -101,12 +93,6 @@ export class FloatButtonComponent {
     private readonly _scrollReached = signal(false);
 
     constructor() {
-        this._svgService.registerIcons({
-            'pi-sparkles': PI_ICON_SPARKLES,
-            'pi-arrow-up': PI_ICON_ARROW_UP,
-            'pi-plus': PI_ICON_PLUS,
-            'pi-close': PI_ICON_CLOSE,
-        });
 
         effect((onCleanup) => {
             const bt = this.backTop();
@@ -140,7 +126,7 @@ export class FloatButtonComponent {
     protected readonly resolvedIcon = computed(() => {
         const custom = this.icon();
         if (custom) return custom;
-        return this.isBackTop() ? 'pi-arrow-up' : 'pi-sparkles';
+        return this.isBackTop() ? 'arrow-up' : 'sparkles';
     });
 
     protected readonly iconSize = computed(() => (this.size() === 'sm' ? 16 : 18));

@@ -9,17 +9,12 @@ import {
     output,
     signal,
 } from '@angular/core';
-import {
-    PI_ICON_CHEVRON_DOWN,
-    PI_ICON_CHEVRON_RIGHT,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { IPiMenuItem, PI_MENU_MODE } from './menu.types';
 
 @Component({
     selector: 'pi-menu',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './menu.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -27,7 +22,6 @@ import { IPiMenuItem, PI_MENU_MODE } from './menu.types';
     },
 })
 export class PiMenu {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly items = input<readonly IPiMenuItem[]>([]);
     readonly mode = input<PI_MENU_MODE>('vertical');
@@ -38,14 +32,22 @@ export class PiMenu {
 
     protected readonly expandedKeys = signal<readonly string[]>([]);
 
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-chevron-down': PI_ICON_CHEVRON_DOWN,
-            'pi-chevron-right': PI_ICON_CHEVRON_RIGHT,
-        });
-    }
-
     protected readonly isHorizontal = computed(() => this.mode() === 'horizontal');
+
+    protected readonly itemInnerClasses = computed(() =>
+        this.isHorizontal()
+            ? 'flex min-w-0 items-center gap-2'
+            : 'flex min-w-0 items-center justify-start gap-0 overflow-hidden'
+    );
+
+    protected readonly labelClasses = computed(() => {
+        if (this.isHorizontal()) {
+            return 'truncate';
+        }
+        return this.collapsed()
+            ? 'whitespace-nowrap pr-2.5 transition-opacity duration-100 ease-in opacity-0 pointer-events-none'
+            : 'whitespace-nowrap pr-2.5 transition-opacity duration-200 delay-75 ease-out opacity-100';
+    });
 
     protected readonly navClasses = computed(() => {
         if (this.isHorizontal()) {
@@ -72,10 +74,8 @@ export class PiMenu {
 
             if (horiz) {
                 btnClasses += 'h-9 shrink-0 gap-2 px-3 ';
-            } else if (isCollapsed) {
-                btnClasses += 'h-9 w-9 justify-center ';
             } else {
-                btnClasses += 'h-9 w-full justify-between px-2.5 ';
+                btnClasses += 'h-9 w-full justify-between overflow-hidden ';
             }
 
             if (item.disabled) {
@@ -102,7 +102,7 @@ export class PiMenu {
                 isExpanded,
                 isActive,
                 btnClasses,
-                chevron: isExpanded ? 'pi-chevron-down' : 'pi-chevron-right',
+                chevron: isExpanded ? 'chevron-down' : 'chevron-right',
                 children,
             };
         });

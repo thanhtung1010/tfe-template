@@ -9,7 +9,7 @@ import {
     output,
     signal,
 } from '@angular/core';
-import { PI_ICON_CHECK, PI_ICON_CLOSE, SvgLoaderComponent, SvgLoaderService } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { PI_TAG_APPEARANCE, PI_TAG_SIZE, PI_TAG_VARIANT } from './tag.types';
 
 const SUBTLE_VARIANT_CLASSES: Record<PI_TAG_VARIANT, string> = {
@@ -37,7 +37,7 @@ const SIZE_CLASSES: Record<PI_TAG_SIZE, string> = {
 
 @Component({
     selector: 'pi-tag',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './tag.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -45,7 +45,6 @@ const SIZE_CLASSES: Record<PI_TAG_SIZE, string> = {
     },
 })
 export class TagComponent {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly variant = input<PI_TAG_VARIANT>('default');
     readonly appearance = input<PI_TAG_APPEARANCE>('subtle');
@@ -92,13 +91,6 @@ export class TagComponent {
             toneClasses,
         ].join(' ');
     });
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-close': PI_ICON_CLOSE,
-            'pi-check': PI_ICON_CHECK,
-        });
-    }
 
     protected onTagClick(): void {
         if (this.disabled() || !this.checkable()) {

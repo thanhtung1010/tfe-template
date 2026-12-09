@@ -20,7 +20,7 @@
                         class="cursor-pointer hover:text-pi-primary"
                         (click)="removeTag($event, item.value)"
                     >
-                        <pi-svg-loader name="pi-close" [size]="11" />
+                        <pi-icon name="x" [size]="11" />
                     </button>
                 </span>
             }
@@ -37,10 +37,10 @@
                 class="cursor-pointer rounded-pi-sm p-0.5 hover:bg-pi-surface-hover hover:text-pi-text"
                 (click)="clearAll($event)"
             >
-                <pi-svg-loader name="pi-close" [size]="13" />
+                <pi-icon name="x" [size]="13" />
             </button>
         }
-        <pi-svg-loader name="pi-chevron-down" [size]="15" />
+        <pi-icon name="chevron-down" [size]="15" />
     </div>
 </div>
 
@@ -55,7 +55,7 @@
     >
         @if (searchable()) {
             <div class="mb-1.5 flex h-8 items-center gap-2 rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-2.5">
-                <pi-svg-loader name="pi-search" [size]="14" class="shrink-0 text-pi-text-muted" />
+                <pi-icon name="search" [size]="14" class="shrink-0 text-pi-text-muted" />
                 <input
                     type="text"
                     placeholder="Search..."
@@ -78,7 +78,7 @@
                 >
                     <span class="truncate">{{ opt.label }}</span>
                     @if (opt.selected) {
-                        <pi-svg-loader name="pi-check" [size]="14" class="shrink-0 text-pi-primary" />
+                        <pi-icon name="check" [size]="14" class="shrink-0 text-pi-primary" />
                     }
                 </button>
             } @empty {

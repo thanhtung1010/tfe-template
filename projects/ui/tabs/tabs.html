@@ -15,7 +15,7 @@
                 (click)="selectTab(item.key, item.disabled)"
             >
                 @if (item.icon) {
-                    <pi-svg-loader [name]="item.icon" [size]="15" />
+                    <pi-icon [name]="item.icon" [size]="15" />
                 }
                 <span>{{ item.label }}</span>
                 @if (item.badge) {

@@ -57,8 +57,8 @@ export class EmptyDemoPageComponent {
             name: 'icon',
             kind: 'input',
             type: 'string',
-            defaultValue: "'pi-inbox'",
-            description: 'Default icon name rendered via <pi-svg-loader>.',
+            defaultValue: "'inbox'",
+            description: 'Default icon name rendered via <pi-icon>.',
         },
         {
             name: '[piEmptyIcon]',

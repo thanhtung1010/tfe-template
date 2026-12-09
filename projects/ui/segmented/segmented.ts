@@ -6,7 +6,7 @@ import {
     input,
     model,
 } from '@angular/core';
-import { SvgLoaderComponent } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { IPiSegmentedOption, PI_SEGMENTED_SIZE } from './segmented.types';
 
 const TRACK_SIZE_CLASSES: Record<PI_SEGMENTED_SIZE, string> = {
@@ -23,7 +23,7 @@ const ICON_SIZES: Record<PI_SEGMENTED_SIZE, number> = {
 
 @Component({
     selector: 'pi-segmented',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './segmented.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {

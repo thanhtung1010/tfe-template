@@ -4,7 +4,7 @@
 
 <div [class]="wrapperClasses()">
     @if (prefixIcon(); as icon) {
-        <pi-svg-loader [name]="icon" [size]="iconSize()" class="text-pi-text-muted" />
+        <pi-icon [name]="icon" [size]="iconSize()" class="text-pi-text-muted" />
     }
     <span class="inline-flex items-center text-pi-text-muted empty:hidden">
         <ng-content select="[piPrefix]" />
@@ -37,7 +37,7 @@
             class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-pi-text-muted transition-colors hover:text-pi-text-secondary"
             (click)="onClear()"
         >
-            <pi-svg-loader name="pi-close-circle" [size]="iconSize()" />
+            <pi-icon name="circle-x" [size]="iconSize()" />
         </button>
     }
 
@@ -48,7 +48,7 @@
             class="inline-flex shrink-0 cursor-pointer items-center justify-center text-pi-text-muted transition-colors hover:text-pi-text-secondary"
             (click)="onTogglePassword()"
         >
-            <pi-svg-loader [name]="passwordIconName()" [size]="iconSize()" />
+            <pi-icon [name]="passwordIconName()" [size]="iconSize()" />
         </button>
     }
 
@@ -60,7 +60,7 @@
         <ng-content select="[piSuffix]" />
     </span>
     @if (suffixIcon(); as icon) {
-        <pi-svg-loader [name]="icon" [size]="iconSize()" class="text-pi-text-muted" />
+        <pi-icon [name]="icon" [size]="iconSize()" class="text-pi-text-muted" />
     }
 </div>
 

@@ -7,11 +7,8 @@ import {
     linkedSignal,
     signal,
 } from '@angular/core';
-import { SvgLoaderComponent, SvgLoaderService } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { PI_AVATAR_SHAPE, PI_AVATAR_SIZE, PI_AVATAR_TONE } from './avatar.types';
-
-const PI_ICON_USER =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
 
 const SIZE_CLASSES: Record<PI_AVATAR_SIZE, string> = {
     sm: 'size-6 text-[10px]',
@@ -43,7 +40,7 @@ const TONE_CLASSES: Record<PI_AVATAR_TONE, string> = {
 
 @Component({
     selector: 'pi-avatar',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './avatar.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -51,7 +48,6 @@ const TONE_CLASSES: Record<PI_AVATAR_TONE, string> = {
     },
 })
 export class AvatarComponent {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly src = input<string | undefined>(undefined);
     readonly alt = input<string>('');
@@ -81,7 +77,7 @@ export class AvatarComponent {
 
     protected readonly showText = computed(() => !this.showImage() && this.initials().length > 0);
 
-    protected readonly resolvedIcon = computed(() => this.icon() || 'pi-user');
+    protected readonly resolvedIcon = computed(() => this.icon() || 'user');
 
     protected readonly iconSize = computed(() => ICON_SIZES[this.size()]);
 
@@ -93,12 +89,6 @@ export class AvatarComponent {
             TONE_CLASSES[this.tone()],
         ].join(' ')
     );
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-user': PI_ICON_USER,
-        });
-    }
 
     /** Used by AvatarGroupComponent to hide avatars beyond its max count. */
     setGroupHidden(hidden: boolean): void {

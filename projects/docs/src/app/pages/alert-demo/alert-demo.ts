@@ -74,7 +74,7 @@ export class AlertDemoPageComponent {
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Displays the status icon via <pi-svg-loader>.',
+            description: 'Displays the status icon via <pi-icon>.',
         },
         {
             name: 'icon',

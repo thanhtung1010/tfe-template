@@ -8,12 +8,7 @@ import {
     inject,
     input,
 } from '@angular/core';
-import {
-    PI_ICON_CHEVRON_DOWN,
-    PI_ICON_CHEVRON_RIGHT,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 
 export interface IPiCollapseParent {
     readonly activeKeys: Signal<readonly string[]>;
@@ -25,7 +20,7 @@ export const PI_COLLAPSE_PARENT = new InjectionToken<IPiCollapseParent>('PI_COLL
 
 @Component({
     selector: 'pi-collapse-panel',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './collapse-panel.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -34,19 +29,11 @@ export const PI_COLLAPSE_PARENT = new InjectionToken<IPiCollapseParent>('PI_COLL
 })
 export class PiCollapsePanel {
     private readonly _parent = inject(PI_COLLAPSE_PARENT, { optional: true });
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly key = input.required<string>();
     readonly header = input.required<string>();
     readonly extra = input<string | undefined>(undefined);
     readonly disabled = input(false, { transform: booleanAttribute });
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-chevron-down': PI_ICON_CHEVRON_DOWN,
-            'pi-chevron-right': PI_ICON_CHEVRON_RIGHT,
-        });
-    }
 
     protected readonly isOpen = computed(() =>
         Boolean(this._parent?.activeKeys().includes(this.key()))
@@ -73,7 +60,7 @@ export class PiCollapsePanel {
     });
 
     protected readonly chevronIcon = computed(() =>
-        this.isOpen() ? 'pi-chevron-down' : 'pi-chevron-right'
+        this.isOpen() ? 'chevron-down' : 'chevron-right'
     );
 
     protected onToggle(): void {

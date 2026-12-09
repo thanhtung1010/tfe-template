@@ -21,7 +21,7 @@
             (drop)="onDrop($event)"
         >
             <div class="flex h-10 w-10 items-center justify-center rounded-pi-lg bg-pi-sweet text-pi-primary">
-                <pi-svg-loader name="pi-upload" [size]="20" />
+                <pi-icon name="upload" [size]="20" />
             </div>
             <div class="text-sm font-semibold text-pi-text">Click or drag files to upload</div>
             <div class="text-xs text-pi-text-muted">Supports PNG, JPG, SVG, or PDF</div>
@@ -33,7 +33,7 @@
             class="inline-flex h-9 cursor-pointer items-center gap-2 rounded-pi-md border border-pi-border-strong bg-pi-surface px-3.5 text-[13px] font-semibold text-pi-text transition-colors hover:bg-pi-surface-hover disabled:cursor-not-allowed disabled:bg-pi-bg-disabled disabled:text-pi-text-disabled"
             (click)="openFilePicker()"
         >
-            <pi-svg-loader name="pi-upload" [size]="15" />
+            <pi-icon name="upload" [size]="15" />
             <span>{{ buttonText() }}</span>
         </button>
     }
@@ -44,7 +44,7 @@
                 <li [class]="file.rowClasses">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex min-w-0 items-center gap-2">
-                            <pi-svg-loader [name]="file.iconName" [size]="15" [class]="file.iconClass" />
+                            <pi-icon [name]="file.iconName" [size]="15" [class]="file.iconClass" />
                             <span [class]="file.textClass">{{ file.name }}</span>
                             @if (file.sizeLabel) {
                                 <span class="shrink-0 font-mono text-xs text-pi-text-muted">{{ file.sizeLabel }}</span>
@@ -56,7 +56,7 @@
                             class="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-muted hover:bg-pi-surface-hover hover:text-pi-text"
                             (click)="removeFile(file)"
                         >
-                            <pi-svg-loader name="pi-close" [size]="14" />
+                            <pi-icon name="x" [size]="14" />
                         </button>
                     </div>
                     @if (file.status === 'uploading') {

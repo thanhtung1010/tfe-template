@@ -6,7 +6,7 @@ import {
     input,
     model,
 } from '@angular/core';
-import { SvgLoaderComponent } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { PI_TABS_PARENT, PiTabPane } from './tab-pane';
 import { PI_TABS_ORIENTATION, PI_TABS_SIZE, PI_TABS_TYPE } from './tabs.types';
 
@@ -18,7 +18,7 @@ const TAB_SIZE_CLASSES: Record<PI_TABS_SIZE, string> = {
 
 @Component({
     selector: 'pi-tabs',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './tabs.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [

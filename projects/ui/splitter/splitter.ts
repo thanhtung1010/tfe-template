@@ -16,18 +16,9 @@ import {
     untracked,
     viewChild,
 } from '@angular/core';
-import { SvgLoaderComponent, SvgLoaderService } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { SplitterPanelComponent } from './splitter-panel';
 import { PI_SPLITTER_LAYOUT } from './splitter.types';
-
-const PI_ICON_CHEVRON_LEFT =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
-const PI_ICON_CHEVRON_RIGHT =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
-const PI_ICON_CHEVRON_UP =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>';
-const PI_ICON_CHEVRON_DOWN =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 
 interface ISplitterRenderItem {
     readonly index: number;
@@ -51,7 +42,7 @@ interface ISplitterRenderItem {
 
 @Component({
     selector: 'pi-splitter',
-    imports: [NgTemplateOutlet, SvgLoaderComponent],
+    imports: [NgTemplateOutlet, IconComponent],
     templateUrl: './splitter.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -61,7 +52,6 @@ interface ISplitterRenderItem {
 export class SplitterComponent {
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _destroyRef = inject(DestroyRef);
-    private readonly _svgService = inject(SvgLoaderService);
     private readonly _containerEl = viewChild<ElementRef<HTMLElement>>('containerEl');
     private readonly _panels = contentChildren(SplitterPanelComponent);
 
@@ -78,12 +68,6 @@ export class SplitterComponent {
     private _cleanupDrag: (() => void) | null = null;
 
     constructor() {
-        this._svgService.registerIcons({
-            'pi-chevron-left': PI_ICON_CHEVRON_LEFT,
-            'pi-chevron-right': PI_ICON_CHEVRON_RIGHT,
-            'pi-chevron-up': PI_ICON_CHEVRON_UP,
-            'pi-chevron-down': PI_ICON_CHEVRON_DOWN,
-        });
 
         effect(() => {
             const panels = this._panels();
@@ -201,8 +185,8 @@ export class SplitterComponent {
                 nextButtonLabel: prevCollapsed ? 'Restore previous panel' : 'Collapse next panel',
                 ariaOrientation: vertical ? 'horizontal' : 'vertical',
                 ariaValueNow: Math.round(pct),
-                prevIcon: vertical ? 'pi-chevron-up' : 'pi-chevron-left',
-                nextIcon: vertical ? 'pi-chevron-down' : 'pi-chevron-right',
+                prevIcon: vertical ? 'chevron-up' : 'chevron-left',
+                nextIcon: vertical ? 'chevron-down' : 'chevron-right',
             };
         });
     });

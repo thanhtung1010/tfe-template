@@ -10,7 +10,7 @@
             (click)="selectOption(opt.value, opt.isDisabled)"
         >
             @if (opt.icon) {
-                <pi-svg-loader [name]="opt.icon" [size]="iconSize()" />
+                <pi-icon [name]="opt.icon" [size]="iconSize()" />
             }
             @if (opt.label) {
                 <span>{{ opt.label }}</span>

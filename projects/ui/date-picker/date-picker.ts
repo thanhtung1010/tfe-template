@@ -14,16 +14,8 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { PiOverlayService } from 'pi/internal/overlay';
-import {
-    PI_ICON_CHEVRON_LEFT,
-    PI_ICON_CHEVRON_RIGHT,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { IPiDateRange, PI_DATE_PICKER_MODE, PI_DATE_PICKER_SIZE } from './date-picker.types';
-
-const CALENDAR_SVG =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>';
 
 const SIZE_CLASSES: Record<PI_DATE_PICKER_SIZE, string> = {
     sm: 'h-8 text-xs',
@@ -47,7 +39,7 @@ function formatIso(y: number, m: number, d: number): string {
 
 @Component({
     selector: 'pi-date-picker',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './date-picker.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -63,7 +55,6 @@ function formatIso(y: number, m: number, d: number): string {
 })
 export class PiDatePicker implements ControlValueAccessor {
     private readonly _overlay = inject(PiOverlayService);
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly mode = input<PI_DATE_PICKER_MODE>('single');
     readonly value = model<string | IPiDateRange | null>(null);
@@ -92,11 +83,6 @@ export class PiDatePicker implements ControlValueAccessor {
     private _onTouched: () => void = () => undefined;
 
     constructor() {
-        this._svgService.registerIcons({
-            'pi-calendar': CALENDAR_SVG,
-            'pi-chevron-left': PI_ICON_CHEVRON_LEFT,
-            'pi-chevron-right': PI_ICON_CHEVRON_RIGHT,
-        });
 
         effect((onCleanup) => {
             if (!this.open()) return;

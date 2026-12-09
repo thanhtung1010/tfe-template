@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
-import { providePiSvgLoader } from 'pi/svg-loader';
+import { providePiIcon } from 'pi/icon';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -19,8 +19,8 @@ export const appConfig: ApplicationConfig = {
         ),
         provideClientHydration(withEventReplay()),
         provideHttpClient(withFetch()),
-        providePiSvgLoader({
-            spriteUrls: ['/assets/svg/sprite.svg'],
+        providePiIcon({
+            spriteUrl: '/assets/svg/sprite.svg',
         }),
     ],
 };

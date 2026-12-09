@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { SvgLoaderComponent } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { IPiTimelineItem, PI_TIMELINE_TONE } from './timeline.types';
 
 const DOT_TONE_CLASSES: Record<PI_TIMELINE_TONE, string> = {
@@ -20,7 +20,7 @@ const ICON_TONE_CLASSES: Record<PI_TIMELINE_TONE, string> = {
 
 @Component({
     selector: 'pi-timeline',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './timeline.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {

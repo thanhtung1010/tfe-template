@@ -16,7 +16,7 @@ export class UploadDemoPageComponent {
         { uid: '3', name: 'oversized-video.mp4', status: 'error', errorMessage: 'Exceeds 25 MB limit' },
     ]);
 
-    protected readonly code = `<pi-upload mode="dropzone" multiple [(files)]="files" />`;
+    protected readonly code = `<upload mode="dropzone" multiple [(files)]="files" />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'mode', kind: 'input', type: "'button' | 'dropzone'", defaultValue: "'button'", description: 'Upload trigger presentation.' },

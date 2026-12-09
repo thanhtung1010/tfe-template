@@ -8,7 +8,7 @@
     <span [class]="value() ? 'truncate font-mono text-pi-text' : 'truncate text-pi-text-muted'">
         {{ value() || placeholder() }}
     </span>
-    <pi-svg-loader name="pi-clock" [size]="15" class="shrink-0 text-pi-text-muted" />
+    <pi-icon name="clock" [size]="15" class="shrink-0 text-pi-text-muted" />
 </button>
 
 @if (open()) {

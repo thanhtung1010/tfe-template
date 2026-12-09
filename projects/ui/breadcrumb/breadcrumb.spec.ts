@@ -7,9 +7,9 @@ describe('BreadcrumbComponent', () => {
     let fixture: ComponentFixture<BreadcrumbComponent>;
 
     const sampleItems: readonly IBreadcrumbItem[] = [
-        { label: 'Home', icon: 'pi-home', href: '/' },
-        { label: 'Projects', icon: 'pi-folder', href: '/projects' },
-        { label: 'UI Library', icon: 'pi-layers', href: '/projects/ui' },
+        { label: 'Home', icon: 'home', href: '/' },
+        { label: 'Projects', icon: 'folder', href: '/projects' },
+        { label: 'UI Library', icon: 'layers', href: '/projects/ui' },
         { label: 'Breadcrumb' },
     ];
 

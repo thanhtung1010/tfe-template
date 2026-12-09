@@ -1,21 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import {
-    PI_ICON_CHECK_CIRCLE,
-    PI_ICON_CLOSE,
-    PI_ICON_ERROR_CIRCLE,
-    PI_ICON_INFO_CIRCLE,
-    PI_ICON_WARNING_CIRCLE,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { PiNotificationService } from './notification.service';
 import { IPiNotificationItem, PI_NOTIFICATION_TYPE } from './notification.types';
 
 const TYPE_ICON: Record<PI_NOTIFICATION_TYPE, string> = {
-    info: 'pi-info-circle',
-    success: 'pi-check-circle',
-    warning: 'pi-warning-circle',
-    error: 'pi-error-circle',
+    info: 'info',
+    success: 'circle-check',
+    warning: 'circle-alert',
+    error: 'circle-x',
 };
 
 const TYPE_COLOR: Record<PI_NOTIFICATION_TYPE, string> = {
@@ -27,7 +19,7 @@ const TYPE_COLOR: Record<PI_NOTIFICATION_TYPE, string> = {
 
 @Component({
     selector: 'pi-notification-container',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     template: `
         <div
             aria-live="polite"
@@ -40,7 +32,7 @@ const TYPE_COLOR: Record<PI_NOTIFICATION_TYPE, string> = {
                 >
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-2.5">
-                            <pi-svg-loader [name]="item.icon" [size]="18" [class]="item.iconClass" />
+                            <pi-icon [name]="item.icon" [size]="18" [class]="item.iconClass" />
                             <h4 class="text-sm font-semibold text-pi-text">{{ item.title }}</h4>
                         </div>
                         <button
@@ -49,7 +41,7 @@ const TYPE_COLOR: Record<PI_NOTIFICATION_TYPE, string> = {
                             class="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-muted transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
                             (click)="dismiss(item.id)"
                         >
-                            <pi-svg-loader name="pi-close" [size]="14" />
+                            <pi-icon name="x" [size]="14" />
                         </button>
                     </div>
 
@@ -78,17 +70,6 @@ const TYPE_COLOR: Record<PI_NOTIFICATION_TYPE, string> = {
 })
 export class PiNotificationContainer {
     private readonly _service = inject(PiNotificationService);
-    private readonly _svgService = inject(SvgLoaderService);
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-info-circle': PI_ICON_INFO_CIRCLE,
-            'pi-check-circle': PI_ICON_CHECK_CIRCLE,
-            'pi-warning-circle': PI_ICON_WARNING_CIRCLE,
-            'pi-error-circle': PI_ICON_ERROR_CIRCLE,
-            'pi-close': PI_ICON_CLOSE,
-        });
-    }
 
     protected readonly rendered = computed(() =>
         this._service.notifications().map((n) => ({

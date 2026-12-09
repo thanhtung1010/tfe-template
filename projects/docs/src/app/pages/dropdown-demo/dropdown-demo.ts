@@ -14,8 +14,8 @@ export class DropdownDemoPageComponent {
     protected readonly lastSelected = signal('None');
 
     protected readonly items: readonly IPiDropdownItem[] = [
-        { key: 'edit', label: 'Edit item', icon: 'pi-file-text', shortcut: '⌘E' },
-        { key: 'copy', label: 'Duplicate', icon: 'pi-copy', shortcut: '⌘D' },
+        { key: 'edit', label: 'Edit item', icon: 'file-text', shortcut: '⌘E' },
+        { key: 'copy', label: 'Duplicate', icon: 'copy', shortcut: '⌘D' },
         { key: 'share', label: 'Share', disabled: true, shortcut: '⌘S' },
         { key: 'delete', label: 'Delete', danger: true, dividerBefore: true, shortcut: '⌫' },
     ];

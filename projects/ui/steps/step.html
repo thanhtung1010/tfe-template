@@ -9,11 +9,11 @@
                 (click)="onSelect()"
             >
                 @if (icon(); as customIcon) {
-                    <pi-svg-loader [name]="customIcon" [size]="iconSize()" />
+                    <pi-icon [name]="customIcon" [size]="iconSize()" />
                 } @else if (showCheckIcon()) {
-                    <pi-svg-loader name="pi-check" [size]="iconSize()" />
+                    <pi-icon name="check" [size]="iconSize()" />
                 } @else if (showErrorIcon()) {
-                    <pi-svg-loader name="pi-close" [size]="iconSize()" />
+                    <pi-icon name="x" [size]="iconSize()" />
                 } @else {
                     <span>{{ displayNumber() }}</span>
                 }
@@ -47,11 +47,11 @@
     >
         <span [class]="indicatorClasses()">
             @if (icon(); as customIcon) {
-                <pi-svg-loader [name]="customIcon" [size]="iconSize()" />
+                <pi-icon [name]="customIcon" [size]="iconSize()" />
             } @else if (showCheckIcon()) {
-                <pi-svg-loader name="pi-check" [size]="iconSize()" />
+                <pi-icon name="check" [size]="iconSize()" />
             } @else if (showErrorIcon()) {
-                <pi-svg-loader name="pi-close" [size]="iconSize()" />
+                <pi-icon name="x" [size]="iconSize()" />
             } @else {
                 <span>{{ displayNumber() }}</span>
             }

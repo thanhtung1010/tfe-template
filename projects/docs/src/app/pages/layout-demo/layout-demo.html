@@ -90,23 +90,23 @@
                         class="!bg-pi-sweet !border-pi-sweet-border"
                     >
                         <div class="space-y-1 p-2.5">
-                            <div class="flex h-8 items-center gap-2.5 rounded-pi-sm bg-pi-primary px-2.5 text-xs font-semibold text-pi-primary-fg">
-                                <pi-svg-loader name="home" [size]="15" />
-                                @if (!siderCollapsed()) {
-                                    <span class="truncate">Dashboard</span>
-                                }
+                            <div class="flex h-8 items-center justify-start gap-0 overflow-hidden rounded-pi-sm bg-pi-primary text-xs font-semibold text-pi-primary-fg">
+                                <span class="flex h-full w-11 shrink-0 items-center justify-center">
+                                    <pi-icon name="home" [size]="15" />
+                                </span>
+                                <span [class]="siderLabelClasses()">Dashboard</span>
                             </div>
-                            <div class="flex h-8 items-center gap-2.5 rounded-pi-sm px-2.5 text-xs font-medium text-pi-on-sweet">
-                                <pi-svg-loader name="layers" [size]="15" />
-                                @if (!siderCollapsed()) {
-                                    <span class="truncate">Modules</span>
-                                }
+                            <div class="flex h-8 items-center justify-start gap-0 overflow-hidden rounded-pi-sm text-xs font-medium text-pi-on-sweet">
+                                <span class="flex h-full w-11 shrink-0 items-center justify-center">
+                                    <pi-icon name="layers" [size]="15" />
+                                </span>
+                                <span [class]="siderLabelClasses()">Modules</span>
                             </div>
-                            <div class="flex h-8 items-center gap-2.5 rounded-pi-sm px-2.5 text-xs font-medium text-pi-on-sweet">
-                                <pi-svg-loader name="settings" [size]="15" />
-                                @if (!siderCollapsed()) {
-                                    <span class="truncate">Settings</span>
-                                }
+                            <div class="flex h-8 items-center justify-start gap-0 overflow-hidden rounded-pi-sm text-xs font-medium text-pi-on-sweet">
+                                <span class="flex h-full w-11 shrink-0 items-center justify-center">
+                                    <pi-icon name="settings" [size]="15" />
+                                </span>
+                                <span [class]="siderLabelClasses()">Settings</span>
                             </div>
                         </div>
                     </pi-sider>

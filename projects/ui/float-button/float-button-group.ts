@@ -26,8 +26,8 @@ import {
 export class FloatButtonGroupComponent {
     readonly open = model<boolean>(false);
     readonly trigger = input<PI_FLOAT_BUTTON_TRIGGER>('click');
-    readonly icon = input<string>('pi-plus');
-    readonly closeIcon = input<string>('pi-close');
+    readonly icon = input<string>('plus');
+    readonly closeIcon = input<string>('x');
     readonly type = input<PI_FLOAT_BUTTON_TYPE>('primary');
     readonly shape = input<PI_FLOAT_BUTTON_SHAPE>('circle');
     readonly size = input<PI_FLOAT_BUTTON_SIZE>('md');

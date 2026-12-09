@@ -13,9 +13,9 @@
                                 (click)="toggleAll()"
                             >
                                 @if (allSelected()) {
-                                    <pi-svg-loader name="pi-check" [size]="11" />
+                                    <pi-icon name="check" [size]="11" />
                                 } @else if (indeterminate()) {
-                                    <pi-svg-loader name="pi-minus" [size]="11" />
+                                    <pi-icon name="minus" [size]="11" />
                                 }
                             </button>
                         </th>
@@ -29,7 +29,7 @@
                                     (click)="toggleSort(col)"
                                 >
                                     <span>{{ col.title }}</span>
-                                    <pi-svg-loader name="pi-sort" [size]="13" class="text-pi-text-muted" />
+                                    <pi-icon name="chevrons-up-down" [size]="13" class="text-pi-text-muted" />
                                 </button>
                             } @else {
                                 <span>{{ col.title }}</span>
@@ -43,7 +43,7 @@
                     <tr>
                         <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="px-4 py-10 text-center">
                             <div class="inline-flex items-center gap-2 text-pi-text-muted">
-                                <pi-svg-loader name="pi-spinner" [size]="18" class="animate-spin text-pi-primary" />
+                                <pi-icon name="loader-circle" [size]="18" class="animate-spin text-pi-primary" />
                                 <span>Loading data…</span>
                             </div>
                         </td>
@@ -61,7 +61,7 @@
                                         (click)="toggleRow(row.key)"
                                     >
                                         @if (row.selected) {
-                                            <pi-svg-loader name="pi-check" [size]="11" />
+                                            <pi-icon name="check" [size]="11" />
                                         }
                                     </button>
                                 </td>
@@ -92,7 +92,7 @@
                 class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-pi-md border border-pi-border-strong bg-pi-surface text-pi-text hover:bg-pi-surface-hover disabled:cursor-not-allowed disabled:opacity-40"
                 (click)="prevPage()"
             >
-                <pi-svg-loader name="pi-chevron-left" [size]="14" />
+                <pi-icon name="chevron-left" [size]="14" />
             </button>
             <button
                 type="button"
@@ -101,7 +101,7 @@
                 class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-pi-md border border-pi-border-strong bg-pi-surface text-pi-text hover:bg-pi-surface-hover disabled:cursor-not-allowed disabled:opacity-40"
                 (click)="nextPage()"
             >
-                <pi-svg-loader name="pi-chevron-right" [size]="14" />
+                <pi-icon name="chevron-right" [size]="14" />
             </button>
         </div>
     </div>

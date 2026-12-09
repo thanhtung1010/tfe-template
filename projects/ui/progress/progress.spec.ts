@@ -34,6 +34,6 @@ describe('ProgressComponent', () => {
         fixture.detectChanges();
 
         expect(fixture.nativeElement.querySelector('svg')).toBeTruthy();
-        expect(fixture.nativeElement.querySelector('pi-svg-loader')).toBeTruthy();
+        expect(fixture.nativeElement.querySelector('pi-icon')).toBeTruthy();
     });
 });

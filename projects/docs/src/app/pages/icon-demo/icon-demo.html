@@ -1,34 +1,34 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/svg-loader</div>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/icon</div>
         <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">
-            SvgLoader
+            Icon
         </h1>
         <p class="text-[14.5px] text-pi-text-secondary">
             SSR-safe SVG sprite sheet, inline registry, and remote URL icon loader configured via
-            <code class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs text-pi-highlight">providePiSvgLoader(...)</code>.
+            <code class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs text-pi-highlight">providePiIcon(...)</code>.
         </p>
     </header>
 
     <docs-demo-card
-        title="Inline Icons, Spin & Rotate"
-        description="Programmatically registered SVGs are sanitized via DOMParser alongside spin and rotate transforms."
+        title="Sprite Symbols, Dynamic Registration, Spin & Rotate"
+        description="Icons load from sprite.svg on init and can be extended at runtime via registerIcon(), registerIcons(), or registerSprite()."
         [htmlCode]="inlineHtml"
         [tsCode]="inlineTs"
     >
         <div class="flex flex-wrap items-center gap-6">
             <div class="flex items-center gap-2.5">
-                <pi-svg-loader name="demo-badge" [size]="26" class="text-pi-highlight" label="Featured" />
-                <span class="text-sm text-pi-text-secondary">Inline sanitized SVG</span>
+                <pi-icon name="star" [size]="26" class="text-pi-highlight" label="Featured" />
+                <span class="text-sm text-pi-text-secondary">Sprite Symbol</span>
             </div>
 
             <div class="flex items-center gap-2.5">
-                <pi-svg-loader name="sparkles" [size]="24" [spin]="true" class="text-pi-warning" />
+                <pi-icon name="sparkles" [size]="24" [spin]="true" class="text-pi-warning" />
                 <span class="text-sm text-pi-text-secondary">Spinning</span>
             </div>
 
             <div class="flex items-center gap-3">
-                <pi-svg-loader name="rocket" [size]="24" [rotate]="rotation()" class="text-pi-success" />
+                <pi-icon name="rocket" [size]="24" [rotate]="rotation()" class="text-pi-success" />
                 <button pi-button size="sm" type="button" (click)="onRotate()">
                     Rotate ({{ rotation() }}deg)
                 </button>
@@ -45,12 +45,12 @@
                 <p class="mt-1 text-[13px] text-pi-text-secondary">
                     Loaded from <code class="font-mono text-xs text-pi-highlight">/assets/svg/sprite.svg</code>
                     ({{ totalIconCount() }} symbols) — click any icon to copy
-                    <code class="font-mono text-xs">&lt;pi-svg-loader name="..."&gt;</code>.
+                    <code class="font-mono text-xs">&lt;pi-icon name="..."&gt;</code>.
                 </p>
             </div>
 
             <div class="inline-flex h-8 items-center gap-2 rounded-pi-md border border-pi-sweet-border bg-pi-sweet px-3 font-mono text-xs font-medium text-pi-on-sweet">
-                <pi-svg-loader name="check" [size]="13" />
+                <pi-icon name="check" [size]="13" />
                 <span>{{ copiedSnippet() }}</span>
             </div>
         </div>
@@ -91,7 +91,7 @@
                             [attr.aria-label]="tile.name"
                             (click)="onCopyIcon(tile.name)"
                         >
-                            <pi-svg-loader [name]="tile.name" [size]="20" />
+                            <pi-icon [name]="tile.name" [size]="20" />
                             <span [class]="tile.labelClasses">
                                 {{ tile.isCopied ? 'Copied!' : tile.name }}
                             </span>

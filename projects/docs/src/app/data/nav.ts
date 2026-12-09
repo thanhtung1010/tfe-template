@@ -18,11 +18,11 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
         name: 'General',
         items: [
             {
-                title: 'SvgLoader',
-                subtitle: 'Icon & Sprite',
-                route: '/components/svg-loader',
+                title: 'Icon',
+                subtitle: 'SVG Sprite',
+                route: '/components/icon',
                 status: 'ready',
-                entryPoint: 'pi/svg-loader',
+                entryPoint: 'pi/icon',
             },
             {
                 title: 'Button',
@@ -37,7 +37,7 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 entryPoint: 'pi/typography',
             },
             {
-                title: 'FloatButton',
+                title: 'Float Button',
                 route: '/components/float-button',
                 status: 'ready',
                 entryPoint: 'pi/float-button',
@@ -131,7 +131,7 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 entryPoint: 'pi/anchor',
             },
             {
-                title: 'PageHeader',
+                title: 'Page Header',
                 route: '/components/page-header',
                 status: 'ready',
                 entryPoint: 'pi/page-header',
@@ -154,7 +154,7 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 entryPoint: 'pi/form',
             },
             {
-                title: 'InputNumber',
+                title: 'Input Number',
                 route: '/components/input-number',
                 status: 'ready',
                 entryPoint: 'pi/input-number',
@@ -184,13 +184,13 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 entryPoint: 'pi/select',
             },
             {
-                title: 'DatePicker',
+                title: 'Date Picker',
                 route: '/components/date-picker',
                 status: 'ready',
                 entryPoint: 'pi/date-picker',
             },
             {
-                title: 'TimePicker',
+                title: 'Time Picker',
                 route: '/components/time-picker',
                 status: 'ready',
                 entryPoint: 'pi/time-picker',

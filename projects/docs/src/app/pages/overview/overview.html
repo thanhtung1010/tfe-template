@@ -1,7 +1,7 @@
 <div class="space-y-7">
     <section class="space-y-3">
         <div class="inline-flex items-center gap-2 rounded-full border border-pi-sweet-border bg-pi-sweet px-3 py-1 text-xs font-medium text-pi-on-sweet">
-            <pi-svg-loader name="sparkles" [size]="14" />
+            <pi-icon name="sparkles" [size]="14" />
             <span>Angular 22 · Signals · Tailwind CSS v4 · SSR Ready</span>
         </div>
         <h1 class="text-[32px] leading-[40px] font-bold tracking-[-0.015em] text-pi-text">
@@ -17,7 +17,7 @@
             <a pi-button variant="primary" size="lg" routerLink="/components/button" icon="rocket">
                 Explore Components
             </a>
-            <a pi-button variant="default" size="lg" routerLink="/components/svg-loader" icon="layers">
+            <a pi-button variant="default" size="lg" routerLink="/components/icon" icon="layers">
                 Configure SVG Icons
             </a>
         </div>
@@ -27,7 +27,7 @@
         type="info"
         showIcon
         title="General, Data Entry & Feedback Components Ready"
-        description="Secondary entry points pi/svg-loader, pi/button, pi/typography, pi/float-button, pi/input, and pi/alert are live with SSR hydration & dark mode."
+        description="Secondary entry points pi/icon, pi/button, pi/typography, pi/float-button, pi/input, and pi/alert are live with SSR hydration & dark mode."
     />
 
     <section class="grid gap-4 md:grid-cols-2">
@@ -51,7 +51,7 @@
     <section class="rounded-pi-xl border border-pi-border bg-pi-surface p-5">
         <h2 class="text-sm font-semibold text-pi-text">3. Configure Sprite Sheets (Optional)</h2>
         <p class="mt-1 text-xs text-pi-text-secondary">
-            Register one or more SVG sprite URLs globally using <code class="font-mono text-pi-highlight">providePiSvgLoader(...)</code>.
+            Register one or more SVG sprite URLs globally using <code class="font-mono text-pi-highlight">providePiIcon(...)</code>.
         </p>
         <pre class="mt-3 overflow-x-auto rounded-pi-md border border-pi-border bg-pi-bg-subtle p-3 font-mono text-xs text-pi-text"><code>{{ providerSnippet }}</code></pre>
     </section>

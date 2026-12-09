@@ -7,11 +7,11 @@ import {
     input,
     output,
 } from '@angular/core';
-import { PI_ICON_ARROW_LEFT, SvgLoaderComponent, SvgLoaderService } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 
 @Component({
     selector: 'pi-page-header',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './page-header.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -19,7 +19,6 @@ import { PI_ICON_ARROW_LEFT, SvgLoaderComponent, SvgLoaderService } from 'pi/svg
     },
 })
 export class PageHeaderComponent {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly title = input<string>('');
     readonly subTitle = input<string>('');
@@ -28,12 +27,6 @@ export class PageHeaderComponent {
     readonly bordered = input(true, { transform: booleanAttribute });
 
     readonly backClick = output<void>();
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-arrow-left': PI_ICON_ARROW_LEFT,
-        });
-    }
 
     protected readonly containerClasses = computed(() => {
         const base = 'w-full rounded-pi-lg bg-pi-surface px-5 py-4';

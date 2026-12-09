@@ -27,14 +27,14 @@ export class BreadcrumbDemoPageComponent {
     ];
 
     protected readonly iconItems: readonly IBreadcrumbItem[] = [
-        { label: 'Home', icon: 'pi-home' },
-        { label: 'Projects', icon: 'pi-folder' },
-        { label: 'UI Library', icon: 'pi-layers' },
-        { label: 'Breadcrumb', icon: 'pi-file-text' },
+        { label: 'Home', icon: 'home' },
+        { label: 'Projects', icon: 'folder' },
+        { label: 'UI Library', icon: 'layers' },
+        { label: 'Breadcrumb', icon: 'file-text' },
     ];
 
     protected readonly overflowItems: readonly IBreadcrumbItem[] = [
-        { label: 'Home', icon: 'pi-home' },
+        { label: 'Home', icon: 'home' },
         { label: 'Organization' },
         { label: 'Design System' },
         { label: 'Components' },
@@ -49,9 +49,9 @@ export class BreadcrumbDemoPageComponent {
 
 <!-- Declarative composition -->
 <pi-breadcrumb separator="chevron">
-    <pi-breadcrumb-item label="Overview" icon="pi-home" routerLink="/overview" />
+    <pi-breadcrumb-item label="Overview" icon="home" routerLink="/overview" />
     <span aria-hidden="true" class="text-pi-text-disabled">/</span>
-    <pi-breadcrumb-item label="Breadcrumb" icon="pi-file-text" active />
+    <pi-breadcrumb-item label="Breadcrumb" icon="file-text" active />
 </pi-breadcrumb>`;
 
     protected readonly overflowHtml = `<pi-breadcrumb [items]="overflowItems" [maxItems]="3" />

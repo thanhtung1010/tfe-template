@@ -14,13 +14,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { PiOverlayService } from 'pi/internal/overlay';
-import {
-    PI_ICON_CHECK,
-    PI_ICON_CHEVRON_DOWN,
-    PI_ICON_CLOSE,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { IPiSelectOption, PI_SELECT_SIZE } from './select.types';
 
 const SIZE_CLASSES: Record<PI_SELECT_SIZE, string> = {
@@ -29,12 +23,9 @@ const SIZE_CLASSES: Record<PI_SELECT_SIZE, string> = {
     lg: 'min-h-10 text-sm',
 };
 
-const SEARCH_SVG =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
-
 @Component({
     selector: 'pi-select',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './select.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -50,7 +41,6 @@ const SEARCH_SVG =
 })
 export class PiSelect implements ControlValueAccessor {
     private readonly _overlay = inject(PiOverlayService);
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly options = input<readonly IPiSelectOption[]>([]);
     readonly value = model<string | readonly string[] | null>(null);
@@ -74,12 +64,6 @@ export class PiSelect implements ControlValueAccessor {
     private _onTouched: () => void = () => undefined;
 
     constructor() {
-        this._svgService.registerIcons({
-            'pi-chevron-down': PI_ICON_CHEVRON_DOWN,
-            'pi-check': PI_ICON_CHECK,
-            'pi-close': PI_ICON_CLOSE,
-            'pi-search': SEARCH_SVG,
-        });
 
         effect((onCleanup) => {
             if (!this.open()) return;

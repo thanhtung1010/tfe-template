@@ -14,7 +14,7 @@
             [disabled]="disabled()"
             (click)="onClick($event)"
         >
-            <pi-svg-loader [name]="resolvedIcon()" [size]="iconSize()" />
+            <pi-icon [name]="resolvedIcon()" [size]="iconSize()" />
         </button>
 
         @if (badgeText(); as count) {

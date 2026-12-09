@@ -14,10 +14,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { PiOverlayService } from 'pi/internal/overlay';
-import { SvgLoaderComponent, SvgLoaderService } from 'pi/svg-loader';
-
-const CLOCK_SVG =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+import { IconComponent } from 'pi/icon';
 
 const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
     sm: 'h-8 text-xs',
@@ -38,7 +35,7 @@ const HOURS_12 = rangeStrings(12, 1);
 
 @Component({
     selector: 'pi-time-picker',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './time-picker.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -54,7 +51,6 @@ const HOURS_12 = rangeStrings(12, 1);
 })
 export class PiTimePicker implements ControlValueAccessor {
     private readonly _overlay = inject(PiOverlayService);
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly value = model<string | null>(null);
     readonly placeholder = input<string>('Select time');
@@ -83,7 +79,6 @@ export class PiTimePicker implements ControlValueAccessor {
     private _onTouched: () => void = () => undefined;
 
     constructor() {
-        this._svgService.registerIcons({ 'pi-clock': CLOCK_SVG });
 
         effect((onCleanup) => {
             if (!this.open()) return;

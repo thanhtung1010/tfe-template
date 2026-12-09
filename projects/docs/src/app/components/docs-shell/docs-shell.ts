@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ButtonComponent } from 'pi/button';
-import { SvgLoaderComponent } from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import { DOCS_NAV_CATEGORIES } from '../../data/nav';
 import { ThemeService } from '../../services/theme.service';
 
 @Component({
     selector: 'docs-shell',
-    imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonComponent, SvgLoaderComponent],
+    imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonComponent, IconComponent],
     templateUrl: './docs-shell.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {

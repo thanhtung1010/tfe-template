@@ -11,7 +11,7 @@
             <div class="flex items-center justify-between gap-3 border-b border-pi-border px-5 py-4">
                 <div class="flex min-w-0 items-center gap-2.5">
                     @if (danger()) {
-                        <pi-svg-loader name="pi-warning-circle" [size]="18" class="shrink-0 text-pi-error" />
+                        <pi-icon name="circle-alert" [size]="18" class="shrink-0 text-pi-error" />
                     }
                     <h2 class="truncate text-base font-semibold text-pi-text">{{ title() }}</h2>
                 </div>
@@ -22,7 +22,7 @@
                         class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-pi-md text-pi-text-muted transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
                         (click)="close()"
                     >
-                        <pi-svg-loader name="pi-close" [size]="16" />
+                        <pi-icon name="x" [size]="16" />
                     </button>
                 }
             </div>

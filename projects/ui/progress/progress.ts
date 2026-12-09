@@ -7,12 +7,7 @@ import {
     input,
     numberAttribute,
 } from '@angular/core';
-import {
-    PI_ICON_CHECK,
-    PI_ICON_CLOSE,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 import {
     PI_PROGRESS_LABEL_POSITION,
     PI_PROGRESS_SIZE,
@@ -43,7 +38,7 @@ const STATUS_TEXT_CLASSES: Record<PI_PROGRESS_STATUS, string> = {
 
 @Component({
     selector: 'pi-progress',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './progress.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -51,7 +46,6 @@ const STATUS_TEXT_CLASSES: Record<PI_PROGRESS_STATUS, string> = {
     },
 })
 export class ProgressComponent {
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly type = input<PI_PROGRESS_TYPE>('line');
     readonly percent = input(0, { transform: numberAttribute });
@@ -59,13 +53,6 @@ export class ProgressComponent {
     readonly size = input<PI_PROGRESS_SIZE>('md');
     readonly showInfo = input(true, { transform: booleanAttribute });
     readonly labelPosition = input<PI_PROGRESS_LABEL_POSITION>('outside');
-
-    constructor() {
-        this._svgService.registerIcons({
-            'pi-check': PI_ICON_CHECK,
-            'pi-close': PI_ICON_CLOSE,
-        });
-    }
 
     protected readonly hostClasses = computed(() =>
         this.type() === 'circle' ? 'inline-flex items-center justify-center' : 'block w-full'
@@ -130,7 +117,7 @@ export class ProgressComponent {
     protected readonly isSuccessStatus = computed(() => this.status() === 'success');
     protected readonly isErrorStatus = computed(() => this.status() === 'error');
     protected readonly statusIconName = computed(() =>
-        this.isErrorStatus() ? 'pi-close' : 'pi-check'
+        this.isErrorStatus() ? 'x' : 'check'
     );
     protected readonly statusIconClass = computed(() =>
         this.isErrorStatus() ? 'text-pi-error' : 'text-pi-success'

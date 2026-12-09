@@ -10,11 +10,11 @@ import {
     signal,
 } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { SvgLoaderService } from './svg-loader.service';
+import { IconService } from './icon.service';
 
 @Component({
-    selector: 'pi-svg-loader',
-    templateUrl: './svg-loader.html',
+    selector: 'pi-icon',
+    templateUrl: './icon.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
         '[class]': 'hostClasses()',
@@ -26,8 +26,8 @@ import { SvgLoaderService } from './svg-loader.service';
         '[attr.aria-hidden]': 'ariaHidden()',
     },
 })
-export class SvgLoaderComponent {
-    private readonly _svgService = inject(SvgLoaderService);
+export class IconComponent {
+    private readonly _iconService = inject(IconService);
     private readonly _sanitizer = inject(DomSanitizer);
 
     readonly name = input<string | undefined>(undefined);
@@ -53,8 +53,8 @@ export class SvgLoaderComponent {
                 return;
             }
 
-            const resolvedUrl = this._svgService.resolveUrl(rawSrc);
-            const sub = this._svgService.getSvg(resolvedUrl).subscribe((svg) => {
+            const resolvedUrl = this._iconService.resolveUrl(rawSrc);
+            const sub = this._iconService.getSvg(resolvedUrl).subscribe((svg) => {
                 this._fetchedSvg.set(svg);
             });
             onCleanup(() => sub.unsubscribe());
@@ -80,7 +80,7 @@ export class SvgLoaderComponent {
         if (height !== undefined && height !== '') {
             return 'auto';
         }
-        return this._toCssSize(this._svgService.defaultSize);
+        return this._toCssSize(this._iconService.defaultSize);
     });
 
     protected readonly resolvedHeight = computed(() => {
@@ -96,7 +96,7 @@ export class SvgLoaderComponent {
         if (width !== undefined && width !== '') {
             return 'auto';
         }
-        return this._toCssSize(this._svgService.defaultSize);
+        return this._toCssSize(this._iconService.defaultSize);
     });
 
     protected readonly transformStyle = computed(() => {
@@ -113,24 +113,19 @@ export class SvgLoaderComponent {
     protected readonly ariaHidden = computed(() => (this.label() ? null : 'true'));
 
     protected readonly inlineHtml = computed<SafeHtml | null>(() => {
-        if (this.src()) {
-            const fetched = this._fetchedSvg();
-            return fetched ? this._sanitizer.bypassSecurityTrustHtml(fetched) : null;
+        if (!this.src()) {
+            return null;
         }
-
-        const iconName = this.name();
-        if (!iconName) return null;
-
-        const inlineSvg = this._svgService.getInlineIcon(iconName);
-        return inlineSvg ? this._sanitizer.bypassSecurityTrustHtml(inlineSvg) : null;
+        const fetched = this._fetchedSvg();
+        return fetched ? this._sanitizer.bypassSecurityTrustHtml(fetched) : null;
     });
 
     protected readonly symbolHref = computed<string | null>(() => {
-        if (this.src() || this.inlineHtml()) {
+        if (this.src()) {
             return null;
         }
         const iconName = this.name();
-        return iconName ? `#${this._svgService.resolveSymbolId(iconName)}` : null;
+        return iconName ? `#${this._iconService.resolveSymbolId(iconName)}` : null;
     });
 
     private _toCssSize(value: number | string): string {

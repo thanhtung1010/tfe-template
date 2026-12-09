@@ -10,7 +10,7 @@
                             class="inline-flex h-6 w-7 cursor-pointer items-center justify-center rounded-pi-sm border border-pi-border bg-pi-bg-subtle text-pi-text-muted transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
                             (click)="onExpandEllipsis()"
                         >
-                            <pi-svg-loader name="pi-more-horizontal" [size]="14" />
+                            <pi-icon name="ellipsis" [size]="14" />
                         </button>
                     } @else if (entry.item; as item) {
                         <pi-breadcrumb-item
@@ -27,7 +27,7 @@
                     @if (!isLast) {
                         <span aria-hidden="true" class="inline-flex items-center text-pi-text-disabled select-none">
                             @if (isChevronSeparator()) {
-                                <pi-svg-loader name="pi-chevron-right" [size]="14" />
+                                <pi-icon name="chevron-right" [size]="14" />
                             } @else {
                                 <span class="text-sm leading-none">{{ separator() }}</span>
                             }

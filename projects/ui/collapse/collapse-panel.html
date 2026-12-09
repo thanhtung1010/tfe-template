@@ -7,7 +7,7 @@
         (click)="onToggle()"
     >
         <span class="flex min-w-0 items-center gap-2.5">
-            <pi-svg-loader [name]="chevronIcon()" [size]="15" class="shrink-0 text-pi-text-muted" />
+            <pi-icon [name]="chevronIcon()" [size]="15" class="shrink-0 text-pi-text-muted" />
             <span class="truncate font-semibold">{{ header() }}</span>
         </span>
         @if (extra()) {

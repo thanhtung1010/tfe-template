@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ButtonComponent } from 'pi/button';
-import { PI_ICON_SPARKLES, SvgLoaderService } from 'pi/svg-loader';
 import { TagComponent } from 'pi/tag';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
@@ -77,7 +76,7 @@ export class TagDemoPageComponent {
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Optional leading icon name rendered via <pi-svg-loader>.',
+            description: 'Optional leading icon name rendered via <pi-icon>.',
         },
         {
             name: 'closable',
@@ -115,12 +114,6 @@ export class TagDemoPageComponent {
             description: 'Emits when the close button is clicked.',
         },
     ];
-
-    constructor(svgService: SvgLoaderService) {
-        svgService.registerIcons({
-            sparkles: PI_ICON_SPARKLES,
-        });
-    }
 
     protected onRemoveTag(tag: string): void {
         this.tags.update((list) => list.filter((item) => item !== tag));

@@ -14,19 +14,14 @@ import {
     viewChild,
 } from '@angular/core';
 import { PiOverlayService } from 'pi/internal/overlay';
-import {
-    PI_ICON_CLOSE,
-    PI_ICON_WARNING_CIRCLE,
-    SvgLoaderComponent,
-    SvgLoaderService,
-} from 'pi/svg-loader';
+import { IconComponent } from 'pi/icon';
 
 @Directive({ selector: '[piModalFooter]' })
 export class PiModalFooterDirective {}
 
 @Component({
     selector: 'pi-modal',
-    imports: [SvgLoaderComponent],
+    imports: [IconComponent],
     templateUrl: './modal.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -35,7 +30,6 @@ export class PiModalFooterDirective {}
 })
 export class PiModal {
     private readonly _overlay = inject(PiOverlayService);
-    private readonly _svgService = inject(SvgLoaderService);
 
     readonly open = model<boolean>(false);
     readonly title = input<string>('');
@@ -72,10 +66,6 @@ export class PiModal {
     });
 
     constructor() {
-        this._svgService.registerIcons({
-            'pi-close': PI_ICON_CLOSE,
-            'pi-warning-circle': PI_ICON_WARNING_CIRCLE,
-        });
 
         effect((onCleanup) => {
             if (!this.open()) return;

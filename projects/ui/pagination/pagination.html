@@ -12,7 +12,7 @@
                 [class]="prevButtonClasses()"
                 (click)="onPrev()"
             >
-                <pi-svg-loader name="pi-chevron-left" [size]="iconSize()" />
+                <pi-icon name="chevron-left" [size]="iconSize()" />
             </button>
 
             <input
@@ -37,7 +37,7 @@
                 [class]="nextButtonClasses()"
                 (click)="onNext()"
             >
-                <pi-svg-loader name="pi-chevron-right" [size]="iconSize()" />
+                <pi-icon name="chevron-right" [size]="iconSize()" />
             </button>
         </div>
     } @else {
@@ -50,7 +50,7 @@
                     [class]="prevButtonClasses()"
                     (click)="onPrev()"
                 >
-                    <pi-svg-loader name="pi-chevron-left" [size]="iconSize()" />
+                    <pi-icon name="chevron-left" [size]="iconSize()" />
                 </button>
 
                 @for (item of pageItems(); track item.key) {
@@ -94,7 +94,7 @@
                     [class]="nextButtonClasses()"
                     (click)="onNext()"
                 >
-                    <pi-svg-loader name="pi-chevron-right" [size]="iconSize()" />
+                    <pi-icon name="chevron-right" [size]="iconSize()" />
                 </button>
             </div>
 
@@ -112,8 +112,8 @@
                             </option>
                         }
                     </select>
-                    <pi-svg-loader
-                        name="pi-chevron-down"
+                    <pi-icon
+                        name="chevron-down"
                         [size]="14"
                         class="pointer-events-none absolute right-2.5 text-pi-text-muted"
                     />

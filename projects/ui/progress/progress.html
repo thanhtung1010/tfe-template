@@ -18,9 +18,9 @@
 
         @if (showInfo() && !isInsideLabel()) {
             @if (isSuccessStatus()) {
-                <pi-svg-loader name="pi-check" [size]="14" class="shrink-0 text-pi-success" />
+                <pi-icon name="check" [size]="14" class="shrink-0 text-pi-success" />
             } @else if (isErrorStatus()) {
-                <pi-svg-loader name="pi-close" [size]="14" class="shrink-0 text-pi-error" />
+                <pi-icon name="x" [size]="14" class="shrink-0 text-pi-error" />
             } @else {
                 <span [class]="outsideTextClasses()">{{ clampedPercent() }}%</span>
             }
@@ -62,7 +62,7 @@
         @if (showInfo()) {
             <div class="absolute inset-0 flex items-center justify-center">
                 @if (isSuccessStatus() || isErrorStatus()) {
-                    <pi-svg-loader
+                    <pi-icon
                         [name]="statusIconName()"
                         [size]="circleIconSize()"
                         [class]="statusIconClass()"
