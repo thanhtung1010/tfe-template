@@ -7,8 +7,12 @@
         </p>
     </header>
 
+    <div class="flex items-center justify-end">
+        <pi-switch [(checked)]="animated" size="sm">Animated</pi-switch>
+    </div>
+
     <docs-demo-card title="Line Tabs" description="Underline active indicator with icons, badges, and disabled state." [htmlCode]="lineCode" defaultExpanded>
-        <pi-tabs [(activeKey)]="activeTab">
+        <pi-tabs [(activeKey)]="activeTab" [animated]="animated()">
             <pi-tab-pane key="overview" label="Overview" icon="layers">
                 <div class="rounded-pi-md bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">
                     Overview panel content — active key: <span class="font-mono text-pi-text">{{ activeTab() }}</span>
@@ -25,7 +29,7 @@
 
     <docs-demo-card title="Card & Vertical Tabs" description="Contained pill track and vertical sidebar orientation." [htmlCode]="cardVerticalCode">
         <div class="space-y-6">
-            <pi-tabs type="card">
+            <pi-tabs type="card" [animated]="animated()">
                 <pi-tab-pane key="general" label="General">
                     <div class="rounded-pi-md bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">General settings panel.</div>
                 </pi-tab-pane>
@@ -34,7 +38,7 @@
                 </pi-tab-pane>
             </pi-tabs>
 
-            <pi-tabs orientation="vertical">
+            <pi-tabs orientation="vertical" [animated]="animated()">
                 <pi-tab-pane key="profile" label="Profile">
                     <div class="rounded-pi-md border border-pi-border bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">Profile preferences.</div>
                 </pi-tab-pane>

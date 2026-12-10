@@ -78,6 +78,24 @@
     </docs-demo-card>
 
     <docs-demo-card
+        title="Thumb Icons"
+        description="Render a single icon or distinct active/inactive icons centered inside the thumb circle."
+        [htmlCode]="iconsHtml"
+    >
+        <div class="flex flex-wrap items-center gap-8">
+            <pi-switch [(checked)]="singleIconChecked" icon="bell">
+                Alerts ({{ singleIconChecked() ? 'ON' : 'OFF' }})
+            </pi-switch>
+            <pi-switch [(checked)]="themeIconChecked" activeIcon="sun" inactiveIcon="moon">
+                {{ themeIconChecked() ? 'Light mode' : 'Dark mode' }}
+            </pi-switch>
+            <pi-switch [(checked)]="checkIconChecked" activeIcon="check" inactiveIcon="x" size="sm">
+                Confirmed (sm)
+            </pi-switch>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
         title="Reactive Forms Integration"
         description="Binds seamlessly to FormControl."
         [htmlCode]="formsHtml"

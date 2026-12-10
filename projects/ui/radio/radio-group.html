@@ -1,3 +1,12 @@
-<div [class]="containerClasses()">
+<div #groupRef [class]="containerClasses()">
+    @if (isButtonMode()) {
+        <span
+            aria-hidden="true"
+            [class]="indicatorClasses()"
+            [style.transform]="indicatorTransform()"
+            [style.width]="indicatorWidth()"
+            [style.height]="indicatorHeight()"
+        ></span>
+    }
     <ng-content />
 </div>

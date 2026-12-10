@@ -255,6 +255,13 @@
     --pi-text-lg: 17px;
     --pi-spacing: 4px;
 
+    --pi-scrollbar-size: 6px;
+    --pi-scrollbar-radius: 9999px;
+    --pi-scrollbar-track: transparent;
+    --pi-scrollbar-thumb: var(--pi-border);
+    --pi-scrollbar-thumb-hover: var(--pi-text-muted);
+    --pi-scrollbar-thumb-border: 1px solid transparent;
+
     &:has(> head > meta[name="color-scheme"][content="light"]),
     &.light {
         color-scheme: light;
@@ -714,6 +721,102 @@
     will-change: transform, opacity;
 }
 
+@keyframes pi-step-icon-enter {
+    0% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.pi-step-icon-enter {
+    animation: pi-step-icon-enter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-step-panel-next-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.pi-step-panel-next-enter {
+    animation: pi-step-panel-next-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-step-panel-prev-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.pi-step-panel-prev-enter {
+    animation: pi-step-panel-prev-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-panel-slide-down-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pi-panel-slide-down-enter {
+    animation: pi-panel-slide-down-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-panel-slide-up-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pi-panel-slide-up-enter {
+    animation: pi-panel-slide-up-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-form-field-error-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(-2px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pi-form-field-error-enter {
+    animation: pi-form-field-error-enter 150ms ease-out both;
+    will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
     @keyframes pi-unroll-down-enter {
         0% {
@@ -841,6 +944,60 @@
         }
     }
 
+    @keyframes pi-step-icon-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-step-panel-next-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-step-panel-prev-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-panel-slide-down-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-panel-slide-up-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-form-field-error-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
     .pi-unroll-down-enter,
     .pi-unroll-x-enter,
     .pi-modal-zoom-enter,
@@ -848,7 +1005,13 @@
     .pi-drawer-right-enter,
     .pi-drawer-left-enter,
     .pi-message-enter,
-    .pi-notification-enter {
+    .pi-notification-enter,
+    .pi-step-icon-enter,
+    .pi-step-panel-next-enter,
+    .pi-step-panel-prev-enter,
+    .pi-panel-slide-down-enter,
+    .pi-panel-slide-up-enter,
+    .pi-form-field-error-enter {
         animation-duration: 100ms;
         will-change: opacity;
     }
@@ -864,4 +1027,125 @@
         animation-duration: 80ms;
         will-change: opacity;
     }
+}
+
+@layer base {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--pi-scrollbar-thumb) var(--pi-scrollbar-track);
+    }
+
+    *::-webkit-scrollbar {
+        width: var(--pi-scrollbar-size);
+        height: var(--pi-scrollbar-size);
+    }
+
+    *::-webkit-scrollbar-track {
+        background: var(--pi-scrollbar-track);
+    }
+
+    *::-webkit-scrollbar-thumb {
+        background-color: var(--pi-scrollbar-thumb);
+        border-radius: var(--pi-scrollbar-radius);
+        border: var(--pi-scrollbar-thumb-border);
+        background-clip: content-box;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+        background-color: var(--pi-scrollbar-thumb-hover);
+    }
+
+    *::-webkit-scrollbar-corner {
+        background: var(--pi-scrollbar-track);
+    }
+}
+
+/* =========================================================
+   RICH TEXT EDITOR PROSE (.pi-editor-content)
+   ========================================================= */
+.pi-editor-content {
+    outline: none;
+    line-height: 1.65;
+    word-break: break-word;
+}
+
+.pi-editor-content:empty::before {
+    content: attr(data-placeholder);
+    color: var(--pi-text-muted);
+    pointer-events: none;
+}
+
+.pi-editor-content p {
+    margin: 0.35em 0;
+}
+
+.pi-editor-content p:first-child {
+    margin-top: 0;
+}
+
+.pi-editor-content p:last-child {
+    margin-bottom: 0;
+}
+
+.pi-editor-content h1 {
+    margin: 0.5em 0 0.3em;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--pi-text);
+}
+
+.pi-editor-content h2 {
+    margin: 0.45em 0 0.25em;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--pi-text);
+}
+
+.pi-editor-content h3 {
+    margin: 0.4em 0 0.25em;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--pi-text);
+}
+
+.pi-editor-content ul {
+    margin: 0.4em 0;
+    padding-left: 1.5rem;
+    list-style-type: disc;
+}
+
+.pi-editor-content ol {
+    margin: 0.4em 0;
+    padding-left: 1.5rem;
+    list-style-type: decimal;
+}
+
+.pi-editor-content li {
+    margin: 0.15em 0;
+}
+
+.pi-editor-content blockquote {
+    margin: 0.5em 0;
+    border-left: 3px solid var(--pi-primary);
+    padding-left: 0.875rem;
+    color: var(--pi-text-secondary);
+}
+
+.pi-editor-content .pi-text-sm {
+    font-size: 0.8125rem;
+}
+
+.pi-editor-content .pi-text-base {
+    font-size: 0.875rem;
+}
+
+.pi-editor-content .pi-text-lg {
+    font-size: 1.125rem;
+}
+
+.pi-editor-content .pi-text-xl {
+    font-size: 1.375rem;
 }

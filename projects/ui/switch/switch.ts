@@ -10,10 +10,12 @@ import {
     signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { IconComponent } from 'pi/icon';
 import { PI_SWITCH_SIZE } from './switch.types';
 
 @Component({
     selector: 'pi-switch',
+    imports: [IconComponent],
     templateUrl: './switch.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -34,6 +36,9 @@ export class PiSwitch implements ControlValueAccessor {
     readonly loading = input(false, { transform: booleanAttribute });
     readonly checkedLabel = input<string | undefined>(undefined);
     readonly uncheckedLabel = input<string | undefined>(undefined);
+    readonly icon = input<string | null>(null);
+    readonly activeIcon = input<string | null>(null);
+    readonly inactiveIcon = input<string | null>(null);
     readonly description = input<string | undefined>(undefined);
     readonly inputId = input<string | undefined>(undefined);
     readonly ariaLabel = input<string | undefined>(undefined);
@@ -54,9 +59,15 @@ export class PiSwitch implements ControlValueAccessor {
         () => Boolean(this.checkedLabel() || this.uncheckedLabel())
     );
 
-    protected readonly innerText = computed(() =>
-        this.checked() ? (this.checkedLabel() ?? '') : (this.uncheckedLabel() ?? '')
+    protected readonly resolvedThumbIcon = computed(() =>
+        this.checked() ? (this.activeIcon() ?? this.icon()) : (this.inactiveIcon() ?? this.icon())
     );
+
+    protected readonly thumbIconSize = computed(() => (this.size() === 'sm' ? 10 : 12));
+    protected readonly thumbLeft = computed(() => {
+        if (!this.checked()) return 'calc(0% + 2px)';
+        return this.size() === 'sm' ? 'calc(100% - 18px)' : 'calc(100% - 22px)';
+    });
 
     protected readonly ariaChecked = computed(() => (this.checked() ? 'true' : 'false'));
 
@@ -71,13 +82,13 @@ export class PiSwitch implements ControlValueAccessor {
         const hasLabels = this.hasInnerLabels();
         const dim = isSm
             ? hasLabels
-                ? 'h-5 min-w-11 px-0.5'
-                : 'h-5 w-9 p-0.5'
+                ? 'h-5 min-w-11'
+                : 'h-5 w-9'
             : hasLabels
-              ? 'h-6 min-w-[52px] px-0.5'
-              : 'h-6 w-11 p-0.5';
+              ? 'h-6 min-w-[52px]'
+              : 'h-6 w-11';
 
-        const base = `relative inline-flex shrink-0 items-center rounded-full border transition-colors duration-150 ${dim}`;
+        const base = `relative inline-flex shrink-0 items-center rounded-full border transition-colors duration-150 motion-reduce:transition-none ${dim}`;
         const checked = this.checked();
         const disabled = this.disabled() || this._cvaDisabled();
         const focusRing = this._focused() ? 'ring-2 ring-pi-primary/25' : '';
@@ -106,27 +117,31 @@ export class PiSwitch implements ControlValueAccessor {
                 : 'bg-pi-surface'
             : 'bg-pi-primary-fg shadow-xs';
 
-        const translate = this.hasInnerLabels()
-            ? ''
-            : checked
-              ? isSm
-                  ? 'translate-x-4'
-                  : 'translate-x-5'
-              : 'translate-x-0';
-
-        return `inline-flex shrink-0 items-center justify-center rounded-full transition-transform duration-150 ${dim} ${bg} ${translate}`;
+        return `absolute top-1/2 -translate-y-1/2 inline-flex shrink-0 items-center justify-center rounded-full transition-[left] duration-200 ease-out motion-reduce:transition-none ${dim} ${bg}`;
     });
 
-    protected readonly innerLabelClasses = computed(() => {
-        const color = this.checked() ? 'text-pi-primary-fg' : 'text-pi-text-muted';
-        const pad = this.checked() ? 'pl-1.5 pr-1' : 'pl-1 pr-1.5';
-        return `text-[10px] font-bold leading-none tracking-wide ${color} ${pad}`;
+    protected readonly checkedLabelClasses = computed(() => {
+        const pad = this.size() === 'sm' ? 'pl-1.5 pr-5' : 'pl-2 pr-6';
+        const vis = this.checked() ? 'opacity-100' : 'opacity-0';
+        return `col-start-1 row-start-1 text-center text-[10px] font-bold leading-none tracking-wide text-pi-primary-fg transition-opacity duration-150 motion-reduce:transition-none ${pad} ${vis}`;
+    });
+
+    protected readonly uncheckedLabelClasses = computed(() => {
+        const pad = this.size() === 'sm' ? 'pl-5 pr-1.5' : 'pl-6 pr-2';
+        const vis = this.checked() ? 'opacity-0' : 'opacity-100';
+        return `col-start-1 row-start-1 text-center text-[10px] font-bold leading-none tracking-wide text-pi-text-muted transition-opacity duration-150 motion-reduce:transition-none ${pad} ${vis}`;
+    });
+
+    protected readonly thumbIconColor = computed(() => {
+        if (this.disabled() || this._cvaDisabled()) {
+            return 'var(--color-pi-text-disabled)';
+        }
+        return this.checked() ? 'var(--color-pi-primary)' : 'var(--pi-neutral-500)';
     });
 
     protected readonly spinnerClasses = computed(() => {
         const dim = this.size() === 'sm' ? 'h-2.5 w-2.5' : 'h-3 w-3';
-        const color = this.checked() ? 'text-pi-primary' : 'text-pi-text-muted';
-        return `animate-spin ${dim} ${color}`;
+        return `animate-spin ${dim}`;
     });
 
     protected readonly labelClasses = computed(() =>

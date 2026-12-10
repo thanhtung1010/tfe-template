@@ -87,6 +87,20 @@ export const routes: Routes = [
             import('./pages/input-demo/input-demo').then((m) => m.InputDemoPageComponent),
     },
     {
+        path: 'components/textarea',
+        title: 'Textarea — Pi UI',
+        loadComponent: () =>
+            import('./pages/textarea-demo/textarea-demo').then(
+                (m) => m.TextareaDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/editor',
+        title: 'Editor — Pi UI',
+        loadComponent: () =>
+            import('./pages/editor-demo/editor-demo').then((m) => m.EditorDemoPageComponent),
+    },
+    {
         path: 'components/checkbox',
         title: 'Checkbox — Pi UI',
         loadComponent: () =>

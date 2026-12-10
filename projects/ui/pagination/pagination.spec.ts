@@ -16,32 +16,26 @@ describe('PaginationComponent', () => {
         expect(fixture.componentInstance).toBeTruthy();
     });
 
-    it('should render ellipsis jump buttons and update page on click', () => {
+    it('should render non-interactive ellipsis indicator between page numbers', () => {
         fixture.componentRef.setInput('total', 240);
         fixture.componentRef.setInput('pageSize', 20);
         fixture.componentRef.setInput('page', 1);
         fixture.detectChanges();
 
-        const jumpNext = fixture.nativeElement.querySelector(
-            'button[aria-label="Next 5 pages"]'
-        ) as HTMLButtonElement;
-        expect(jumpNext).toBeTruthy();
-        expect(jumpNext.textContent?.trim()).toBe('...');
-
-        jumpNext.click();
-        fixture.detectChanges();
-
-        expect(fixture.componentInstance.page()).toBe(6);
+        const ellipsis = fixture.nativeElement.querySelector('span[aria-hidden="true"]') as HTMLSpanElement;
+        expect(ellipsis).toBeTruthy();
+        expect(ellipsis.textContent?.trim()).toBe('...');
     });
 
-    it('should render total range text and page-size selector when extended options are enabled', () => {
+    it('should render total range text and editable page/limit comboboxes', () => {
         fixture.componentRef.setInput('total', 240);
         fixture.componentRef.setInput('pageSize', 20);
         fixture.componentRef.setInput('showTotal', true);
         fixture.componentRef.setInput('showSizeChanger', true);
         fixture.detectChanges();
 
-        expect(fixture.nativeElement.textContent).toContain('Showing 1–20 of 240');
-        expect(fixture.nativeElement.querySelector('select[aria-label="Items per page"]')).toBeTruthy();
+        expect(fixture.nativeElement.textContent).toContain('1–20 of 240');
+        expect(fixture.nativeElement.querySelector('input[aria-label="Current page"]')).toBeTruthy();
+        expect(fixture.nativeElement.querySelector('input[aria-label="Items per page"]')).toBeTruthy();
     });
 });

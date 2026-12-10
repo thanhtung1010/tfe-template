@@ -52,12 +52,13 @@
     }
 
     <div class="mx-auto flex w-full max-w-[1440px] flex-1 items-start">
-        <aside [class]="sidebarClasses()">
+        <aside #sidebarRef [class]="sidebarClasses()">
             <nav aria-label="Component navigation" class="space-y-4">
                 <div>
                     <a
                         routerLink="/overview"
                         routerLinkActive="border-pi-sweet-border bg-pi-sweet text-pi-on-sweet font-semibold"
+                        ariaCurrentWhenActive="page"
                         class="flex items-center gap-2 rounded-pi-md border border-transparent px-3 py-2 text-[13.5px] font-medium text-pi-text-secondary no-underline transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
                         (click)="onCloseMobileMenu()"
                     >
@@ -78,6 +79,7 @@
                                         <a
                                             [routerLink]="item.route"
                                             routerLinkActive="border-pi-sweet-border bg-pi-sweet text-pi-on-sweet font-semibold"
+                                            ariaCurrentWhenActive="page"
                                             class="flex items-center justify-between rounded-pi-md border border-transparent px-3 py-1.5 text-[13px] font-medium text-pi-text-secondary no-underline transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
                                             (click)="onCloseMobileMenu()"
                                         >

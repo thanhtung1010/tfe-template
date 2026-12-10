@@ -7,6 +7,7 @@
                 [icon]="item.icon"
                 [status]="item.status"
                 [disabled]="item.disabled ?? false"
+                [form]="item.form ?? null"
                 [stepIndex]="$index"
                 [lastStep]="isLast"
             />
@@ -15,3 +16,15 @@
         <ng-content />
     }
 </div>
+
+@if (isHorizontal() && !hasDataSteps()) {
+    @for (step of projectedSteps(); track $index) {
+        @if ($index === current()) {
+            @if (step.contentTemplate(); as tpl) {
+                <div [animate.enter]="panelEnterClass()" class="mt-4 overflow-hidden empty:hidden">
+                    <ng-container [ngTemplateOutlet]="tpl" />
+                </div>
+            }
+        }
+    }
+}

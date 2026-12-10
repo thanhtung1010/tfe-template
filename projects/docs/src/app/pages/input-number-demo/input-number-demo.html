@@ -3,8 +3,7 @@
         <div class="font-mono text-xs font-semibold text-pi-highlight">pi/input-number</div>
         <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Input Number</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Numeric input with stacked or split steppers, <code class="font-mono text-xs">ArrowUp</code>/<code class="font-mono text-xs">ArrowDown</code>
-            keyboard support, clamping on blur, and <code class="font-mono text-xs">ControlValueAccessor</code>.
+            Numeric input with stacked, split, or buttonless modes, thousand separator formatting (<code class="font-mono text-xs">piNumberSeparator</code> pipe &amp; directive), and <code class="font-mono text-xs">ControlValueAccessor</code>.
         </p>
     </header>
 
@@ -30,21 +29,60 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Stepper Controls (Stacked &amp; Split)"
-        description="Choose between right-side stacked up/down steppers or a split - / value / + layout."
+        title="Stepper Controls (Stacked, Split &amp; None)"
+        description="Choose between right-side stacked up/down steppers, split - / value / + layout, or buttonless input (controlsMode='none')."
         [htmlCode]="controlsHtml"
+        defaultExpanded
     >
-        <div class="grid max-w-xl gap-6 sm:grid-cols-2">
+        <div class="grid max-w-3xl gap-6 sm:grid-cols-3">
             <div class="space-y-2">
                 <pi-input-number controlsMode="stacked" [(value)]="stackedValue" [min]="0" [max]="100" />
                 <p class="text-xs text-pi-text-muted">
-                    Stacked value: <span class="font-mono text-pi-text">{{ stackedValue() }}</span>
+                    Stacked: <span class="font-mono text-pi-text">{{ stackedValue() }}</span>
                 </p>
             </div>
             <div class="space-y-2">
                 <pi-input-number controlsMode="split" [(value)]="splitValue" [min]="0" [max]="50" />
                 <p class="text-xs text-pi-text-muted">
-                    Split value: <span class="font-mono text-pi-text">{{ splitValue() }}</span>
+                    Split: <span class="font-mono text-pi-text">{{ splitValue() }}</span>
+                </p>
+            </div>
+            <div class="space-y-2">
+                <pi-input-number controlsMode="none" [(value)]="plainNumberValue" separator placeholder="No buttons..." />
+                <p class="text-xs text-pi-text-muted">
+                    None (raw): <span class="font-mono text-pi-text">{{ plainNumberValue() }}</span>
+                </p>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Number Separator Pipe &amp; Directive"
+        description="Format read-only values with the piNumberSeparator pipe, or attach [piNumberSeparator] to a native <input> while keeping the FormControl value numeric."
+        [htmlCode]="separatorHtml"
+    >
+        <div class="grid max-w-2xl gap-6 sm:grid-cols-2">
+            <div class="space-y-2 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-4">
+                <div class="text-xs font-medium text-pi-text-muted">Pipe View (piNumberSeparator)</div>
+                <div class="font-mono text-lg font-semibold text-pi-text tabular-nums">
+                    ${{ currencyValue() | piNumberSeparator:',':'.':2 }}
+                </div>
+                <p class="text-xs text-pi-text-muted">
+                    Raw signal: <span class="font-mono">{{ currencyValue() }}</span>
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <div class="text-xs font-medium text-pi-text-muted">Native &lt;input piNumberSeparator&gt;</div>
+                <input
+                    type="text"
+                    piNumberSeparator
+                    [formControl]="directiveControl"
+                    placeholder="Enter amount..."
+                    class="h-10 w-full rounded-pi-md border border-pi-border-strong bg-pi-surface px-3.5 font-mono text-sm font-medium text-pi-text outline-none transition-all focus:border-pi-primary focus:ring-2 focus:ring-pi-primary/20 tabular-nums"
+                />
+                <p class="text-xs text-pi-text-muted">
+                    FormControl numeric value: <span class="font-mono text-pi-text">{{ directiveValue() }}</span>
                 </p>
             </div>
         </div>
@@ -59,7 +97,7 @@
             <pi-input-number [value]="12" />
             <pi-input-number [value]="12" disabled />
             <pi-input-number [value]="999" status="error" />
-            <pi-input-number [(value)]="currencyValue" prefix="$" [precision]="2" [step]="10" />
+            <pi-input-number [(value)]="currencyValue" prefix="$" [precision]="2" separator [step]="10" />
             <pi-input-number [(value)]="percentValue" suffix="%" [step]="0.5" [min]="0" [max]="100" />
         </div>
     </docs-demo-card>

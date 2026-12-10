@@ -1,0 +1,61 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/editor</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Editor</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Secure allowlist-sanitized rich text editor with semantic headings, text sizes, lists, blockquotes, and Reactive Forms support.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Rich Text Editor & XSS Sanitization"
+        description="All paste, drop, input, and writeValue updates pass through DOMParser allowlist sanitization. Test XSS stripping below."
+        [htmlCode]="basicHtml"
+        defaultExpanded
+    >
+        <div class="space-y-4">
+            <pi-editor [(value)]="htmlContent" placeholder="Write rich content..." />
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button pi-button size="sm" variant="primary" type="button" (click)="injectXssPayload()">
+                    Inject XSS Payload
+                </button>
+                <button pi-button size="sm" type="button" (click)="resetEditor()">
+                    Reset Sample
+                </button>
+            </div>
+
+            <div class="rounded-pi-md border border-pi-border bg-pi-bg-subtle p-3.5">
+                <div class="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-pi-text-muted">
+                    Sanitized HTML Output
+                </div>
+                <pre class="overflow-x-auto font-mono text-xs text-pi-text">{{ htmlContent() || '(empty)' }}</pre>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Inside Form Field with Reactive Forms"
+        description="Seamless ControlValueAccessor integration with <pi-form-field>."
+        [htmlCode]="formFieldHtml"
+    >
+        <div class="space-y-3">
+            <form [formGroup]="articleForm">
+                <pi-form-field label="Article Body" hint="Supports bold, lists, headings, and blockquotes.">
+                    <pi-editor
+                        [formControl]="articleControl"
+                        [invalid]="articleInvalid()"
+                        minHeight="140px"
+                        maxHeight="260px"
+                    />
+                </pi-form-field>
+            </form>
+            <div class="flex items-center gap-2.5">
+                <button pi-button size="sm" variant="primary" type="button" (click)="validateArticle()">Validate</button>
+                <button pi-button size="sm" type="button" (click)="resetArticle()">Reset</button>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

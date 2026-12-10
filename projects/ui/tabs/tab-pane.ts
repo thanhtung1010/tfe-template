@@ -11,6 +11,7 @@ import {
 
 export interface IPiTabsParent {
     readonly resolvedActiveKey: Signal<string>;
+    readonly panelEnterClass: Signal<string>;
 }
 
 export const PI_TABS_PARENT = new InjectionToken<IPiTabsParent>('PI_TABS_PARENT');
@@ -19,7 +20,12 @@ export const PI_TABS_PARENT = new InjectionToken<IPiTabsParent>('PI_TABS_PARENT'
     selector: 'pi-tab-pane',
     template: `
         @if (isActive()) {
-            <div role="tabpanel" [attr.aria-labelledby]="'pi-tab-' + key()" class="w-full">
+            <div
+                role="tabpanel"
+                [attr.aria-labelledby]="'pi-tab-' + key()"
+                [animate.enter]="panelEnterClass()"
+                class="w-full"
+            >
                 <ng-content />
             </div>
         }
@@ -39,4 +45,5 @@ export class PiTabPane {
     readonly disabled = input(false, { transform: booleanAttribute });
 
     protected readonly isActive = computed(() => this._parent?.resolvedActiveKey() === this.key());
+    protected readonly panelEnterClass = computed(() => this._parent?.panelEnterClass() ?? '');
 }

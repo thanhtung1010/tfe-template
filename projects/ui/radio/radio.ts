@@ -1,6 +1,7 @@
 import {
     ChangeDetectionStrategy,
     Component,
+    ElementRef,
     booleanAttribute,
     computed,
     inject,
@@ -20,6 +21,7 @@ import { PiRadioGroup } from './radio-group';
 })
 export class PiRadio {
     private readonly _group = inject(PiRadioGroup, { optional: true });
+    readonly el = inject(ElementRef<HTMLElement>);
 
     readonly value = input<string | number>('');
     readonly checked = model<boolean>(false);
@@ -57,14 +59,14 @@ export class PiRadio {
         if (this.isButtonMode()) {
             const focusRing = this._focused() ? 'ring-2 ring-pi-primary/25' : '';
             if (this.isSolidButton()) {
-                const base = `relative inline-flex h-8 select-none items-center justify-center rounded-pi-sm px-4 text-[13px] transition-all duration-150 ${cursor} ${focusRing}`;
+                const base = `relative z-10 inline-flex h-8 select-none items-center justify-center rounded-pi-sm bg-transparent px-4 text-[13px] transition-colors duration-150 ${cursor} ${focusRing}`;
                 if (this.isDisabled()) {
                     return this.isSelected()
-                        ? `${base} bg-pi-bg-muted font-semibold text-pi-text-disabled`
+                        ? `${base} font-semibold text-pi-text-disabled`
                         : `${base} font-medium text-pi-text-disabled`;
                 }
                 return this.isSelected()
-                    ? `${base} bg-pi-primary font-semibold text-pi-primary-fg shadow-xs`
+                    ? `${base} font-semibold text-pi-primary-fg`
                     : `${base} font-medium text-pi-text-secondary hover:text-pi-text`;
             }
 

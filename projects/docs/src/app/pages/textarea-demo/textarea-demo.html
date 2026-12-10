@@ -1,0 +1,45 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/textarea</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Textarea</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Multi-line text input with auto-grow sizing, character counter, resize control, and Reactive Forms integration.
+        </p>
+    </header>
+
+    <docs-demo-card title="Basic Textarea" description="Standard multi-line input matching pi/input surface and focus tokens." [htmlCode]="basicHtml" defaultExpanded>
+        <div class="max-w-lg space-y-2">
+            <pi-textarea [(value)]="basicValue" placeholder="Write project notes..." />
+            <p class="text-xs text-pi-text-muted">Characters: {{ basicValue().length }}</p>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card title="Auto-Size & Character Count" description="Automatic vertical growth and subtle bottom-right counter." [htmlCode]="autoCountHtml">
+        <div class="grid max-w-2xl gap-4 sm:grid-cols-2">
+            <pi-textarea [(value)]="autoGrowValue" autoSize [rows]="2" placeholder="Auto-growing..." />
+            <pi-textarea [maxLength]="120" showCount placeholder="Up to 120 characters..." />
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card title="Inside Form Field with Validation" description="Zero layout shift inside <pi-form-field>." [htmlCode]="formFieldHtml">
+        <div class="max-w-md space-y-3">
+            <form [formGroup]="profileForm">
+                <pi-form-field label="Bio" hint="Share a short summary (10–160 characters).">
+                    <pi-textarea
+                        [formControl]="bioControl"
+                        [maxLength]="160"
+                        showCount
+                        [invalid]="bioInvalid()"
+                        placeholder="Tell us about your team..."
+                    />
+                </pi-form-field>
+            </form>
+            <div class="flex items-center gap-2.5">
+                <button pi-button size="sm" variant="primary" type="button" (click)="validateForm()">Validate</button>
+                <button pi-button size="sm" type="button" (click)="resetForm()">Reset</button>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

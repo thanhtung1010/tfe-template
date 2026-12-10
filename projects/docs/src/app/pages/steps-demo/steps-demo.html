@@ -43,6 +43,127 @@
     </docs-demo-card>
 
     <docs-demo-card
+        title="Reactive Forms Status Syncing"
+        description="Bind [form] on <pi-step> to a FormGroup, FormControl, or FormArray. Click Next to validate via markAllAsTouched() and watch step states transition live."
+        [htmlCode]="formSyncedHtml"
+    >
+        <div class="space-y-5">
+            <div class="flex items-center justify-end">
+                <pi-switch [(checked)]="formAnimated" size="sm">Animated</pi-switch>
+            </div>
+
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg p-5">
+                <pi-steps [(current)]="formStep" [animated]="formAnimated()" clickable>
+                    <pi-step title="Account" description="FormGroup (name & email)" [form]="accountForm">
+                        <div class="rounded-pi-lg border border-pi-border bg-pi-surface p-5">
+                            <div class="grid gap-4 sm:grid-cols-2">
+                                <div class="space-y-1.5">
+                                    <label class="block text-xs font-medium text-pi-text">Full Name</label>
+                                    <pi-input
+                                        placeholder="Ada Lovelace"
+                                        [formControl]="accountNameControl"
+                                        [invalid]="step1State().nameInvalid"
+                                    />
+                                    @if (step1State().nameInvalid) {
+                                        <p class="text-xs text-pi-error-text">Name is required.</p>
+                                    }
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label class="block text-xs font-medium text-pi-text">Email Address</label>
+                                    <pi-input
+                                        placeholder="ada@acme.dev"
+                                        [formControl]="accountEmailControl"
+                                        [invalid]="step1State().emailInvalid"
+                                    />
+                                    @if (step1State().emailInvalid) {
+                                        <p class="text-xs text-pi-error-text">Enter a valid email address.</p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </pi-step>
+
+                    <pi-step title="Workspace" description="FormControl (min 3 chars)" [form]="workspaceControl">
+                        <div class="rounded-pi-lg border border-pi-border bg-pi-surface p-5">
+                            <div class="max-w-sm space-y-1.5">
+                                <label class="block text-xs font-medium text-pi-text">Workspace Name</label>
+                                <pi-input
+                                    placeholder="Acme Engineering"
+                                    [formControl]="workspaceControl"
+                                    [invalid]="step2State().invalid"
+                                />
+                                @if (step2State().invalid) {
+                                    <p class="text-xs text-pi-error-text">Workspace name must be at least 3 characters.</p>
+                                }
+                            </div>
+                        </div>
+                    </pi-step>
+
+                    <pi-step title="Team" description="FormArray (member emails)" [form]="membersArray">
+                        <div class="rounded-pi-lg border border-pi-border bg-pi-surface p-5">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-medium text-pi-text">Team Member Emails</span>
+                                    <button pi-button size="sm" type="button" (click)="addMember()">
+                                        Add Member
+                                    </button>
+                                </div>
+                                <div class="space-y-2.5">
+                                    @for (row of memberRows(); track row.idx) {
+                                        <div class="flex items-start gap-2">
+                                            <div class="flex-1 space-y-1">
+                                                <pi-input
+                                                    placeholder="teammate@acme.dev"
+                                                    [formControl]="row.ctrl"
+                                                    [invalid]="row.invalid"
+                                                />
+                                                @if (row.invalid) {
+                                                    <p class="text-xs text-pi-error-text">Enter a valid member email.</p>
+                                                }
+                                            </div>
+                                            @if (memberRows().length > 1) {
+                                                <button
+                                                    pi-button
+                                                    size="sm"
+                                                    variant="text"
+                                                    icon="x"
+                                                    type="button"
+                                                    aria-label="Remove member"
+                                                    (click)="removeMember(row.idx)"
+                                                ></button>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </pi-step>
+                </pi-steps>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <button pi-button size="sm" type="button" [disabled]="formStep() === 0" (click)="onFormPrev()">
+                        Previous
+                    </button>
+                    <button pi-button size="sm" variant="primary" type="button" (click)="onFormNext()">
+                        {{ formStep() === 2 ? 'Validate' : 'Next' }}
+                    </button>
+                    <button pi-button size="sm" variant="text" type="button" (click)="resetForms()">
+                        Reset
+                    </button>
+                </div>
+                <span class="text-xs text-pi-text-muted">
+                    All steps valid:
+                    <span [class]="allFormsValid() ? 'font-semibold text-pi-success-text' : 'font-semibold text-pi-text'">
+                        {{ allFormsValid() ? 'Yes' : 'No' }}
+                    </span>
+                </span>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
         title="Error State & Compact Size (sm)"
         description="Explicit error state indicator and compact 24px step circles."
         [htmlCode]="statusSizesHtml"

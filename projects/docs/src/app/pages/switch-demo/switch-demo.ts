@@ -15,6 +15,9 @@ export class SwitchDemoPageComponent {
     protected readonly emailEnabled = signal(true);
     protected readonly autoSave = signal(false);
     protected readonly innerTextChecked = signal(true);
+    protected readonly singleIconChecked = signal(true);
+    protected readonly themeIconChecked = signal(false);
+    protected readonly checkIconChecked = signal(true);
 
     protected readonly reactiveControl = new FormControl(true, { nonNullable: true });
     protected readonly reactiveValue = toSignal(this.reactiveControl.valueChanges, {
@@ -37,6 +40,13 @@ export class SwitchDemoPageComponent {
     Email notifications
 </pi-switch>
 <pi-switch [(checked)]="innerTextChecked" checkedLabel="ON" uncheckedLabel="OFF" />`;
+
+    protected readonly iconsHtml = `<!-- Single icon in both states -->
+<pi-switch [(checked)]="singleIconChecked" icon="bell">Alerts</pi-switch>
+
+<!-- Distinct active / inactive icons -->
+<pi-switch [(checked)]="themeIconChecked" activeIcon="sun" inactiveIcon="moon">Theme</pi-switch>
+<pi-switch [(checked)]="checkIconChecked" activeIcon="check" inactiveIcon="x" size="sm">Confirmed</pi-switch>`;
 
     protected readonly formsHtml = `<pi-switch [formControl]="reactiveControl">Dark mode sync</pi-switch>`;
 
@@ -75,6 +85,20 @@ export class SwitchDemoPageComponent {
             type: 'string | undefined',
             defaultValue: 'undefined',
             description: 'Optional short indicator text (e.g. ON / OFF) inside the track.',
+        },
+        {
+            name: 'icon',
+            kind: 'input',
+            type: 'string | null',
+            defaultValue: 'null',
+            description: 'Icon name rendered inside the thumb circle in both states.',
+        },
+        {
+            name: 'activeIcon / inactiveIcon',
+            kind: 'input',
+            type: 'string | null',
+            defaultValue: 'null',
+            description: 'Icon names rendered inside the thumb when checked or unchecked (override icon).',
         },
         {
             name: 'description',

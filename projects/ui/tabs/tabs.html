@@ -1,11 +1,21 @@
 <div [class]="rootClasses()">
     <div
+        #tabListRef
         role="tablist"
         [attr.aria-orientation]="orientation()"
         [class]="tabListClasses()"
     >
+        <span
+            aria-hidden="true"
+            [class]="indicatorClasses()"
+            [style.transform]="indicatorTransform()"
+            [style.width]="indicatorWidth()"
+            [style.height]="indicatorHeight()"
+        ></span>
+
         @for (item of tabItems(); track item.key) {
             <button
+                #tabBtn
                 type="button"
                 role="tab"
                 [id]="'pi-tab-' + item.key"
@@ -27,7 +37,7 @@
         }
     </div>
 
-    <div class="min-w-0 flex-1">
+    <div class="min-w-0 flex-1 overflow-hidden">
         <ng-content />
     </div>
 </div>

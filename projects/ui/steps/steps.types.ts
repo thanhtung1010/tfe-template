@@ -1,4 +1,5 @@
 import { InjectionToken, Signal } from '@angular/core';
+import { AbstractControl } from '@angular/forms';
 
 export type PI_STEPS_DIRECTION = 'horizontal' | 'vertical';
 export type PI_STEPS_SIZE = 'sm' | 'md';
@@ -10,6 +11,7 @@ export interface IStepItem {
     readonly icon?: string;
     readonly status?: PI_STEP_STATUS;
     readonly disabled?: boolean;
+    readonly form?: AbstractControl | null;
 }
 
 export interface IStepsContext {
@@ -18,6 +20,8 @@ export interface IStepsContext {
     readonly current: Signal<number>;
     readonly status: Signal<PI_STEP_STATUS | undefined>;
     readonly clickable: Signal<boolean>;
+    readonly animated: Signal<boolean>;
+    readonly panelEnterClass: Signal<string>;
     readonly stepCount: Signal<number>;
     indexOf(step: unknown): number;
     selectStep(index: number): void;

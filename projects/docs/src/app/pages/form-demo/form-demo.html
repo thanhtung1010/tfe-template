@@ -1,22 +1,22 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
         <div class="font-mono text-xs font-semibold text-pi-highlight">pi/form</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Form</h1>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Form &amp; Form Field</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Vertical and horizontal form layouts with required markers, helper text, and inline errors.
+            Unified form container and field wrapper with top-aligned labels, automatic NgControl validation syncing, and reserved bottom message space to prevent layout shifts.
         </p>
     </header>
 
-    <docs-demo-card title="Vertical & Horizontal Forms" description="Structured form items with validation feedback." [htmlCode]="code" defaultExpanded>
-        <div class="max-w-lg space-y-6">
+    <docs-demo-card title="Form Container" description="Structured <pi-form> with <pi-form-field> items." [htmlCode]="code" defaultExpanded>
+        <div class="max-w-lg space-y-4">
             <pi-form (submitted)="submittedMsg.set('Form submitted!')">
-                <pi-form-item label="Workspace Name" required helper="Visible in URLs and team invites.">
+                <pi-form-field label="Workspace Name" required hint="Visible in URLs and team invites.">
                     <pi-input placeholder="e.g. Antigravity UI" />
-                </pi-form-item>
-                <pi-form-item label="Admin Email" required error="Please enter a valid email address.">
+                </pi-form-field>
+                <pi-form-field label="Admin Email" required error="Please enter a valid email address.">
                     <pi-input status="error" value="invalid-email" />
-                </pi-form-item>
-                <div class="flex items-center justify-between pt-2">
+                </pi-form-field>
+                <div class="flex items-center justify-between pt-1">
                     <button pi-button variant="text" type="reset">Reset</button>
                     <button pi-button variant="primary" type="submit">Submit</button>
                 </div>
@@ -24,6 +24,74 @@
             @if (submittedMsg()) {
                 <p class="text-xs font-medium text-pi-success-text">{{ submittedMsg() }}</p>
             }
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card title="Standalone Form Field" description="Use <pi-form-field> independently outside <pi-form> with auto-detected required markers." [htmlCode]="standaloneHtml">
+        <div class="max-w-sm">
+            <pi-form-field label="Email" hint="We'll never share your email.">
+                <pi-input placeholder="ada@acme.dev" [formControl]="standaloneEmail" />
+            </pi-form-field>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Reactive Forms & Zero Layout Shift"
+        description="Click Validate to trigger errors across Input, Input Number, Select, Textarea, and Editor without shifting surrounding controls."
+        [htmlCode]="reactiveHtml"
+    >
+        <div class="space-y-4">
+            <form [formGroup]="profileForm" class="max-w-lg">
+                <pi-form-field label="Work Email" hint="Used for workspace notifications.">
+                    <pi-input
+                        placeholder="team@acme.dev"
+                        [formControl]="emailControl"
+                        [invalid]="fieldInvalid().email"
+                    />
+                </pi-form-field>
+
+                <pi-form-field label="Team Seats" hint="Between 1 and 500 seats.">
+                    <pi-input-number [formControl]="seatsControl" [min]="1" [max]="500" />
+                </pi-form-field>
+
+                <pi-form-field label="Default Role" hint="Assigned to invited members.">
+                    <pi-select
+                        [options]="roleOptions"
+                        [formControl]="roleControl"
+                        [invalid]="fieldInvalid().role"
+                        placeholder="Select role..."
+                    />
+                </pi-form-field>
+
+                <pi-form-field label="Summary" hint="At least 10 characters.">
+                    <pi-textarea
+                        [formControl]="bioControl"
+                        [rows]="3"
+                        [invalid]="fieldInvalid().bio"
+                        placeholder="Tell us about your team..."
+                    />
+                </pi-form-field>
+
+                <pi-form-field label="Release Notes" hint="Rich text notes.">
+                    <pi-editor
+                        [formControl]="notesControl"
+                        [invalid]="fieldInvalid().notes"
+                        minHeight="120px"
+                    />
+                </pi-form-field>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <button pi-button size="sm" variant="primary" type="button" (click)="validateAll()">
+                    Validate
+                </button>
+                <button pi-button size="sm" type="button" (click)="resetAll()">
+                    Reset
+                </button>
+                <span class="text-xs text-pi-text-muted">
+                    Status: <span class="font-semibold text-pi-text">{{ formStatusText() }}</span>
+                </span>
+            </div>
         </div>
     </docs-demo-card>
 

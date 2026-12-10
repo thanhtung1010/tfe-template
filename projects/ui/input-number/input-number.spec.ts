@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { PiInputNumber } from './input-number';
+import { PiNumberSeparatorPipe } from './number-separator.pipe';
 
 @Component({
     imports: [PiInputNumber, ReactiveFormsModule],
@@ -53,5 +54,24 @@ describe('PiInputNumber', () => {
 
         expect(fixture.componentInstance.control.value).toBe(10);
         expect(inputEl.value).toBe('10');
+    });
+
+    it('should hide stepper buttons when controlsMode is none and format with separator', async () => {
+        await TestBed.configureTestingModule({
+            imports: [PiInputNumber],
+        }).compileComponents();
+
+        const fixture: ComponentFixture<PiInputNumber> = TestBed.createComponent(PiInputNumber);
+        fixture.componentRef.setInput('controlsMode', 'none');
+        fixture.componentRef.setInput('separator', true);
+        fixture.componentRef.setInput('value', 1250000);
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.querySelectorAll('button').length).toBe(0);
+        const inputEl = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+        expect(inputEl.value).toBe('1,250,000');
+
+        const pipe = new PiNumberSeparatorPipe();
+        expect(pipe.transform(1250000.5, ',', '.', 2)).toBe('1,250,000.50');
     });
 });

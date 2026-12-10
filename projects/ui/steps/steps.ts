@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -6,6 +7,7 @@ import {
     contentChildren,
     forwardRef,
     input,
+    linkedSignal,
     model,
 } from '@angular/core';
 import { StepComponent } from './step';
@@ -20,7 +22,7 @@ import {
 
 @Component({
     selector: 'pi-steps',
-    imports: [StepComponent],
+    imports: [NgTemplateOutlet, StepComponent],
     templateUrl: './steps.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -39,16 +41,36 @@ export class StepsComponent implements IStepsContext {
     readonly size = input<PI_STEPS_SIZE>('md');
     readonly status = input<PI_STEP_STATUS | undefined>(undefined);
     readonly clickable = input(false, { transform: booleanAttribute });
+    readonly animated = input(true, { transform: booleanAttribute });
     readonly steps = input<ReadonlyArray<IStepItem>>([]);
 
-    private readonly _projectedSteps = contentChildren(StepComponent);
+    protected readonly projectedSteps = contentChildren(StepComponent);
+
+    private readonly _directionState = linkedSignal<
+        number,
+        { readonly current: number; readonly dir: 'next' | 'prev' }
+    >({
+        source: this.current,
+        computation: (next, previous) => ({
+            current: next,
+            dir: previous ? (next >= previous.value.current ? 'next' : 'prev') : 'next',
+        }),
+    });
+
+    readonly panelEnterClass = computed(() => {
+        if (!this.animated()) return '';
+        return this._directionState().dir === 'next'
+            ? 'pi-step-panel-next-enter'
+            : 'pi-step-panel-prev-enter';
+    });
 
     readonly stepCount = computed(() => {
         const dataSteps = this.steps();
-        return dataSteps.length > 0 ? dataSteps.length : this._projectedSteps().length;
+        return dataSteps.length > 0 ? dataSteps.length : this.projectedSteps().length;
     });
 
     protected readonly hasDataSteps = computed(() => this.steps().length > 0);
+    protected readonly isHorizontal = computed(() => this.direction() === 'horizontal');
 
     protected readonly containerClasses = computed(() =>
         this.direction() === 'vertical'
@@ -57,7 +79,7 @@ export class StepsComponent implements IStepsContext {
     );
 
     indexOf(step: unknown): number {
-        return this._projectedSteps().indexOf(step as StepComponent);
+        return this.projectedSteps().indexOf(step as StepComponent);
     }
 
     selectStep(index: number): void {

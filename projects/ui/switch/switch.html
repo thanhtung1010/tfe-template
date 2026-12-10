@@ -11,11 +11,19 @@
         (focus)="onFocus()"
         (blur)="onBlur()"
     >
-        @if (hasInnerLabels() && checked()) {
-            <span [class]="innerLabelClasses()">{{ innerText() }}</span>
+        @if (hasInnerLabels()) {
+            <span class="inline-grid w-full items-center" aria-hidden="true">
+                <span [class]="checkedLabelClasses()">{{ checkedLabel() ?? '' }}</span>
+                <span [class]="uncheckedLabelClasses()">{{ uncheckedLabel() ?? '' }}</span>
+            </span>
         }
 
-        <span [class]="thumbClasses()" aria-hidden="true">
+        <span
+            [class]="thumbClasses()"
+            [style.left]="thumbLeft()"
+            [style.color]="thumbIconColor()"
+            aria-hidden="true"
+        >
             @if (loading()) {
                 <svg [class]="spinnerClasses()" viewBox="0 0 24 24" fill="none">
                     <circle
@@ -32,12 +40,10 @@
                         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
                     />
                 </svg>
+            } @else if (resolvedThumbIcon(); as thumbIcon) {
+                <pi-icon [name]="thumbIcon" [size]="thumbIconSize()" [color]="thumbIconColor()" />
             }
         </span>
-
-        @if (hasInnerLabels() && !checked()) {
-            <span [class]="innerLabelClasses()">{{ innerText() }}</span>
-        }
     </button>
 
     <span class="flex flex-col gap-0.5 empty:hidden">

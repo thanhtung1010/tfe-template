@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { PiRadio, PiRadioGroup } from 'pi/radio';
+import { PiSwitch } from 'pi/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-radio-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiRadio, PiRadioGroup, ReactiveFormsModule],
+    imports: [DemoCardComponent, ApiTableComponent, PiRadio, PiRadioGroup, PiSwitch, ReactiveFormsModule],
     templateUrl: './radio-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -16,6 +17,7 @@ export class RadioDemoPageComponent {
     protected readonly notifyValue = signal<string | number | null>('all');
     protected readonly cadenceValue = signal<string | number | null>('weekly');
     protected readonly themeChoice = signal<string | number | null>('dark');
+    protected readonly buttonAnimated = signal(true);
 
     protected readonly reactiveControl = new FormControl<string | null>('pro');
     protected readonly reactiveValue = toSignal(this.reactiveControl.valueChanges, {
@@ -74,6 +76,13 @@ export class RadioDemoPageComponent {
             type: "'solid' | 'outline'",
             defaultValue: "'outline'",
             description: 'Visual style when optionType is button.',
+        },
+        {
+            name: 'PiRadioGroup.animated',
+            kind: 'input',
+            type: 'boolean',
+            defaultValue: 'true',
+            description: 'Enables sliding active indicator animation in button mode.',
         },
         {
             name: 'PiRadio.value',

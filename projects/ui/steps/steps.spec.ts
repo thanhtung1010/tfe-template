@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormControl, Validators } from '@angular/forms';
 import { StepsComponent } from './steps';
 import { IStepItem } from './steps.types';
 
@@ -38,5 +39,30 @@ describe('StepsComponent', () => {
         fixture.detectChanges();
 
         expect(fixture.componentInstance.current()).toBe(2);
+    });
+
+    it('should sync step status from a Reactive Forms control', () => {
+        const ctrl1 = new FormControl('', Validators.required);
+        const ctrl2 = new FormControl('', Validators.required);
+
+        fixture.componentRef.setInput('steps', [
+            { title: 'Step 1', form: ctrl1 },
+            { title: 'Step 2', form: ctrl2 },
+        ]);
+        fixture.componentRef.setInput('current', 0);
+        fixture.detectChanges();
+
+        const stepEls = fixture.nativeElement.querySelectorAll('pi-step');
+        expect(stepEls[0].querySelector('[aria-current="step"]')).toBeTruthy();
+
+        ctrl1.markAsTouched();
+        fixture.detectChanges();
+        expect(stepEls[0].textContent).toContain('Step 1');
+        expect(stepEls[0].querySelector('.text-pi-error')).toBeTruthy();
+
+        ctrl1.setValue('valid');
+        fixture.componentRef.setInput('current', 1);
+        fixture.detectChanges();
+        expect(stepEls[0].querySelector('.text-pi-error')).toBeFalsy();
     });
 });

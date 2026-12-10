@@ -53,27 +53,32 @@
         description="Solid and outline segmented option buttons capped at 40px height."
         [htmlCode]="buttonHtml"
     >
-        <div class="flex flex-wrap items-center gap-8">
-            <div class="space-y-2">
-                <div class="text-xs font-semibold uppercase tracking-wider text-pi-text-muted">
-                    Solid Segmented
-                </div>
-                <pi-radio-group optionType="button" buttonStyle="solid" [(value)]="cadenceValue">
-                    <pi-radio value="daily">Daily</pi-radio>
-                    <pi-radio value="weekly">Weekly</pi-radio>
-                    <pi-radio value="monthly">Monthly</pi-radio>
-                </pi-radio-group>
+        <div class="space-y-4">
+            <div class="flex items-center justify-end">
+                <pi-switch [(checked)]="buttonAnimated" size="sm">Animated</pi-switch>
             </div>
-
-            <div class="space-y-2">
-                <div class="text-xs font-semibold uppercase tracking-wider text-pi-text-muted">
-                    Outline Buttons
+            <div class="flex flex-wrap items-center gap-8">
+                <div class="space-y-2">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-pi-text-muted">
+                        Solid Segmented
+                    </div>
+                    <pi-radio-group optionType="button" buttonStyle="solid" [(value)]="cadenceValue" [animated]="buttonAnimated()">
+                        <pi-radio value="daily">Daily</pi-radio>
+                        <pi-radio value="weekly">Weekly</pi-radio>
+                        <pi-radio value="monthly">Monthly</pi-radio>
+                    </pi-radio-group>
                 </div>
-                <pi-radio-group optionType="button" buttonStyle="outline" [(value)]="themeChoice">
-                    <pi-radio value="light">Light</pi-radio>
-                    <pi-radio value="dark">Dark</pi-radio>
-                    <pi-radio value="system">System</pi-radio>
-                </pi-radio-group>
+
+                <div class="space-y-2">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-pi-text-muted">
+                        Outline Buttons
+                    </div>
+                    <pi-radio-group optionType="button" buttonStyle="outline" [(value)]="themeChoice">
+                        <pi-radio value="light">Light</pi-radio>
+                        <pi-radio value="dark">Dark</pi-radio>
+                        <pi-radio value="system">System</pi-radio>
+                    </pi-radio-group>
+                </div>
             </div>
         </div>
     </docs-demo-card>

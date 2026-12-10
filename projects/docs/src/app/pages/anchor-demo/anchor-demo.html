@@ -3,17 +3,77 @@
         <div class="font-mono text-xs font-semibold text-pi-highlight">pi/anchor</div>
         <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Anchor</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Vertical section outline with active rail indicator and nested sub-links.
+            Vertical and horizontal section navigation with sliding line, pill, and dot active indicators.
         </p>
     </header>
 
-    <docs-demo-card title="Document Outline" description="Click items to update the active rail indicator." [htmlCode]="code" defaultExpanded>
-        <div class="flex flex-col gap-6 sm:flex-row">
-            <div class="w-60 shrink-0">
-                <pi-anchor [items]="items" [(activeKey)]="activeKey" />
+    <docs-demo-card
+        title="Document Outline"
+        description="Click items to watch the sliding rail indicator track nested sub-links. Toggle Animated to compare smooth vs instant switching."
+        [htmlCode]="code"
+        defaultExpanded
+    >
+        <div class="space-y-4">
+            <div class="flex items-center justify-end">
+                <pi-switch [(checked)]="animated" size="sm">Animated</pi-switch>
             </div>
-            <div class="flex-1 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">
-                Active section key: <span class="font-mono font-semibold text-pi-primary">{{ activeKey() }}</span>
+            <div class="flex flex-col gap-6 sm:flex-row">
+                <div class="w-60 shrink-0">
+                    <pi-anchor [items]="items" [(activeKey)]="activeKey" [animated]="animated()" />
+                </div>
+                <div class="flex-1 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">
+                    Active section key: <span class="font-mono font-semibold text-pi-primary">{{ activeKey() }}</span>
+                </div>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Variant Showcase"
+        description="Vertical anchors in line, pill, and dot indicator styles."
+        [htmlCode]="variantCode"
+    >
+        <div class="grid gap-6 sm:grid-cols-3">
+            <div class="space-y-2 rounded-pi-md border border-pi-border bg-pi-bg p-4">
+                <div class="font-mono text-xs font-semibold text-pi-text-muted">variant="line"</div>
+                <pi-anchor [items]="items" [(activeKey)]="lineVariantKey" variant="line" [animated]="animated()" />
+            </div>
+            <div class="space-y-2 rounded-pi-md border border-pi-border bg-pi-bg p-4">
+                <div class="font-mono text-xs font-semibold text-pi-text-muted">variant="pill"</div>
+                <pi-anchor [items]="items" [(activeKey)]="pillVariantKey" variant="pill" [animated]="animated()" />
+            </div>
+            <div class="space-y-2 rounded-pi-md border border-pi-border bg-pi-bg p-4">
+                <div class="font-mono text-xs font-semibold text-pi-text-muted">variant="dot"</div>
+                <pi-anchor [items]="items" [(activeKey)]="dotVariantKey" variant="dot" [animated]="animated()" />
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Horizontal Anchor"
+        description="Inline top-level section navigation for sticky sub-headers in line and pill variants."
+        [htmlCode]="horizontalCode"
+    >
+        <div class="space-y-6">
+            <div class="space-y-2">
+                <div class="font-mono text-xs font-semibold text-pi-text-muted">direction="horizontal" variant="line"</div>
+                <pi-anchor
+                    [items]="horizontalItems"
+                    [(activeKey)]="horizontalLineKey"
+                    direction="horizontal"
+                    variant="line"
+                    [animated]="animated()"
+                />
+            </div>
+            <div class="space-y-2">
+                <div class="font-mono text-xs font-semibold text-pi-text-muted">direction="horizontal" variant="pill"</div>
+                <pi-anchor
+                    [items]="horizontalItems"
+                    [(activeKey)]="horizontalPillKey"
+                    direction="horizontal"
+                    variant="pill"
+                    [animated]="animated()"
+                />
             </div>
         </div>
     </docs-demo-card>

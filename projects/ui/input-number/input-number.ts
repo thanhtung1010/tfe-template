@@ -1,10 +1,13 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    PLATFORM_ID,
     booleanAttribute,
     computed,
     effect,
     forwardRef,
+    inject,
     input,
     model,
     numberAttribute,
@@ -18,6 +21,12 @@ import {
     PI_INPUT_NUMBER_SIZE,
     PI_INPUT_NUMBER_STATUS,
 } from './input-number.types';
+import {
+    computeCaretIndex,
+    formatNumberWithSeparator,
+    sanitizeNumericText,
+    stripNumberSeparator,
+} from './number-separator.util';
 
 const SIZE_CLASSES: Record<PI_INPUT_NUMBER_SIZE, string> = {
     sm: 'h-8 text-[13px]',
@@ -54,6 +63,9 @@ function parseOptionalNumber(v: unknown): number | undefined {
     },
 })
 export class PiInputNumber implements ControlValueAccessor {
+    private readonly _platformId = inject(PLATFORM_ID);
+    private readonly _isBrowser = isPlatformBrowser(this._platformId);
+
     readonly value = model<number | null>(null);
     readonly size = input<PI_INPUT_NUMBER_SIZE>('lg');
     readonly min = input<number | undefined, unknown>(undefined, { transform: parseOptionalNumber });
@@ -70,6 +82,8 @@ export class PiInputNumber implements ControlValueAccessor {
     readonly prefix = input<string | undefined>(undefined);
     readonly suffix = input<string | undefined>(undefined);
     readonly controlsMode = input<PI_INPUT_NUMBER_CONTROLS_MODE>('stacked');
+    readonly separator = input<boolean | string>(false);
+    readonly decimalSeparator = input<string>('.');
     readonly name = input<string>('');
     readonly inputId = input<string | undefined>(undefined);
     readonly ariaLabel = input<string | undefined>(undefined);
@@ -95,6 +109,13 @@ export class PiInputNumber implements ControlValueAccessor {
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
     protected readonly isInteractive = computed(() => !this.isDisabled() && !this.readonly());
     protected readonly isSplit = computed(() => this.controlsMode() === 'split');
+    protected readonly isStacked = computed(() => this.controlsMode() === 'stacked');
+    private readonly _resolvedSeparator = computed(() => {
+        const sep = this.separator();
+        if (sep === false) return '';
+        if (sep === true || sep === '') return ',';
+        return sep;
+    });
 
     protected readonly effectiveStatus = computed<PI_INPUT_NUMBER_STATUS>(() => {
         if (this.status() === 'error' || this.invalid()) return 'error';
@@ -182,16 +203,50 @@ export class PiInputNumber implements ControlValueAccessor {
 
     protected onNativeInput(event: Event): void {
         if (!this.isInteractive()) return;
-        const text = (event.target as HTMLInputElement).value;
-        this._rawText.set(text);
+        const inputEl = event.target as HTMLInputElement;
+        const sep = this._resolvedSeparator();
+        const decSep = this.decimalSeparator();
+        const raw = inputEl.value;
 
-        if (text.trim() === '') {
+        if (!sep) {
+            this._rawText.set(raw);
+            if (raw.trim() === '') {
+                this.value.set(null);
+                this._onChange(null);
+                return;
+            }
+            const parsed = Number(raw);
+            if (!Number.isNaN(parsed) && Number.isFinite(parsed)) {
+                this.value.set(parsed);
+                this._onChange(parsed);
+            }
+            return;
+        }
+
+        const caret = inputEl.selectionStart ?? raw.length;
+        const beforeCaret = raw.slice(0, caret);
+        const numericBefore = sanitizeNumericText(
+            stripNumberSeparator(beforeCaret, sep, decSep)
+        ).length;
+        const cleanNumeric = sanitizeNumericText(stripNumberSeparator(raw, sep, decSep));
+        const formatted = formatNumberWithSeparator(cleanNumeric, sep, decSep);
+
+        this._rawText.set(formatted);
+        if (inputEl.value !== formatted) {
+            inputEl.value = formatted;
+            if (this._isBrowser) {
+                const nextCaret = computeCaretIndex(formatted, numericBefore, decSep);
+                inputEl.setSelectionRange(nextCaret, nextCaret);
+            }
+        }
+
+        if (cleanNumeric === '' || cleanNumeric === '-' || cleanNumeric === '.') {
             this.value.set(null);
             this._onChange(null);
             return;
         }
 
-        const parsed = Number(text);
+        const parsed = Number(cleanNumeric);
         if (!Number.isNaN(parsed) && Number.isFinite(parsed)) {
             this.value.set(parsed);
             this._onChange(parsed);
@@ -243,8 +298,11 @@ export class PiInputNumber implements ControlValueAccessor {
     }
 
     private commitClampedValue(): void {
-        const text = this._rawText().trim();
-        if (text === '') {
+        const sep = this._resolvedSeparator();
+        const decSep = this.decimalSeparator();
+        const raw = this._rawText().trim();
+        const text = sep ? sanitizeNumericText(stripNumberSeparator(raw, sep, decSep)) : raw;
+        if (text === '' || text === '-' || text === '.') {
             this.value.set(null);
             this._rawText.set('');
             this._onChange(null);
@@ -279,7 +337,9 @@ export class PiInputNumber implements ControlValueAccessor {
     private formatValue(val: number | null): string {
         if (val === null || Number.isNaN(val)) return '';
         const prec = this.precision();
-        return prec !== undefined && prec >= 0 ? val.toFixed(prec) : String(val);
+        const base = prec !== undefined && prec >= 0 ? val.toFixed(prec) : String(val);
+        const sep = this._resolvedSeparator();
+        return sep ? formatNumberWithSeparator(base, sep, this.decimalSeparator()) : base;
     }
 
     private inferStepPrecision(step: number): number {

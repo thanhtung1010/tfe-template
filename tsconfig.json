@@ -20,6 +20,8 @@
             "pi/icon": ["./projects/ui/icon/index.ts"],
             "pi/button": ["./projects/ui/button/index.ts"],
             "pi/input": ["./projects/ui/input/index.ts"],
+            "pi/textarea": ["./projects/ui/textarea/index.ts"],
+            "pi/editor": ["./projects/ui/editor/index.ts"],
             "pi/checkbox": ["./projects/ui/checkbox/index.ts"],
             "pi/radio": ["./projects/ui/radio/index.ts"],
             "pi/switch": ["./projects/ui/switch/index.ts"],

@@ -148,6 +148,18 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 entryPoint: 'pi/input',
             },
             {
+                title: 'Textarea',
+                route: '/components/textarea',
+                status: 'ready',
+                entryPoint: 'pi/textarea',
+            },
+            {
+                title: 'Editor',
+                route: '/components/editor',
+                status: 'ready',
+                entryPoint: 'pi/editor',
+            },
+            {
                 title: 'Form',
                 route: '/components/form',
                 status: 'ready',

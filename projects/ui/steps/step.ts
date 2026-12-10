@@ -1,17 +1,23 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    TemplateRef,
     booleanAttribute,
     computed,
+    effect,
     inject,
     input,
+    signal,
+    viewChild,
 } from '@angular/core';
+import { AbstractControl } from '@angular/forms';
 import { IconComponent } from 'pi/icon';
 import { PI_STEPS_CONTEXT, PI_STEP_STATUS } from './steps.types';
 
 @Component({
     selector: 'pi-step',
-    imports: [IconComponent],
+    imports: [NgTemplateOutlet, IconComponent],
     templateUrl: './step.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -28,6 +34,22 @@ export class StepComponent {
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly stepIndex = input<number | undefined>(undefined);
     readonly lastStep = input<boolean | undefined>(undefined);
+    readonly form = input<AbstractControl | null>(null);
+
+    readonly contentTemplate = viewChild<TemplateRef<unknown>>('stepContent');
+
+    private readonly _formVersion = signal(0);
+
+    constructor() {
+        effect((onCleanup) => {
+            const control = this.form();
+            if (!control) return;
+            const sub = control.events.subscribe(() => {
+                this._formVersion.update((v) => v + 1);
+            });
+            onCleanup(() => sub.unsubscribe());
+        });
+    }
 
     protected readonly resolvedIndex = computed(() => {
         const explicit = this.stepIndex();
@@ -47,6 +69,14 @@ export class StepComponent {
     protected readonly size = computed(() => this._ctx?.size() ?? 'md');
     protected readonly isVertical = computed(() => this.direction() === 'vertical');
     protected readonly isSmall = computed(() => this.size() === 'sm');
+    protected readonly animated = computed(() => this._ctx?.animated() ?? true);
+    protected readonly isCurrent = computed(
+        () => this.resolvedIndex() === (this._ctx?.current() ?? 0)
+    );
+    protected readonly panelEnterClass = computed(() => this._ctx?.panelEnterClass() ?? '');
+    protected readonly iconEnterClass = computed(() =>
+        this.animated() ? 'pi-step-icon-enter' : ''
+    );
 
     protected readonly resolvedStatus = computed<PI_STEP_STATUS>(() => {
         const explicit = this.status();
@@ -54,8 +84,26 @@ export class StepComponent {
 
         const current = this._ctx?.current() ?? 0;
         const idx = this.resolvedIndex();
-        if (idx < current) return 'finish';
-        if (idx === current) return this._ctx?.status() ?? 'process';
+        const isPastStep = idx < current;
+        const isCurrentStep = idx === current;
+        const control = this.form();
+
+        if (control) {
+            this._formVersion();
+            if (control.invalid && (control.touched || control.dirty || isPastStep)) {
+                return 'error';
+            }
+            if (isCurrentStep || control.pending) {
+                return this._ctx?.status() ?? 'process';
+            }
+            if (control.valid && (isPastStep || control.dirty || control.touched)) {
+                return 'finish';
+            }
+            return 'wait';
+        }
+
+        if (isPastStep) return 'finish';
+        if (isCurrentStep) return this._ctx?.status() ?? 'process';
         return 'wait';
     });
 
@@ -91,7 +139,10 @@ export class StepComponent {
 
     protected readonly indicatorClasses = computed(() => {
         const dim = this.isSmall() ? 'h-6 w-6 text-xs' : 'h-8 w-8 text-[13px]';
-        const base = `inline-flex shrink-0 items-center justify-center rounded-full font-semibold transition-colors ${dim}`;
+        const trans = this.animated()
+            ? 'transition-[background-color,border-color,color,transform] duration-200 ease-out'
+            : 'transition-none';
+        const base = `inline-flex shrink-0 items-center justify-center rounded-full font-semibold ${trans} ${dim}`;
 
         switch (this.resolvedStatus()) {
             case 'finish':
@@ -108,33 +159,37 @@ export class StepComponent {
 
     protected readonly titleClasses = computed(() => {
         const textSize = this.isSmall() ? 'text-[13px]' : 'text-sm';
+        const trans = this.animated() ? 'transition-colors duration-200' : 'transition-none';
         switch (this.resolvedStatus()) {
             case 'error':
-                return `${textSize} font-semibold text-pi-error`;
+                return `${textSize} ${trans} font-semibold text-pi-error`;
             case 'process':
-                return `${textSize} font-semibold text-pi-text`;
+                return `${textSize} ${trans} font-semibold text-pi-text`;
             case 'finish':
-                return `${textSize} font-medium text-pi-text`;
+                return `${textSize} ${trans} font-medium text-pi-text`;
             case 'wait':
             default:
-                return `${textSize} font-medium text-pi-text-muted`;
+                return `${textSize} ${trans} font-medium text-pi-text-muted`;
         }
     });
 
-    protected readonly descriptionClasses = computed(() =>
-        this.resolvedStatus() === 'error'
-            ? 'text-xs leading-4 text-pi-error-text'
-            : 'text-xs leading-4 text-pi-text-muted'
-    );
-
-    protected readonly horizontalConnectorClasses = computed(() => {
-        const color = this.resolvedStatus() === 'finish' ? 'bg-pi-primary' : 'bg-pi-border';
-        return `mx-3 h-0.5 min-w-6 flex-1 rounded-full transition-colors ${color}`;
+    protected readonly descriptionClasses = computed(() => {
+        const trans = this.animated() ? 'transition-colors duration-200' : 'transition-none';
+        return this.resolvedStatus() === 'error'
+            ? `text-xs leading-4 ${trans} text-pi-error-text`
+            : `text-xs leading-4 ${trans} text-pi-text-muted`;
     });
 
-    protected readonly verticalConnectorClasses = computed(() => {
-        const color = this.resolvedStatus() === 'finish' ? 'bg-pi-primary' : 'bg-pi-border';
-        return `my-1.5 w-0.5 flex-1 min-h-6 rounded-full transition-colors ${color}`;
+    protected readonly horizontalConnectorFillClasses = computed(() => {
+        const trans = this.animated() ? 'transition-transform duration-250 ease-out' : 'transition-none';
+        const scale = this.resolvedStatus() === 'finish' ? 'scale-x-100' : 'scale-x-0';
+        return `absolute inset-0 origin-left rounded-full bg-pi-primary ${trans} ${scale}`;
+    });
+
+    protected readonly verticalConnectorFillClasses = computed(() => {
+        const trans = this.animated() ? 'transition-transform duration-250 ease-out' : 'transition-none';
+        const scale = this.resolvedStatus() === 'finish' ? 'scale-y-100' : 'scale-y-0';
+        return `absolute inset-0 origin-top rounded-full bg-pi-primary ${trans} ${scale}`;
     });
 
     protected onSelect(): void {
