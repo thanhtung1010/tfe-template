@@ -16,8 +16,11 @@
         #panelRef
         role="dialog"
         class="fixed z-50 w-72 rounded-pi-xl border border-pi-border-strong bg-pi-surface p-3.5 shadow-xl"
+        animate.enter="pi-unroll-down-enter"
+        animate.leave="pi-unroll-down-leave"
         [style.top.px]="coords().top"
         [style.left.px]="coords().left"
+        [style.transform-origin]="coords().transformOrigin"
     >
         <div class="mb-3 flex items-center justify-between">
             <button

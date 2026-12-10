@@ -1,11 +1,17 @@
 @if (open()) {
-    <div [class]="backdropClasses()">
+    <div
+        [class]="backdropClasses()"
+        animate.enter="pi-backdrop-enter"
+        animate.leave="pi-backdrop-leave"
+    >
         <div
             #panelRef
             role="dialog"
             aria-modal="true"
             [attr.aria-label]="title() || 'Drawer'"
             [class]="panelClasses()"
+            [animate.enter]="panelEnterClass()"
+            [animate.leave]="panelLeaveClass()"
             [style.max-width]="width()"
         >
             <div class="flex shrink-0 items-center justify-between gap-3 border-b border-pi-border px-5 py-4">

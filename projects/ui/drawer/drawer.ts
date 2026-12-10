@@ -56,6 +56,14 @@ export class PiDrawer {
         return `flex h-full w-full flex-col bg-pi-surface ${borderSide} border-pi-border-strong shadow-2xl`;
     });
 
+    protected readonly panelEnterClass = computed(() =>
+        this.placement() === 'left' ? 'pi-drawer-left-enter' : 'pi-drawer-right-enter'
+    );
+
+    protected readonly panelLeaveClass = computed(() =>
+        this.placement() === 'left' ? 'pi-drawer-left-leave' : 'pi-drawer-right-leave'
+    );
+
     constructor() {
 
         effect((onCleanup) => {

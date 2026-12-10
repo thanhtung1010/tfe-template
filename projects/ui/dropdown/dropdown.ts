@@ -28,8 +28,11 @@ import { IPiDropdownItem } from './dropdown.types';
                 #panelRef
                 role="menu"
                 class="fixed z-50 w-56 rounded-pi-lg border border-pi-border-strong bg-pi-surface p-1.5 shadow-xl"
+                [animate.enter]="enterClass()"
+                [animate.leave]="leaveClass()"
                 [style.top.px]="coords().top"
                 [style.left.px]="coords().left"
+                [style.transform-origin]="coords().transformOrigin"
             >
                 @for (item of renderedItems(); track item.key) {
                     @if (item.dividerBefore) {
@@ -70,7 +73,29 @@ export class PiDropdown {
 
     readonly itemSelect = output<IPiDropdownItem>();
 
-    protected readonly coords = signal({ top: -9999, left: -9999 });
+    protected readonly coords = signal<{
+        top: number;
+        left: number;
+        transformOrigin: string;
+        axis: 'x' | 'y' | null;
+    }>({
+        top: -9999,
+        left: -9999,
+        transformOrigin: 'top left',
+        axis: null,
+    });
+    private readonly _axis = computed<'x' | 'y'>(() => {
+        const resolved = this.coords().axis;
+        if (resolved) return resolved;
+        const p = this.placement();
+        return p === 'left' || p === 'right' ? 'x' : 'y';
+    });
+    protected readonly enterClass = computed(() =>
+        this._axis() === 'x' ? 'pi-unroll-x-enter' : 'pi-unroll-down-enter'
+    );
+    protected readonly leaveClass = computed(() =>
+        this._axis() === 'x' ? 'pi-unroll-x-leave' : 'pi-unroll-down-leave'
+    );
     protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
 
@@ -96,7 +121,12 @@ export class PiDropdown {
             if (!trigger || !panel) return;
 
             const pos = this._overlay.computePosition(trigger, panel, this.placement(), 6);
-            this.coords.set({ top: pos.top, left: pos.left });
+            this.coords.set({
+                top: pos.top,
+                left: pos.left,
+                transformOrigin: pos.transformOrigin,
+                axis: pos.axis,
+            });
 
             const unbind = this._overlay.bindDismiss({
                 panelEl: panel,

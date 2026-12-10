@@ -12,6 +12,8 @@ export interface IOverlayPosition {
     readonly top: number;
     readonly left: number;
     readonly placement: PI_OVERLAY_PLACEMENT;
+    readonly transformOrigin: string;
+    readonly axis: 'x' | 'y';
 }
 
 export interface IOverlayDismissOptions {

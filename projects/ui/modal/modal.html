@@ -1,12 +1,19 @@
 @if (open()) {
-    <div [class]="backdropClasses()">
+    <div
+        [class]="backdropClasses()"
+        animate.enter="pi-backdrop-enter"
+        animate.leave="pi-backdrop-leave"
+    >
         <div
             #panelRef
             role="dialog"
             aria-modal="true"
             [attr.aria-label]="title() || 'Dialog'"
             class="w-full overflow-hidden rounded-pi-xl border border-pi-border-strong bg-pi-surface shadow-xl"
+            animate.enter="pi-modal-zoom-enter"
+            animate.leave="pi-modal-zoom-leave"
             [style.max-width]="width()"
+            [style.transform-origin]="transformOrigin()"
         >
             <div class="flex items-center justify-between gap-3 border-b border-pi-border px-5 py-4">
                 <div class="flex min-w-0 items-center gap-2.5">

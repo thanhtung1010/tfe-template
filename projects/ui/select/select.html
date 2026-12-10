@@ -48,9 +48,12 @@
         #panelRef
         role="listbox"
         class="fixed z-50 rounded-pi-lg border border-pi-border-strong bg-pi-surface p-1.5 shadow-xl"
+        animate.enter="pi-unroll-down-enter"
+        animate.leave="pi-unroll-down-leave"
         [style.top.px]="coords().top"
         [style.left.px]="coords().left"
         [style.min-width.px]="coords().width"
+        [style.transform-origin]="coords().transformOrigin"
     >
         @if (searchable()) {
             <div class="mb-1.5 flex h-8 items-center gap-2 rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-2.5">

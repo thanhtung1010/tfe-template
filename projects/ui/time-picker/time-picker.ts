@@ -59,7 +59,11 @@ export class PiTimePicker implements ControlValueAccessor {
     readonly disabled = input(false, { transform: booleanAttribute });
 
     protected readonly open = signal(false);
-    protected readonly coords = signal({ top: -9999, left: -9999 });
+    protected readonly coords = signal({
+        top: -9999,
+        left: -9999,
+        transformOrigin: 'top left',
+    });
     private readonly _cvaDisabled = signal(false);
 
     protected readonly draftHour = signal('09');
@@ -87,7 +91,11 @@ export class PiTimePicker implements ControlValueAccessor {
             if (!trigger || !panel) return;
 
             const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
-            this.coords.set({ top: pos.top, left: pos.left });
+            this.coords.set({
+                top: pos.top,
+                left: pos.left,
+                transformOrigin: pos.transformOrigin,
+            });
 
             const unbind = this._overlay.bindDismiss({
                 panelEl: panel,

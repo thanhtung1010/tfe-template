@@ -29,6 +29,8 @@ const TYPE_COLOR: Record<PI_NOTIFICATION_TYPE, string> = {
             @for (item of rendered(); track item.id) {
                 <div
                     role="alert"
+                    animate.enter="pi-notification-enter"
+                    animate.leave="pi-notification-leave"
                     class="pointer-events-auto flex flex-col gap-2.5 rounded-pi-xl border border-pi-border-strong bg-pi-surface p-4 shadow-xl"
                 >
                     <div class="flex items-start justify-between gap-3">

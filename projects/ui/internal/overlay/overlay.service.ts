@@ -12,6 +12,31 @@ export class PiOverlayService {
     private readonly _document = inject(DOCUMENT);
     private _scrollLockCount = 0;
     private _previousOverflow = '';
+    private _lastClick: { x: number; y: number } | null = null;
+    private _lastClickTimer: ReturnType<typeof setTimeout> | null = null;
+
+    constructor() {
+        if (this.isBrowser) {
+            this._document.addEventListener(
+                'click',
+                (event: MouseEvent) => {
+                    if (event.clientX === 0 && event.clientY === 0 && event.detail === 0) {
+                        this._lastClick = null;
+                        return;
+                    }
+                    this._lastClick = { x: event.clientX, y: event.clientY };
+                    if (this._lastClickTimer !== null) {
+                        clearTimeout(this._lastClickTimer);
+                    }
+                    this._lastClickTimer = setTimeout(() => {
+                        this._lastClick = null;
+                        this._lastClickTimer = null;
+                    }, 150);
+                },
+                { capture: true, passive: true }
+            );
+        }
+    }
 
     get isBrowser(): boolean {
         return isPlatformBrowser(this._platformId);
@@ -24,7 +49,7 @@ export class PiOverlayService {
         offset = 8
     ): IOverlayPosition {
         if (!this.isBrowser) {
-            return { top: 0, left: 0, placement: preferred };
+            return { top: 0, left: 0, placement: preferred, ...this._getPlacementMeta(preferred) };
         }
 
         const triggerRect = triggerEl.getBoundingClientRect();
@@ -58,7 +83,52 @@ export class PiOverlayService {
         left = Math.max(8, Math.min(left, vw - panelRect.width - 8));
         top = Math.max(8, Math.min(top, vh - panelRect.height - 8));
 
-        return { top: Math.round(top), left: Math.round(left), placement: finalPlacement };
+        return {
+            top: Math.round(top),
+            left: Math.round(left),
+            placement: finalPlacement,
+            ...this._getPlacementMeta(finalPlacement),
+        };
+    }
+
+    getClickOriginForElement(panelEl: HTMLElement): string {
+        if (!this.isBrowser || !this._lastClick) {
+            return 'center';
+        }
+        const parentRect = panelEl.offsetParent?.getBoundingClientRect();
+        const unscaledLeft = parentRect
+            ? parentRect.left + panelEl.offsetLeft
+            : panelEl.getBoundingClientRect().left;
+        const unscaledTop = parentRect
+            ? parentRect.top + panelEl.offsetTop
+            : panelEl.getBoundingClientRect().top;
+        const originX = Math.round(this._lastClick.x - unscaledLeft);
+        const originY = Math.round(this._lastClick.y - unscaledTop);
+        return `${originX}px ${originY}px`;
+    }
+
+    private _getPlacementMeta(placement: PI_OVERLAY_PLACEMENT): {
+        transformOrigin: string;
+        axis: 'x' | 'y';
+    } {
+        switch (placement) {
+            case 'bottom':
+                return { transformOrigin: 'top center', axis: 'y' };
+            case 'bottom-start':
+                return { transformOrigin: 'top left', axis: 'y' };
+            case 'bottom-end':
+                return { transformOrigin: 'top right', axis: 'y' };
+            case 'top':
+                return { transformOrigin: 'bottom center', axis: 'y' };
+            case 'top-start':
+                return { transformOrigin: 'bottom left', axis: 'y' };
+            case 'top-end':
+                return { transformOrigin: 'bottom right', axis: 'y' };
+            case 'left':
+                return { transformOrigin: 'right center', axis: 'x' };
+            case 'right':
+                return { transformOrigin: 'left center', axis: 'x' };
+        }
     }
 
     bindDismiss(options: IOverlayDismissOptions): () => void {

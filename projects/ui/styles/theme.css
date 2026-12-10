@@ -450,3 +450,418 @@
     --radius-pi-lg: var(--pi-radius-lg);
     --radius-pi-xl: var(--pi-radius-xl);
 }
+
+/* =========================================================
+   OVERLAY & MODAL MOTION (Paper Unroll & Click-Origin Zoom)
+   ========================================================= */
+@keyframes pi-unroll-down-enter {
+    0% {
+        opacity: 0;
+        transform: scaleY(0.75);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+@keyframes pi-unroll-down-leave {
+    0% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scaleY(0.75);
+    }
+}
+
+@keyframes pi-unroll-x-enter {
+    0% {
+        opacity: 0;
+        transform: scaleX(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+@keyframes pi-unroll-x-leave {
+    0% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scaleX(0.8);
+    }
+}
+
+@keyframes pi-modal-zoom-enter {
+    0% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pi-modal-zoom-leave {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+}
+
+@keyframes pi-backdrop-enter {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes pi-backdrop-leave {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.pi-unroll-down-enter {
+    animation: pi-unroll-down-enter 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-unroll-down-leave {
+    animation: pi-unroll-down-leave 140ms cubic-bezier(0.755, 0.05, 0.855, 0.06) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pi-unroll-x-enter {
+    animation: pi-unroll-x-enter 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-unroll-x-leave {
+    animation: pi-unroll-x-leave 140ms cubic-bezier(0.755, 0.05, 0.855, 0.06) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pi-modal-zoom-enter {
+    animation: pi-modal-zoom-enter 220ms cubic-bezier(0.08, 0.82, 0.17, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-modal-zoom-leave {
+    animation: pi-modal-zoom-leave 180ms cubic-bezier(0.6, 0.04, 0.98, 0.34) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pi-backdrop-enter {
+    animation: pi-backdrop-enter 220ms ease-out both;
+    will-change: opacity;
+}
+
+.pi-backdrop-leave {
+    animation: pi-backdrop-leave 180ms ease-in both;
+    pointer-events: none;
+    will-change: opacity;
+}
+
+@keyframes pi-drawer-right-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pi-drawer-right-leave {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+@keyframes pi-drawer-left-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pi-drawer-left-leave {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+}
+
+.pi-drawer-right-enter {
+    animation: pi-drawer-right-enter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-drawer-right-leave {
+    animation: pi-drawer-right-leave 180ms cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pi-drawer-left-enter {
+    animation: pi-drawer-left-enter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-drawer-left-leave {
+    animation: pi-drawer-left-leave 180ms cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-message-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pi-message-leave {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.96);
+    }
+}
+
+.pi-message-enter {
+    animation: pi-message-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-message-leave {
+    animation: pi-message-leave 150ms cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-notification-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(20px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes pi-notification-leave {
+    0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(16px) scale(0.97);
+    }
+}
+
+.pi-notification-enter {
+    animation: pi-notification-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-notification-leave {
+    animation: pi-notification-leave 160ms cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @keyframes pi-unroll-down-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-unroll-down-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-unroll-x-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-unroll-x-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-modal-zoom-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-modal-zoom-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-drawer-right-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-drawer-right-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-drawer-left-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-drawer-left-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-message-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-message-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-notification-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-notification-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    .pi-unroll-down-enter,
+    .pi-unroll-x-enter,
+    .pi-modal-zoom-enter,
+    .pi-backdrop-enter,
+    .pi-drawer-right-enter,
+    .pi-drawer-left-enter,
+    .pi-message-enter,
+    .pi-notification-enter {
+        animation-duration: 100ms;
+        will-change: opacity;
+    }
+
+    .pi-unroll-down-leave,
+    .pi-unroll-x-leave,
+    .pi-modal-zoom-leave,
+    .pi-backdrop-leave,
+    .pi-drawer-right-leave,
+    .pi-drawer-left-leave,
+    .pi-message-leave,
+    .pi-notification-leave {
+        animation-duration: 80ms;
+        will-change: opacity;
+    }
+}

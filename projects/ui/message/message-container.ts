@@ -30,6 +30,8 @@ const TYPE_COLOR: Record<PI_MESSAGE_TYPE, string> = {
             @for (item of rendered(); track item.id) {
                 <div
                     role="status"
+                    animate.enter="pi-message-enter"
+                    animate.leave="pi-message-leave"
                     class="pointer-events-auto flex items-center gap-2.5 rounded-pi-lg border border-pi-border-strong bg-pi-surface px-4 py-2.5 text-[13px] font-medium text-pi-text shadow-lg"
                 >
                     <pi-icon [name]="item.icon" [size]="16" [class]="item.iconClass" />

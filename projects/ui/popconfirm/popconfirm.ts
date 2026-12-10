@@ -29,8 +29,11 @@ import { IconComponent } from 'pi/icon';
                 #panelRef
                 role="dialog"
                 class="fixed z-50 w-72 rounded-pi-lg border border-pi-border-strong bg-pi-surface p-3.5 shadow-xl"
+                [animate.enter]="enterClass()"
+                [animate.leave]="leaveClass()"
                 [style.top.px]="coords().top"
                 [style.left.px]="coords().left"
+                [style.transform-origin]="coords().transformOrigin"
             >
                 <div class="flex items-start gap-2.5">
                     <pi-icon name="circle-alert" [size]="16" class="mt-0.5 shrink-0 text-pi-warning" />
@@ -72,7 +75,29 @@ export class PiPopconfirm {
     readonly confirmed = output<void>();
     readonly cancelled = output<void>();
 
-    protected readonly coords = signal({ top: -9999, left: -9999 });
+    protected readonly coords = signal<{
+        top: number;
+        left: number;
+        transformOrigin: string;
+        axis: 'x' | 'y' | null;
+    }>({
+        top: -9999,
+        left: -9999,
+        transformOrigin: 'bottom center',
+        axis: null,
+    });
+    private readonly _axis = computed<'x' | 'y'>(() => {
+        const resolved = this.coords().axis;
+        if (resolved) return resolved;
+        const p = this.placement();
+        return p === 'left' || p === 'right' ? 'x' : 'y';
+    });
+    protected readonly enterClass = computed(() =>
+        this._axis() === 'x' ? 'pi-unroll-x-enter' : 'pi-unroll-down-enter'
+    );
+    protected readonly leaveClass = computed(() =>
+        this._axis() === 'x' ? 'pi-unroll-x-leave' : 'pi-unroll-down-leave'
+    );
     protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
 
@@ -93,7 +118,12 @@ export class PiPopconfirm {
             if (!trigger || !panel) return;
 
             const pos = this._overlay.computePosition(trigger, panel, this.placement(), 8);
-            this.coords.set({ top: pos.top, left: pos.left });
+            this.coords.set({
+                top: pos.top,
+                left: pos.left,
+                transformOrigin: pos.transformOrigin,
+                axis: pos.axis,
+            });
 
             const unbind = this._overlay.bindDismiss({
                 panelEl: panel,

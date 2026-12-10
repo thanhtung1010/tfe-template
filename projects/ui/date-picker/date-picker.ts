@@ -64,7 +64,11 @@ export class PiDatePicker implements ControlValueAccessor {
 
     protected readonly weekdays = WEEKDAYS;
     protected readonly open = signal(false);
-    protected readonly coords = signal({ top: -9999, left: -9999 });
+    protected readonly coords = signal({
+        top: -9999,
+        left: -9999,
+        transformOrigin: 'top left',
+    });
     private readonly _cvaDisabled = signal(false);
 
     private readonly _now = new Date();
@@ -91,7 +95,11 @@ export class PiDatePicker implements ControlValueAccessor {
             if (!trigger || !panel) return;
 
             const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
-            this.coords.set({ top: pos.top, left: pos.left });
+            this.coords.set({
+                top: pos.top,
+                left: pos.left,
+                transformOrigin: pos.transformOrigin,
+            });
 
             const unbind = this._overlay.bindDismiss({
                 panelEl: panel,

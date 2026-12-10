@@ -11,6 +11,7 @@ import {
     input,
     model,
     output,
+    signal,
     viewChild,
 } from '@angular/core';
 import { ButtonComponent } from 'pi/button';
@@ -50,6 +51,8 @@ export class PiModal {
     protected readonly customFooter = contentChild(PiModalFooterDirective);
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
 
+    protected readonly transformOrigin = signal('center');
+
     protected readonly hasCustomFooter = computed(() => Boolean(this.customFooter()));
 
     protected readonly backdropClasses = computed(() =>
@@ -72,6 +75,9 @@ export class PiModal {
             if (!this.open()) return;
             const unlock = this._overlay.lockScroll();
             const panelEl = this.panelRef()?.nativeElement;
+            if (panelEl) {
+                this.transformOrigin.set(this._overlay.getClickOriginForElement(panelEl));
+            }
             const unbind = panelEl
                 ? this._overlay.bindDismiss({
                       panelEl,

@@ -56,7 +56,12 @@ export class PiSelect implements ControlValueAccessor {
 
     protected readonly open = signal(false);
     protected readonly query = signal('');
-    protected readonly coords = signal({ top: -9999, left: -9999, width: 240 });
+    protected readonly coords = signal({
+        top: -9999,
+        left: -9999,
+        width: 240,
+        transformOrigin: 'top left',
+    });
     private readonly _cvaDisabled = signal(false);
 
     protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
@@ -74,7 +79,12 @@ export class PiSelect implements ControlValueAccessor {
             if (!trigger || !panel) return;
 
             const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
-            this.coords.set({ top: pos.top, left: pos.left, width: trigger.offsetWidth });
+            this.coords.set({
+                top: pos.top,
+                left: pos.left,
+                width: trigger.offsetWidth,
+                transformOrigin: pos.transformOrigin,
+            });
 
             const unbind = this._overlay.bindDismiss({
                 panelEl: panel,
