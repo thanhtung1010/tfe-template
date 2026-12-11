@@ -6,20 +6,6 @@
         <base href="/" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light dark" />
-        <script>
-            try {
-                const stored = localStorage.getItem('pi-docs-theme');
-                const meta = document.querySelector('meta[name="color-scheme"]');
-                const root = document.documentElement;
-                if (stored === 'dark' || stored === 'light') {
-                    if (meta) meta.content = stored;
-                    root.classList.toggle('dark', stored === 'dark');
-                    root.classList.toggle('light', stored === 'light');
-                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    root.classList.add('dark');
-                }
-            } catch {}
-        </script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link

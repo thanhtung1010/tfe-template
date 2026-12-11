@@ -273,7 +273,6 @@ export class IconDemoPageComponent {
     });
 
     protected readonly inlineHtml = `<pi-icon name="star" [size]="28" class="text-pi-highlight" label="Featured" />
-<pi-icon name="sparkles" [size]="28" [spin]="true" class="text-pi-warning" />
 <pi-icon name="rocket" [size]="28" [rotate]="rotation()" class="text-pi-success" />`;
 
     protected readonly inlineTs = `// 1. Configure default sprite sheet in app.config.ts
@@ -326,13 +325,6 @@ async loadCustomIcons(): Promise<void> {
             type: 'string',
             defaultValue: "'currentColor'",
             description: 'CSS color applied to host element.',
-        },
-        {
-            name: 'spin',
-            kind: 'input',
-            type: 'boolean',
-            defaultValue: 'false',
-            description: 'Continuous rotation animation.',
         },
         {
             name: 'rotate',

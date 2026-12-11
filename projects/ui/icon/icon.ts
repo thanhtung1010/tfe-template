@@ -37,7 +37,6 @@ export class IconComponent {
     readonly height = input<number | string | undefined>(undefined);
     readonly color = input<string>('currentColor');
     readonly viewBox = input<string>('');
-    readonly spin = input(false, { transform: booleanAttribute });
     readonly rotate = input<number | undefined, number | string | undefined>(undefined, {
         transform: (value) => (value === undefined || value === '' ? undefined : numberAttribute(value)),
     });
@@ -61,10 +60,8 @@ export class IconComponent {
         });
     }
 
-    protected readonly hostClasses = computed(() =>
-        this.spin()
-            ? 'inline-flex shrink-0 items-center justify-center leading-none align-middle animate-spin'
-            : 'inline-flex shrink-0 items-center justify-center leading-none align-middle'
+    protected readonly hostClasses = computed(
+        () => 'inline-flex shrink-0 items-center justify-center leading-none align-middle'
     );
 
     protected readonly resolvedWidth = computed(() => {

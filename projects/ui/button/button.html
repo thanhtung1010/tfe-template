@@ -1,5 +1,5 @@
 @if (showStartIcon()) {
-    <pi-icon [name]="activeIcon()" [size]="iconSize()" [spin]="loading()" />
+    <pi-icon [name]="activeIcon()" [size]="iconSize()" [class.animate-spin]="loading()" />
 }
 <span class="inline-flex items-center empty:hidden"><ng-content /></span>
 @if (showEndIcon()) {
