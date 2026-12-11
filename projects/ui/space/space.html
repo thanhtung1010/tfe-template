@@ -4,7 +4,7 @@
         @if (!$last && hasSplit()) {
             @if (splitTemplate(); as tpl) {
                 <span
-                    class="inline-flex shrink-0 items-center select-none text-pi-text-muted"
+                    class="pi-space-split-template"
                     aria-hidden="true"
                 >
                     <ng-container [ngTemplateOutlet]="tpl" />
@@ -13,7 +13,7 @@
                 <span [class]="pipeSeparatorClasses()" aria-hidden="true"></span>
             } @else if (splitText(); as text) {
                 <span
-                    class="inline-flex shrink-0 items-center select-none text-xs text-pi-text-muted"
+                    class="pi-space-split-text"
                     aria-hidden="true"
                 >
                     {{ text }}

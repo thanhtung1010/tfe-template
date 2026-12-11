@@ -23,7 +23,7 @@ import { PI_CHECKBOX_DIRECTION, PI_CHECKBOX_SIZE } from './checkbox.types';
         },
     ],
     host: {
-        class: 'block',
+        class: 'pi-checkbox-group-host',
         role: 'group',
     },
 })
@@ -41,8 +41,8 @@ export class PiCheckboxGroup implements ControlValueAccessor {
 
     protected readonly containerClasses = computed(() =>
         this.direction() === 'vertical'
-            ? 'flex flex-col gap-2.5'
-            : 'flex flex-wrap items-center gap-x-5 gap-y-2.5'
+            ? 'pi-checkbox-group pi-checkbox-group--vertical'
+            : 'pi-checkbox-group'
     );
 
     isValueSelected(itemValue: string | number): boolean {

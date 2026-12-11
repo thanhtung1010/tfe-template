@@ -1,0 +1,52 @@
+<nav [attr.aria-label]="ariaLabel()" [class]="navClasses()">
+    @for (item of renderedItems(); track item.key) {
+        <button
+            type="button"
+            [disabled]="item.disabled"
+            [title]="collapsed() ? item.label : ''"
+            [class]="item.btnClasses"
+            (click)="onItemClick(item)"
+        >
+            <span [class]="itemInnerClasses()">
+                @if (item.icon) {
+                    @if (isHorizontal()) {
+                        <pi-icon [name]="item.icon" [size]="16" class="pi-menu-icon-inline" />
+                    } @else {
+                        <span class="pi-menu-icon-wrap">
+                            <pi-icon [name]="item.icon" [size]="16" />
+                        </span>
+                    }
+                }
+                <span [class]="labelClasses()">{{ item.label }}</span>
+            </span>
+
+            @if (!collapsed() && !isHorizontal()) {
+                <span class="pi-menu-item-meta">
+                    @if (item.badge) {
+                        <span class="pi-menu-badge">
+                            {{ item.badge }}
+                        </span>
+                    }
+                    @if (item.hasChildren) {
+                        <pi-icon [name]="item.chevron" [size]="14" class="pi-menu-chevron" />
+                    }
+                </span>
+            }
+        </button>
+
+        @if (item.hasChildren && item.isExpanded && !collapsed() && !isHorizontal()) {
+            <div class="pi-menu-submenu">
+                @for (child of item.children; track child.key) {
+                    <button
+                        type="button"
+                        [disabled]="child.disabled"
+                        [class]="child.classes"
+                        (click)="onChildClick(child)"
+                    >
+                        <span class="pi-menu-subitem-label">{{ child.label }}</span>
+                    </button>
+                }
+            </div>
+        }
+    }
+</nav>

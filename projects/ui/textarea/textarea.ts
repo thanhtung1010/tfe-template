@@ -18,12 +18,6 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { PI_TEXTAREA_RESIZE, PI_TEXTAREA_STATUS } from './textarea.types';
 
-const RESIZE_CLASSES: Record<PI_TEXTAREA_RESIZE, string> = {
-    none: 'resize-none',
-    vertical: 'resize-y',
-    both: 'resize',
-};
-
 @Component({
     selector: 'pi-textarea',
     templateUrl: './textarea.html',
@@ -36,7 +30,7 @@ const RESIZE_CLASSES: Record<PI_TEXTAREA_RESIZE, string> = {
         },
     ],
     host: {
-        class: 'block w-full',
+        class: 'pi-textarea-host',
     },
 })
 export class PiTextareaComponent implements ControlValueAccessor {
@@ -83,32 +77,26 @@ export class PiTextareaComponent implements ControlValueAccessor {
     });
 
     protected readonly wrapperClasses = computed(() => {
-        const base =
-            'relative flex w-full flex-col rounded-pi-md border transition-all duration-150';
-        const disabled = this.isDisabled();
-        const focused = this._focused();
-        const isError = this.effectiveStatus() === 'error';
-
-        if (disabled) {
-            return `${base} cursor-not-allowed border-pi-border bg-pi-bg-disabled text-pi-text-disabled`;
+        const classes = ['pi-textarea'];
+        if (this.isDisabled()) {
+            classes.push('pi-textarea--disabled');
+        } else {
+            if (this.effectiveStatus() === 'error') classes.push('pi-textarea--error');
+            if (this._focused()) classes.push('pi-textarea--focused');
         }
-        if (isError) {
-            return focused
-                ? `${base} border-pi-error bg-pi-surface ring-2 ring-pi-error/20`
-                : `${base} border-pi-error bg-pi-surface hover:border-pi-error-hover`;
-        }
-        return focused
-            ? `${base} border-pi-primary bg-pi-surface ring-2 ring-pi-primary/20`
-            : `${base} border-pi-border-strong bg-pi-surface hover:border-pi-border-hover`;
+        return classes.join(' ');
     });
 
     protected readonly textareaClasses = computed(() => {
-        const resizeCls = this.autoSize() ? 'resize-none overflow-hidden' : RESIZE_CLASSES[this.resize()];
-        const padBottom = this.showCount() ? 'pb-6' : 'pb-2.5';
-        const tone = this.isDisabled()
-            ? 'cursor-not-allowed text-pi-text-disabled placeholder:text-pi-text-disabled'
-            : 'text-pi-text placeholder:text-pi-text-muted';
-        return `w-full bg-transparent px-3.5 pt-2.5 ${padBottom} text-sm leading-relaxed outline-none ${resizeCls} ${tone}`;
+        const classes = [
+            'pi-textarea-control',
+            this.autoSize()
+                ? 'pi-textarea-control--autosize'
+                : `pi-textarea-control--resize-${this.resize()}`,
+        ];
+        if (this.showCount()) classes.push('pi-textarea-control--with-count');
+        if (this.isDisabled()) classes.push('pi-textarea-control--disabled');
+        return classes.join(' ');
     });
 
     constructor() {

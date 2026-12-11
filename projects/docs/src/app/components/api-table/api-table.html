@@ -1,17 +1,17 @@
 <section class="overflow-hidden rounded-pi-xl border border-pi-border bg-pi-surface">
     <div class="border-b border-pi-border px-5 py-3.5">
-        <h2 class="text-[16px] font-semibold text-pi-text">{{ title() }}</h2>
+        <h2 class="text-[16px] font-semibold text-pi-text">{{ title() | translate }}</h2>
     </div>
 
     <div class="overflow-x-auto">
         <table class="w-full border-collapse text-left text-sm">
             <thead>
                 <tr class="border-b border-pi-border bg-pi-bg-subtle text-[11px] font-bold uppercase tracking-wider text-pi-text-muted">
-                    <th class="px-4 py-2.5">Property</th>
-                    <th class="px-4 py-2.5">Kind</th>
-                    <th class="px-4 py-2.5">Type</th>
-                    <th class="px-4 py-2.5">Default</th>
-                    <th class="px-4 py-2.5">Description</th>
+                    <th class="px-4 py-2.5">{{ 'API_TABLE.PROPERTY' | translate }}</th>
+                    <th class="px-4 py-2.5">{{ 'API_TABLE.KIND' | translate }}</th>
+                    <th class="px-4 py-2.5">{{ 'API_TABLE.TYPE' | translate }}</th>
+                    <th class="px-4 py-2.5">{{ 'API_TABLE.DEFAULT' | translate }}</th>
+                    <th class="px-4 py-2.5">{{ 'API_TABLE.DESCRIPTION' | translate }}</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-pi-border">
@@ -32,7 +32,7 @@
                             {{ row.defaultValue }}
                         </td>
                         <td class="px-4 py-2.5 text-[12.5px] text-pi-text-secondary">
-                            {{ row.description }}
+                            {{ row.description | translate }}
                         </td>
                     </tr>
                 }

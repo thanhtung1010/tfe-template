@@ -16,7 +16,7 @@ import { PiRadioGroup } from './radio-group';
     templateUrl: './radio.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'inline-flex align-top',
+        class: 'pi-radio-host',
     },
 })
 export class PiRadio {
@@ -54,68 +54,24 @@ export class PiRadio {
     );
 
     protected readonly rootClasses = computed(() => {
-        const cursor = this.isDisabled() ? 'cursor-not-allowed' : 'cursor-pointer';
-
+        const classes = ['pi-radio'];
         if (this.isButtonMode()) {
-            const focusRing = this._focused() ? 'ring-2 ring-pi-primary/25' : '';
-            if (this.isSolidButton()) {
-                const base = `relative z-10 inline-flex h-8 select-none items-center justify-center rounded-pi-sm bg-transparent px-4 text-[13px] transition-colors duration-150 ${cursor} ${focusRing}`;
-                if (this.isDisabled()) {
-                    return this.isSelected()
-                        ? `${base} font-semibold text-pi-text-disabled`
-                        : `${base} font-medium text-pi-text-disabled`;
-                }
-                return this.isSelected()
-                    ? `${base} font-semibold text-pi-primary-fg`
-                    : `${base} font-medium text-pi-text-secondary hover:text-pi-text`;
-            }
-
-            const base = `relative inline-flex h-10 select-none items-center justify-center rounded-pi-md border px-4 text-[13px] transition-all duration-150 ${cursor} ${focusRing}`;
-            if (this.isDisabled()) {
-                return `${base} border-pi-border bg-pi-bg-disabled font-medium text-pi-text-disabled`;
-            }
-            return this.isSelected()
-                ? `${base} border-pi-primary bg-pi-sweet font-semibold text-pi-on-sweet`
-                : `${base} border-pi-border-strong bg-pi-surface font-medium text-pi-text hover:border-pi-border-hover`;
+            classes.push(this.isSolidButton() ? 'pi-radio--solid-button' : 'pi-radio--outline-button');
         }
-
-        const align = this.description() ? 'items-start' : 'items-center';
-        return `group relative inline-flex select-none gap-2.5 ${align} ${cursor}`;
+        if (this.description()) classes.push('pi-radio--with-desc');
+        if (this.isSelected()) classes.push('pi-radio--selected');
+        if (this.isDisabled()) classes.push('pi-radio--disabled');
+        if (this._focused()) classes.push('pi-radio--focused');
+        return classes.join(' ');
     });
 
-    protected readonly circleClasses = computed(() => {
-        const offset = this.description() ? 'mt-0.5' : '';
-        const base = `relative inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-[1.5px] transition-all duration-150 ${offset}`;
-        const selected = this.isSelected();
-        const disabled = this.isDisabled();
-        const focusRing = this._focused() ? 'ring-2 ring-pi-primary/25' : '';
+    protected readonly circleClasses = computed(() => 'pi-radio-circle');
 
-        if (disabled) {
-            return selected
-                ? `${base} border-pi-border bg-pi-bg-muted`
-                : `${base} border-pi-border bg-pi-bg-disabled`;
-        }
+    protected readonly dotClasses = computed(() => 'pi-radio-dot');
 
-        return selected
-            ? `${base} border-pi-primary bg-pi-primary group-hover:border-pi-primary-hover group-hover:bg-pi-primary-hover ${focusRing}`
-            : `${base} border-pi-border-strong bg-pi-surface group-hover:border-pi-border-hover ${focusRing}`;
-    });
+    protected readonly labelClasses = computed(() => 'pi-radio-label');
 
-    protected readonly dotClasses = computed(() =>
-        this.isDisabled()
-            ? 'h-2 w-2 rounded-full bg-pi-text-disabled'
-            : 'h-2 w-2 rounded-full bg-pi-primary-fg'
-    );
-
-    protected readonly labelClasses = computed(() =>
-        this.isDisabled()
-            ? 'text-sm font-medium text-pi-text-disabled'
-            : 'text-sm font-medium text-pi-text'
-    );
-
-    protected readonly descriptionClasses = computed(() =>
-        this.isDisabled() ? 'text-xs text-pi-text-disabled' : 'text-xs text-pi-text-muted'
-    );
+    protected readonly descriptionClasses = computed(() => 'pi-radio-description');
 
     protected onNativeChange(): void {
         if (this.isDisabled()) return;

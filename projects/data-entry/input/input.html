@@ -1,0 +1,69 @@
+@if (addonBefore(); as before) {
+    <span [class]="addonBeforeClasses()">{{ before }}</span>
+}
+
+<div [class]="wrapperClasses()">
+    @if (prefixIcon(); as icon) {
+        <pi-icon [name]="icon" [size]="iconSize()" class="pi-input-affix-icon" />
+    }
+    <span class="pi-input-affix-slot">
+        <ng-content select="[piPrefix]" />
+    </span>
+
+    <input
+        #nativeInput
+        [class]="inputClasses()"
+        [type]="nativeType()"
+        [value]="value()"
+        [placeholder]="placeholder()"
+        [disabled]="isDisabled()"
+        [readOnly]="readonly()"
+        [required]="required()"
+        [attr.id]="inputId() || null"
+        [attr.name]="name() || null"
+        [attr.maxlength]="maxLength() ?? null"
+        [attr.autocomplete]="autocomplete() || null"
+        [attr.aria-label]="ariaLabel() || null"
+        [attr.aria-invalid]="ariaInvalid()"
+        (input)="onNativeInput($event)"
+        (focus)="onNativeFocus()"
+        (blur)="onNativeBlur()"
+    />
+
+    @if (showClearButton()) {
+        <button
+            type="button"
+            [attr.aria-label]="clearAriaLabel()"
+            class="pi-input-action-btn pi-input-action-btn--clear"
+            (click)="onClear()"
+        >
+            <pi-icon name="circle-x" [size]="iconSize()" />
+        </button>
+    }
+
+    @if (showPasswordButton()) {
+        <button
+            type="button"
+            [attr.aria-label]="passwordToggleLabel()"
+            class="pi-input-action-btn"
+            (click)="onTogglePassword()"
+        >
+            <pi-icon [name]="passwordIconName()" [size]="iconSize()" />
+        </button>
+    }
+
+    @if (countText(); as count) {
+        <span class="pi-input-count">{{ count }}</span>
+    }
+
+    <span class="pi-input-affix-slot">
+        <ng-content select="[piSuffix]" />
+    </span>
+    @if (suffixIcon(); as icon) {
+        <pi-icon [name]="icon" [size]="iconSize()" class="pi-input-affix-icon" />
+    }
+</div>
+
+@if (addonAfter(); as after) {
+    <span [class]="addonAfterClasses()">{{ after }}</span>
+}

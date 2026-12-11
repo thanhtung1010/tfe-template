@@ -1,7 +1,7 @@
 <label [class]="rootClasses()">
     <input
         type="radio"
-        class="sr-only"
+        class="pi-sr-only"
         [checked]="isSelected()"
         [disabled]="isDisabled()"
         [value]="value()"
@@ -20,7 +20,7 @@
             }
         </span>
 
-        <span class="flex flex-col gap-0.5">
+        <span class="pi-radio-text">
             <span [class]="labelClasses()">
                 <ng-content />
             </span>

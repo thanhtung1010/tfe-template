@@ -1,13 +1,13 @@
-<nav [attr.aria-label]="ariaLabel()" class="flex flex-wrap items-center gap-1.5">
+<nav [attr.aria-label]="ariaLabel()" class="pi-breadcrumb">
     @if (hasItems()) {
-        <ol class="flex flex-wrap items-center gap-1.5">
+        <ol class="pi-breadcrumb-list">
             @for (entry of renderedEntries(); track entry.key; let isLast = $last) {
-                <li class="inline-flex items-center gap-1.5">
+                <li class="pi-breadcrumb-entry">
                     @if (entry.kind === 'ellipsis') {
                         <button
                             type="button"
-                            aria-label="Show collapsed breadcrumb items"
-                            class="inline-flex h-6 w-7 cursor-pointer items-center justify-center rounded-pi-sm border border-pi-border bg-pi-bg-subtle text-pi-text-muted transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                            [attr.aria-label]="expandAriaLabel()"
+                            class="pi-breadcrumb-ellipsis"
                             (click)="onExpandEllipsis()"
                         >
                             <pi-icon name="ellipsis" [size]="14" />
@@ -25,11 +25,11 @@
                     }
 
                     @if (!isLast) {
-                        <span aria-hidden="true" class="inline-flex items-center text-pi-text-disabled select-none">
+                        <span aria-hidden="true" class="pi-breadcrumb-separator">
                             @if (isChevronSeparator()) {
                                 <pi-icon name="chevron-right" [size]="14" />
                             } @else {
-                                <span class="text-sm leading-none">{{ separator() }}</span>
+                                <span class="pi-breadcrumb-separator-text">{{ separator() }}</span>
                             }
                         </span>
                     }
@@ -37,7 +37,7 @@
             }
         </ol>
     } @else {
-        <ol class="flex flex-wrap items-center gap-1.5">
+        <ol class="pi-breadcrumb-list">
             <ng-content />
         </ol>
     }

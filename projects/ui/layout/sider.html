@@ -1,4 +1,4 @@
-<div class="flex-1 min-h-0 overflow-y-auto">
+<div class="pi-layout-sider-body">
     <ng-content />
 </div>
 
@@ -7,7 +7,7 @@
         type="button"
         [attr.aria-label]="toggleLabel()"
         [attr.aria-expanded]="ariaExpanded()"
-        class="flex h-10 w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 border-t border-pi-border bg-pi-bg-subtle text-xs font-medium text-pi-text-secondary transition-colors hover:bg-pi-surface-hover hover:text-pi-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-pi-primary"
+        class="pi-layout-sider-trigger"
         (click)="onToggleCollapse()"
     >
         <pi-icon [name]="toggleIconName()" [size]="15" />

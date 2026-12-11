@@ -1,0 +1,75 @@
+<div #triggerRef [class]="triggerClasses()">
+    <input
+        type="text"
+        [value]="inputText()"
+        [placeholder]="placeholder()"
+        [disabled]="isDisabled()"
+        [readOnly]="!isEditableInput()"
+        [class]="inputClasses()"
+        (click)="onTriggerInputClick()"
+        (focus)="onInputFocus()"
+        (blur)="onInputBlur()"
+        (keydown)="onInputKeyDown($event)"
+        (input)="onDateInput($event)"
+    />
+    <button
+        type="button"
+        [attr.aria-label]="toggleAriaLabel()"
+        [disabled]="isDisabled()"
+        class="pi-date-picker-toggle"
+        (click)="toggle()"
+    >
+        <pi-icon name="calendar" [size]="15" />
+    </button>
+</div>
+
+@if (open()) {
+    <div
+        #panelRef
+        role="dialog"
+        class="pi-date-picker-panel"
+        animate.enter="pi-unroll-down-enter"
+        animate.leave="pi-unroll-down-leave"
+        [style.top.px]="coords().top"
+        [style.left.px]="coords().left"
+        [style.transform-origin]="coords().transformOrigin"
+    >
+        <div class="pi-date-picker-header">
+            <button
+                type="button"
+                [attr.aria-label]="prevMonthAriaLabel()"
+                class="pi-date-picker-nav-btn"
+                (click)="prevMonth()"
+            >
+                <pi-icon name="chevron-left" [size]="15" />
+            </button>
+            <span class="pi-date-picker-month-label">{{ monthLabel() }}</span>
+            <button
+                type="button"
+                [attr.aria-label]="nextMonthAriaLabel()"
+                class="pi-date-picker-nav-btn"
+                (click)="nextMonth()"
+            >
+                <pi-icon name="chevron-right" [size]="15" />
+            </button>
+        </div>
+
+        <div class="pi-date-picker-weekdays">
+            @for (day of weekdays(); track day) {
+                <span class="pi-date-picker-weekday">{{ day }}</span>
+            }
+        </div>
+
+        <div class="pi-date-picker-grid">
+            @for (cell of calendarCells(); track cell.key) {
+                @if (cell.day) {
+                    <button type="button" [class]="cell.classes" (click)="selectDay(cell.iso)">
+                        {{ cell.day }}
+                    </button>
+                } @else {
+                    <span class="pi-date-picker-cell-empty"></span>
+                }
+            }
+        </div>
+    </div>
+}

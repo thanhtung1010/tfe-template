@@ -22,7 +22,7 @@ import { PI_OVERLAY_PLACEMENT, PiOverlayService } from 'pi/internal/overlay';
     selector: 'pi-popover',
     imports: [ButtonComponent, IconComponent, NgTemplateOutlet],
     template: `
-        <span #triggerRef class="inline-flex" (click)="toggle()">
+        <span #triggerRef class="pi-popover-trigger" (click)="toggle()">
             <ng-content />
         </span>
 
@@ -30,7 +30,7 @@ import { PI_OVERLAY_PLACEMENT, PiOverlayService } from 'pi/internal/overlay';
             <div
                 #panelRef
                 role="dialog"
-                class="fixed z-50 w-72 rounded-pi-lg border border-pi-border-strong bg-pi-surface p-3.5 shadow-xl"
+                class="pi-popover"
                 [animate.enter]="enterClass()"
                 [animate.leave]="leaveClass()"
                 [style.top.px]="coords().top"
@@ -38,22 +38,22 @@ import { PI_OVERLAY_PLACEMENT, PiOverlayService } from 'pi/internal/overlay';
                 [style.transform-origin]="coords().transformOrigin"
             >
                 @if (confirm()) {
-                    <div class="mb-1.5 flex items-start gap-2.5">
+                    <div class="pi-popover-confirm-header">
                         <pi-icon name="circle-alert" [size]="16" [class]="confirmIconClasses()" />
-                        <div class="text-sm font-semibold text-pi-text">{{ resolvedConfirmTitle() }}</div>
+                        <div class="pi-popover-title">{{ resolvedConfirmTitle() }}</div>
                     </div>
                 } @else if (title()) {
-                    <div class="mb-1.5 text-sm font-semibold text-pi-text">{{ title() }}</div>
+                    <div class="pi-popover-title pi-popover-title--standalone">{{ title() }}</div>
                 }
 
                 @if (content()) {
-                    <div class="text-[13px] leading-relaxed text-pi-text-secondary">{{ content() }}</div>
+                    <div class="pi-popover-content">{{ content() }}</div>
                 } @else {
-                    <div class="text-[13px] leading-relaxed text-pi-text-secondary empty:hidden"><ng-content select="[piPopoverContent]" /></div>
+                    <div class="pi-popover-content pi-popover-content--slot"><ng-content select="[piPopoverContent]" /></div>
                 }
 
                 @if (confirm()) {
-                    <div class="mt-3 flex items-center justify-end gap-2 border-t border-pi-border pt-2.5">
+                    <div class="pi-popover-actions">
                         <button pi-button variant="default" size="sm" type="button" (click)="onCancel()">
                             {{ cancelText() }}
                         </button>
@@ -69,14 +69,14 @@ import { PI_OVERLAY_PLACEMENT, PiOverlayService } from 'pi/internal/overlay';
                         </button>
                     </div>
                 } @else {
-                    <div class="mt-3 flex items-center justify-end gap-2 border-t border-pi-border pt-2.5 empty:hidden">@if (actionsTemplate()) {<ng-container [ngTemplateOutlet]="actionsTemplate()!" />}<ng-content select="[piPopoverActions]" /></div>
+                    <div class="pi-popover-actions pi-popover-actions--slot">@if (actionsTemplate()) {<ng-container [ngTemplateOutlet]="actionsTemplate()!" />}<ng-content select="[piPopoverActions]" /></div>
                 }
             </div>
         }
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'inline-block',
+        class: 'pi-popover-host',
     },
 })
 export class PiPopover {
@@ -89,6 +89,7 @@ export class PiPopover {
     readonly confirm = input(false, { transform: booleanAttribute });
     readonly okText = input<string>('Confirm');
     readonly cancelText = input<string>('Cancel');
+    readonly defaultConfirmTitle = input<string>('Are you sure?');
     readonly danger = input(false, { transform: booleanAttribute });
     readonly open = model<boolean>(false);
 
@@ -118,9 +119,11 @@ export class PiPopover {
     protected readonly leaveClass = computed(() =>
         this._axis() === 'x' ? 'pi-unroll-x-leave' : 'pi-unroll-down-leave'
     );
-    protected readonly resolvedConfirmTitle = computed(() => this.title() || 'Are you sure?');
+    protected readonly resolvedConfirmTitle = computed(() => this.title() || this.defaultConfirmTitle());
     protected readonly confirmIconClasses = computed(() =>
-        this.danger() ? 'mt-0.5 shrink-0 text-pi-error' : 'mt-0.5 shrink-0 text-pi-warning'
+        this.danger()
+            ? 'pi-popover-confirm-icon pi-popover-confirm-icon--danger'
+            : 'pi-popover-confirm-icon'
     );
     protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');

@@ -1,0 +1,40 @@
+<ol #timelineListRef class="pi-timeline" [class.pi-timeline--animated]="animated()">
+    @if (activeIndicator().ready) {
+        <span
+            aria-hidden="true"
+            [class]="activeIndicatorClasses()"
+            [style.width.px]="activeIndicator().size"
+            [style.height.px]="activeIndicator().size"
+            [style.transform]="activeIndicatorTransform()"
+        ></span>
+    }
+
+    @for (item of renderedItems(); track $index) {
+        <li class="pi-timeline-item" [class.pi-timeline-item--last]="item.isLast">
+            <div class="pi-timeline-marker-col">
+                @if (item.icon) {
+                    <div #nodeMarker [class]="item.iconWrapClasses">
+                        <pi-icon [name]="item.icon" [size]="13" />
+                    </div>
+                } @else {
+                    <span #nodeMarker [class]="item.dotClasses"></span>
+                }
+                @if (!item.isLast) {
+                    <span [class]="item.railClasses"></span>
+                }
+            </div>
+
+            <div class="pi-timeline-content">
+                <div class="pi-timeline-header">
+                    <span class="pi-timeline-title">{{ item.title }}</span>
+                    @if (item.timestamp) {
+                        <span class="pi-timeline-timestamp">{{ item.timestamp }}</span>
+                    }
+                </div>
+                @if (item.description) {
+                    <p class="pi-timeline-description">{{ item.description }}</p>
+                }
+            </div>
+        </li>
+    }
+</ol>

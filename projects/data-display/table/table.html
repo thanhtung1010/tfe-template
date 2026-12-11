@@ -1,0 +1,122 @@
+<div class="pi-table-card">
+    <div class="pi-table-scroll">
+        <table #tableRef class="pi-table">
+            <thead class="pi-table-thead">
+                <tr>
+                    @if (selectable()) {
+                        <th #selectionHeaderCell [class]="selectionHeaderClasses()">
+                            <pi-checkbox
+                                size="sm"
+                                ariaLabel="Select all rows"
+                                [checked]="allSelected()"
+                                [indeterminate]="indeterminate()"
+                                (checkedChange)="toggleAll()"
+                            />
+                        </th>
+                    }
+                    @for (m of columnMeta(); track m.col.key) {
+                        <th
+                            #headerCell
+                            [class]="m.headerClasses"
+                            [style.width]="m.width"
+                            [style.min-width]="m.width"
+                            [style.left]="m.leftStyle"
+                            [style.right]="m.rightStyle"
+                        >
+                            @if (m.isSortable) {
+                                <button
+                                    type="button"
+                                    class="pi-table-sort-btn"
+                                    (click)="toggleSort(m.col)"
+                                >
+                                    <span>{{ m.col.title }}</span>
+                                    <span class="pi-table-sort-icons" aria-hidden="true">
+                                        <pi-icon name="chevron-up" [size]="11" [class]="m.upIconClasses" />
+                                        <pi-icon name="chevron-down" [size]="11" [class]="m.downIconClasses" />
+                                    </span>
+                                </button>
+                            } @else {
+                                <span>{{ m.col.title }}</span>
+                            }
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody class="pi-table-tbody">
+                @if (loading()) {
+                    @for (sk of skeletonRows(); track sk.key) {
+                        <tr>
+                            @if (selectable()) {
+                                <td
+                                    [class]="hasLeftFixed() ? 'pi-table-selection-td pi-table-sticky-left-td pi-table-sticky-bg' : 'pi-table-selection-td'"
+                                >
+                                    <div class="pi-skeleton pi-table-skeleton-box"></div>
+                                </td>
+                            }
+                            @for (cell of sk.cells; track cell.key) {
+                                <td
+                                    [class]="cell.meta.isFixed ? cell.meta.cellStickyClasses + ' pi-table-sticky-bg' : cell.meta.cellStickyClasses"
+                                    [style.width]="cell.meta.width"
+                                    [style.min-width]="cell.meta.width"
+                                    [style.left]="cell.meta.leftStyle"
+                                    [style.right]="cell.meta.rightStyle"
+                                >
+                                    <div [class]="cell.barClass"></div>
+                                </td>
+                            }
+                        </tr>
+                    }
+                } @else {
+                    @for (row of pagedRows(); track row.key) {
+                        <tr
+                            class="pi-table-row"
+                            [class.pi-table-row--selected]="row.selected"
+                        >
+                            @if (selectable()) {
+                                <td [class]="row.selectionCellClasses">
+                                    <pi-checkbox
+                                        size="sm"
+                                        ariaLabel="Select row"
+                                        [checked]="row.selected"
+                                        (checkedChange)="toggleRow(row.key)"
+                                    />
+                                </td>
+                            }
+                            @for (cell of row.cells; track cell.key) {
+                                <td
+                                    [class]="cell.classes"
+                                    [style.width]="cell.meta.width"
+                                    [style.min-width]="cell.meta.width"
+                                    [style.left]="cell.meta.leftStyle"
+                                    [style.right]="cell.meta.rightStyle"
+                                >
+                                    {{ cell.value }}
+                                </td>
+                            }
+                        </tr>
+                    } @empty {
+                        <tr>
+                            <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="pi-table-empty">
+                                <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (showPagination()) {
+        <div class="pi-table-footer">
+            <span class="pi-table-total">{{ totalPrefixText() }} {{ totalCount() }} {{ totalSuffixText() }}</span>
+            <div class="pi-table-pagination">
+                <pi-pagination
+                    size="sm"
+                    [(page)]="page"
+                    [(pageSize)]="pageSize"
+                    [total]="totalCount()"
+                />
+            </div>
+        </div>
+    }
+</div>

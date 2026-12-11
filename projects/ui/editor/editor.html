@@ -2,8 +2,8 @@
     <!-- Toolbar -->
     <div
         role="toolbar"
-        aria-label="Text formatting"
-        class="flex flex-wrap items-center gap-1 border-b border-pi-border bg-pi-bg-subtle px-2.5 py-1.5"
+        [attr.aria-label]="toolbarAriaLabel()"
+        class="pi-editor-toolbar"
     >
         <!-- Text Size Selector -->
         <button
@@ -15,16 +15,16 @@
             (click)="toggleSizeDropdown()"
         >
             <span>{{ currentSizeLabel() }}</span>
-            <pi-icon name="chevron-down" [size]="13" class="text-pi-text-muted" />
+            <pi-icon name="chevron-down" [size]="13" class="pi-editor-caret" />
         </button>
 
-        <span class="mx-1 h-4 w-px bg-pi-border" aria-hidden="true"></span>
+        <span class="pi-editor-divider" aria-hidden="true"></span>
 
         <!-- Inline Formatting -->
         <button
             type="button"
-            aria-label="Bold"
-            title="Bold"
+            [attr.aria-label]="boldLabel()"
+            [attr.title]="boldLabel()"
             [disabled]="!isEditable()"
             [class]="boldBtnClasses()"
             (mousedown)="preventToolbarMouseDown($event)"
@@ -34,8 +34,8 @@
         </button>
         <button
             type="button"
-            aria-label="Italic"
-            title="Italic"
+            [attr.aria-label]="italicLabel()"
+            [attr.title]="italicLabel()"
             [disabled]="!isEditable()"
             [class]="italicBtnClasses()"
             (mousedown)="preventToolbarMouseDown($event)"
@@ -45,8 +45,8 @@
         </button>
         <button
             type="button"
-            aria-label="Underline"
-            title="Underline"
+            [attr.aria-label]="underlineLabel()"
+            [attr.title]="underlineLabel()"
             [disabled]="!isEditable()"
             [class]="underlineBtnClasses()"
             (mousedown)="preventToolbarMouseDown($event)"
@@ -56,8 +56,8 @@
         </button>
         <button
             type="button"
-            aria-label="Strikethrough"
-            title="Strikethrough"
+            [attr.aria-label]="strikeLabel()"
+            [attr.title]="strikeLabel()"
             [disabled]="!isEditable()"
             [class]="strikeBtnClasses()"
             (mousedown)="preventToolbarMouseDown($event)"
@@ -66,13 +66,13 @@
             <pi-icon name="strikethrough" [size]="15" />
         </button>
 
-        <span class="mx-1 h-4 w-px bg-pi-border" aria-hidden="true"></span>
+        <span class="pi-editor-divider" aria-hidden="true"></span>
 
         <!-- Lists & Structure -->
         <button
             type="button"
-            aria-label="Bullet list"
-            title="Bullet list"
+            [attr.aria-label]="bulletListLabel()"
+            [attr.title]="bulletListLabel()"
             [disabled]="!isEditable()"
             [class]="ulBtnClasses()"
             (mousedown)="preventToolbarMouseDown($event)"
@@ -82,8 +82,8 @@
         </button>
         <button
             type="button"
-            aria-label="Numbered list"
-            title="Numbered list"
+            [attr.aria-label]="orderedListLabel()"
+            [attr.title]="orderedListLabel()"
             [disabled]="!isEditable()"
             [class]="olBtnClasses()"
             (mousedown)="preventToolbarMouseDown($event)"
@@ -93,8 +93,8 @@
         </button>
         <button
             type="button"
-            aria-label="Blockquote"
-            title="Blockquote"
+            [attr.aria-label]="blockquoteLabel()"
+            [attr.title]="blockquoteLabel()"
             [disabled]="!isEditable()"
             [class]="quoteBtnClasses()"
             (mousedown)="preventToolbarMouseDown($event)"
@@ -103,13 +103,13 @@
             <pi-icon name="quote" [size]="15" />
         </button>
 
-        <span class="mx-1 h-4 w-px bg-pi-border" aria-hidden="true"></span>
+        <span class="pi-editor-divider" aria-hidden="true"></span>
 
         <!-- Utilities -->
         <button
             type="button"
-            aria-label="Clear formatting"
-            title="Clear formatting"
+            [attr.aria-label]="clearFormattingLabel()"
+            [attr.title]="clearFormattingLabel()"
             [disabled]="!isEditable()"
             [class]="utilBtnClasses()"
             (mousedown)="preventToolbarMouseDown($event)"
@@ -119,8 +119,8 @@
         </button>
         <button
             type="button"
-            aria-label="Undo"
-            title="Undo"
+            [attr.aria-label]="undoLabel()"
+            [attr.title]="undoLabel()"
             [disabled]="!isEditable()"
             [class]="utilBtnClasses()"
             (mousedown)="preventToolbarMouseDown($event)"
@@ -130,8 +130,8 @@
         </button>
         <button
             type="button"
-            aria-label="Redo"
-            title="Redo"
+            [attr.aria-label]="redoLabel()"
+            [attr.title]="redoLabel()"
             [disabled]="!isEditable()"
             [class]="utilBtnClasses()"
             (mousedown)="preventToolbarMouseDown($event)"
@@ -150,7 +150,7 @@
         [attr.aria-invalid]="ariaInvalid()"
         [attr.contenteditable]="isEditable() ? 'true' : 'false'"
         [attr.data-placeholder]="placeholder()"
-        class="pi-editor-content w-full overflow-y-auto px-3.5 py-3 text-sm text-pi-text"
+        class="pi-editor-content"
         [style.min-height]="minHeight()"
         [style.max-height]="maxHeight()"
         (input)="onInput()"
@@ -167,27 +167,27 @@
     <div
         #sizePanelRef
         role="listbox"
-        aria-label="Text size"
-        class="fixed z-50 w-36 rounded-pi-lg border border-pi-border-strong bg-pi-surface p-1 shadow-xl"
+        [attr.aria-label]="textSizeAriaLabel()"
+        class="pi-editor-size-panel"
         animate.enter="pi-unroll-down-enter"
         animate.leave="pi-unroll-down-leave"
         [style.top.px]="sizeCoords().top"
         [style.left.px]="sizeCoords().left"
         [style.transform-origin]="sizeCoords().transformOrigin"
     >
-        @for (opt of sizeOptions; track opt.key) {
+        @for (opt of sizeOptions(); track opt.key) {
             <button
                 type="button"
                 role="option"
                 [attr.aria-selected]="opt.key === currentSizeKey()"
-                class="flex h-8 w-full cursor-pointer items-center justify-between rounded-pi-sm px-2.5 text-xs transition-colors"
-                [class]="opt.key === currentSizeKey() ? 'bg-pi-bg-selected font-semibold text-pi-primary' : 'text-pi-text hover:bg-pi-surface-hover'"
+                class="pi-editor-size-option"
+                [class.pi-editor-size-option--selected]="opt.key === currentSizeKey()"
                 (mousedown)="preventToolbarMouseDown($event)"
                 (click)="applyTextSize(opt.key)"
             >
                 <span>{{ opt.label }}</span>
                 @if (opt.key === currentSizeKey()) {
-                    <pi-icon name="check" [size]="13" class="shrink-0 text-pi-primary" />
+                    <pi-icon name="check" [size]="13" class="pi-editor-size-check" />
                 }
             </button>
         }

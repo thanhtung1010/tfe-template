@@ -27,7 +27,7 @@ export const PI_COLLAPSE_PARENT = new InjectionToken<IPiCollapseParent>('PI_COLL
     templateUrl: './collapse-panel.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'block',
+        class: 'pi-collapse-panel-host',
     },
 })
 export class PiCollapsePanel {
@@ -48,59 +48,24 @@ export class PiCollapsePanel {
 
     protected readonly isAnimated = computed(() => this._parent?.animated() ?? true);
 
-    protected readonly panelClasses = computed(() =>
-        this.isGhost()
-            ? 'border-b border-pi-border last:border-b-0'
-            : 'border-b border-pi-border last:border-b-0 bg-pi-surface'
-    );
-
-    protected readonly headerClasses = computed(() => {
-        const base =
-            'flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm transition-colors duration-150';
-        if (this.disabled()) {
-            return `${base} bg-pi-bg-disabled text-pi-text-disabled`;
-        }
-        if (this.isGhost()) {
-            return `${base} px-1 text-pi-text`;
-        }
-        return `${base} bg-pi-bg-subtle/60 text-pi-text hover:bg-pi-bg-subtle`;
+    protected readonly panelClasses = computed(() => {
+        const classes = ['pi-collapse-panel'];
+        if (this.isGhost()) classes.push('pi-collapse-panel--ghost');
+        if (this.disabled()) classes.push('pi-collapse-panel--disabled');
+        if (this.isOpen()) classes.push('pi-collapse-panel--open');
+        if (this.isAnimated()) classes.push('pi-collapse-panel--animated');
+        return classes.join(' ');
     });
 
-    protected readonly triggerClasses = computed(() => {
-        const base =
-            'flex min-w-0 flex-1 items-center justify-between gap-3 rounded-pi-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pi-primary/30';
-        if (this.disabled()) {
-            return `${base} cursor-not-allowed`;
-        }
-        if (this.isGhost()) {
-            return `${base} cursor-pointer hover:text-pi-primary`;
-        }
-        return `${base} cursor-pointer`;
-    });
+    protected readonly headerClasses = computed(() => 'pi-collapse-header');
 
-    protected readonly chevronClasses = computed(() => {
-        const base = 'shrink-0 text-pi-text-muted';
-        const transition = this.isAnimated()
-            ? 'transition-transform duration-200 ease-out motion-reduce:transition-none'
-            : 'transition-none';
-        const rotation = this.isOpen() ? 'rotate-90' : 'rotate-0';
-        return `${base} ${transition} ${rotation}`;
-    });
+    protected readonly triggerClasses = computed(() => 'pi-collapse-trigger');
 
-    protected readonly bodyContainerClasses = computed(() => {
-        const transition = this.isAnimated()
-            ? 'transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none'
-            : 'transition-none';
-        const state = this.isOpen() ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0';
-        return `grid ${transition} ${state}`;
-    });
+    protected readonly chevronClasses = computed(() => 'pi-collapse-chevron');
 
-    protected readonly bodyContentClasses = computed(() => {
-        const base = 'text-[13px] leading-relaxed text-pi-text-secondary';
-        return this.isGhost()
-            ? `${base} pb-3.5 pl-6 pr-1 pt-1`
-            : `${base} border-t border-pi-border px-4 py-3.5`;
-    });
+    protected readonly bodyContainerClasses = computed(() => 'pi-collapse-body-grid');
+
+    protected readonly bodyContentClasses = computed(() => 'pi-collapse-body-content');
 
     protected onToggle(): void {
         if (this.disabled()) return;

@@ -1,0 +1,34 @@
+@if (visible()) {
+    <span
+        [class]="tagClasses()"
+        [attr.role]="checkable() ? 'checkbox' : null"
+        [attr.aria-checked]="checkable() ? checked() : null"
+        [attr.aria-disabled]="disabled() ? 'true' : null"
+        [attr.tabindex]="checkable() && !disabled() ? 0 : null"
+        (click)="onTagClick()"
+        (keydown.enter)="onTagClick()"
+        (keydown.space)="$event.preventDefault(); onTagClick()"
+    >
+        @if (checkable() && checked() && !icon()) {
+            <pi-icon name="check" [size]="iconSize()" class="pi-tag-icon" />
+        } @else if (icon(); as iconName) {
+            <pi-icon [name]="iconName" [size]="iconSize()" class="pi-tag-icon" />
+        }
+
+        <span class="pi-tag-label">
+            <ng-content />
+        </span>
+
+        @if (closable()) {
+            <button
+                type="button"
+                [attr.aria-label]="removeAriaLabel()"
+                [disabled]="disabled()"
+                class="pi-tag-close"
+                (click)="onClose($event)"
+            >
+                <pi-icon name="x" [size]="12" />
+            </button>
+        }
+    </span>
+}

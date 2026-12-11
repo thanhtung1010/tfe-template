@@ -13,7 +13,7 @@ import {
     templateUrl: './splitter-panel.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'contents',
+        class: 'pi-splitter-panel',
     },
 })
 export class SplitterPanelComponent {

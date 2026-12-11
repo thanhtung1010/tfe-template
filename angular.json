@@ -36,6 +36,151 @@
                 }
             }
         },
+        "base": {
+            "projectType": "library",
+            "root": "projects/base",
+            "sourceRoot": "projects/base",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/base/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/base/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/base/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/base/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "navigation": {
+            "projectType": "library",
+            "root": "projects/navigation",
+            "sourceRoot": "projects/navigation",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/navigation/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/navigation/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/navigation/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/navigation/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "data-entry": {
+            "projectType": "library",
+            "root": "projects/data-entry",
+            "sourceRoot": "projects/data-entry",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/data-entry/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/data-entry/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/data-entry/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/data-entry/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "data-display": {
+            "projectType": "library",
+            "root": "projects/data-display",
+            "sourceRoot": "projects/data-display",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/data-display/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/data-display/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/data-display/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/data-display/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "feedback": {
+            "projectType": "library",
+            "root": "projects/feedback",
+            "sourceRoot": "projects/feedback",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/feedback/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/feedback/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/feedback/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/feedback/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
         "docs": {
             "projectType": "application",
             "root": "projects/docs",
@@ -65,8 +210,8 @@
                             "budgets": [
                                 {
                                     "type": "initial",
-                                    "maximumWarning": "500kB",
-                                    "maximumError": "1MB"
+                                    "maximumWarning": "750kB",
+                                    "maximumError": "1.5MB"
                                 },
                                 {
                                     "type": "anyComponentStyle",

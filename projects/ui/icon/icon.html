@@ -1,12 +1,12 @@
 @if (inlineHtml(); as html) {
     <span
-        class="inline-flex h-full w-full items-center justify-center [&>svg]:h-full [&>svg]:w-full"
+        class="pi-icon-inline"
         [style.transform]="transformStyle()"
         [innerHTML]="html"
     ></span>
 } @else if (symbolHref(); as href) {
     <svg
-        class="h-full w-full"
+        class="pi-icon-svg"
         [style.transform]="transformStyle()"
         [attr.viewBox]="resolvedViewBox()"
         aria-hidden="true"

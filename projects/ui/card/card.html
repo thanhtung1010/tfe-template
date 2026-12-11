@@ -1,6 +1,6 @@
 <div [class]="cardClasses()">
     @if (hasCover()) {
-        <div class="w-full overflow-hidden">
+        <div class="pi-card-cover">
             <ng-content select="[piCardCover]" />
         </div>
     }
@@ -8,11 +8,11 @@
     @if (hasHeader()) {
         <div [class]="headerClasses()">
             @if (title()) {
-                <h3 class="truncate text-[15px] font-semibold text-pi-text">{{ title() }}</h3>
+                <h3 class="pi-card-title">{{ title() }}</h3>
             }
-            <div class="flex shrink-0 items-center gap-2">
+            <div class="pi-card-extra">
                 @if (extra()) {
-                    <span class="text-[13px] font-medium text-pi-primary">{{ extra() }}</span>
+                    <span class="pi-card-extra-text">{{ extra() }}</span>
                 }
                 <ng-content select="[piCardExtra]" />
             </div>

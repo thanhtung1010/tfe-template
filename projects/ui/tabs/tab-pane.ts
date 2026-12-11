@@ -24,7 +24,7 @@ export const PI_TABS_PARENT = new InjectionToken<IPiTabsParent>('PI_TABS_PARENT'
                 role="tabpanel"
                 [attr.aria-labelledby]="'pi-tab-' + key()"
                 [animate.enter]="panelEnterClass()"
-                class="w-full"
+                class="pi-tab-pane"
             >
                 <ng-content />
             </div>
@@ -32,7 +32,7 @@ export const PI_TABS_PARENT = new InjectionToken<IPiTabsParent>('PI_TABS_PARENT'
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'contents',
+        class: 'pi-tab-pane-host',
     },
 })
 export class PiTabPane {

@@ -7,39 +7,42 @@
     (click)="toggle()"
     (keydown.enter)="toggle()"
 >
-    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+    <div class="pi-select-values">
         @if (!hasValue()) {
-            <span class="truncate text-pi-text-muted">{{ placeholder() }}</span>
+            <span class="pi-select-placeholder">{{ placeholder() }}</span>
         } @else if (multiple()) {
             @for (item of selectedLabels(); track item.value) {
-                <pi-tag
-                    variant="primary"
-                    size="sm"
-                    bordered
-                    closable
-                    (click)="$event.stopPropagation()"
-                    (closed)="removeTag(item.value)"
-                >
-                    {{ item.label }}
-                </pi-tag>
+                <span class="pi-select-tag" (click)="$event.stopPropagation()">
+                    <span class="pi-select-tag-label">{{ item.label }}</span>
+                    @if (!isDisabled()) {
+                        <button
+                            type="button"
+                            class="pi-select-tag-close"
+                            [attr.aria-label]="'Remove ' + item.label"
+                            (click)="removeTag(item.value)"
+                        >
+                            <pi-icon name="x" [size]="12" />
+                        </button>
+                    }
+                </span>
             }
         } @else {
-            <span class="truncate text-pi-text">{{ selectedLabels()[0]?.label }}</span>
+            <span class="pi-select-value">{{ selectedLabels()[0]?.label }}</span>
         }
     </div>
 
-    <div class="flex shrink-0 items-center gap-1 text-pi-text-muted">
+    <div class="pi-select-actions">
         @if (clearable() && hasValue() && !isDisabled()) {
             <button
                 type="button"
-                aria-label="Clear selection"
-                class="cursor-pointer rounded-pi-sm p-0.5 hover:bg-pi-surface-hover hover:text-pi-text"
+                [attr.aria-label]="clearAriaLabel()"
+                class="pi-select-clear"
                 (click)="clearAll($event)"
             >
                 <pi-icon name="x" [size]="13" />
             </button>
         }
-        <pi-icon name="chevron-down" [size]="16" class="shrink-0" />
+        <pi-icon name="chevron-down" [size]="16" class="pi-select-caret" />
     </div>
 </div>
 
@@ -47,7 +50,7 @@
     <div
         #panelRef
         role="listbox"
-        class="fixed z-50 rounded-pi-lg border border-pi-border-strong bg-pi-surface p-1.5 shadow-xl"
+        class="pi-select-panel"
         animate.enter="pi-unroll-down-enter"
         animate.leave="pi-unroll-down-leave"
         [style.top.px]="coords().top"
@@ -56,19 +59,19 @@
         [style.transform-origin]="coords().transformOrigin"
     >
         @if (searchable()) {
-            <div class="mb-1.5 flex h-8 items-center gap-2 rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-2.5">
-                <pi-icon name="search" [size]="14" class="shrink-0 text-pi-text-muted" />
+            <div class="pi-select-search">
+                <pi-icon name="search" [size]="14" class="pi-select-search-icon" />
                 <input
                     type="text"
-                    placeholder="Search..."
-                    class="w-full bg-transparent text-xs text-pi-text placeholder:text-pi-text-muted outline-none"
+                    [placeholder]="searchPlaceholder()"
+                    class="pi-select-search-input"
                     [value]="query()"
                     (input)="onSearchInput($event)"
                 />
             </div>
         }
 
-        <div class="max-h-56 space-y-0.5 overflow-y-auto">
+        <div class="pi-select-options">
             @for (opt of filteredOptions(); track opt.value) {
                 <button
                     type="button"
@@ -78,13 +81,13 @@
                     [class]="opt.classes"
                     (click)="selectOption(opt)"
                 >
-                    <span class="truncate">{{ opt.label }}</span>
+                    <span class="pi-select-option-label">{{ opt.label }}</span>
                     @if (opt.selected) {
-                        <pi-icon name="check" [size]="14" class="shrink-0 text-pi-primary" />
+                        <pi-icon name="check" [size]="14" class="pi-select-option-check" />
                     }
                 </button>
             } @empty {
-                <pi-result status="empty" size="sm" subTitle="No options found" />
+                <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
             }
         </div>
     </div>

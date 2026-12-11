@@ -2,9 +2,9 @@
     <div class="p-5">
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h2 class="text-[16px] font-semibold text-pi-text">{{ title() }}</h2>
+                <h2 class="text-[16px] font-semibold text-pi-text">{{ title() | translate }}</h2>
                 @if (description(); as desc) {
-                    <p class="mt-1 text-[13px] text-pi-text-secondary">{{ desc }}</p>
+                    <p class="mt-1 text-[13px] text-pi-text-secondary">{{ desc | translate }}</p>
                 }
             </div>
         </div>
@@ -20,12 +20,12 @@
                 @if (showCode()) {
                     @if (hasHtml()) {
                         <button type="button" [class]="htmlTabClasses()" (click)="onSelectHtml()">
-                            Template
+                            {{ 'DEMO_CARD.TEMPLATE' | translate }}
                         </button>
                     }
                     @if (hasTs()) {
                         <button type="button" [class]="tsTabClasses()" (click)="onSelectTs()">
-                            TypeScript
+                            {{ 'DEMO_CARD.TYPESCRIPT' | translate }}
                         </button>
                     }
                 }
@@ -41,7 +41,7 @@
                         (click)="onCopyCode()"
                     >
                         <pi-icon [name]="copyIconName()" [size]="14" />
-                        <span>{{ copyLabel() }}</span>
+                        <span>{{ copyLabel() | translate }}</span>
                     </button>
                 }
                 <button
@@ -52,7 +52,7 @@
                     icon="code"
                     (click)="onToggleCode()"
                 >
-                    {{ toggleCodeLabel() }}
+                    {{ toggleCodeLabel() | translate }}
                 </button>
             </div>
         </div>

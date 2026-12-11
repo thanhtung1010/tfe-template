@@ -1,10 +1,10 @@
 <div
-    class="inline-flex flex-col items-end gap-2.5"
+    class="pi-float-button-group"
     (mouseenter)="onMouseEnter()"
     (mouseleave)="onMouseLeave()"
 >
     @if (open()) {
-        <div class="flex flex-col items-end gap-2.5" role="group" aria-label="Quick actions">
+        <div class="pi-float-button-group-list" role="group" [attr.aria-label]="groupAriaLabel()">
             <ng-content />
         </div>
     }

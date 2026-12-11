@@ -1,0 +1,23 @@
+<div [class]="containerClasses()">
+    @if (showIconBadge()) {
+        <div [class]="badgeClasses()">
+            <pi-icon [name]="resolvedIconName()" [size]="iconSize()" />
+        </div>
+    } @else {
+        <div [class]="httpBadgeClasses()">
+            {{ status() }}
+        </div>
+    }
+
+    @if (title(); as heading) {
+        <h3 [class]="titleClasses()">{{ heading }}</h3>
+    }
+
+    @if (subTitle(); as sub) {
+        <p [class]="subTitleClasses()">{{ sub }}</p>
+    }
+
+    <div class="pi-result-extra"><ng-content select="[piResultExtra]" /></div>
+
+    <div class="pi-result-body"><ng-content /></div>
+</div>

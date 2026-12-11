@@ -32,7 +32,7 @@ export class PiModalFooterDirective {}
     templateUrl: './modal.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'contents',
+        class: 'pi-modal-host',
     },
 })
 export class PiModal {
@@ -48,6 +48,8 @@ export class PiModal {
     readonly showFooter = input(true, { transform: booleanAttribute });
     readonly confirmText = input<string>('Confirm');
     readonly cancelText = input<string>('Cancel');
+    readonly defaultAriaLabel = input<string>('Dialog');
+    readonly closeAriaLabel = input<string>('Close modal');
     readonly hint = input<string>('');
     readonly headerTemplate = input<TemplateRef<unknown> | null>(null);
     readonly contentTemplate = input<TemplateRef<unknown> | null>(null);
@@ -66,18 +68,8 @@ export class PiModal {
     protected readonly hasCustomFooter = computed(() => Boolean(this.customFooter()));
 
     protected readonly backdropClasses = computed(() =>
-        this.centered()
-            ? 'fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]'
-            : 'fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4 pt-20 backdrop-blur-[1px]'
+        this.centered() ? 'pi-modal-backdrop pi-modal-backdrop--centered' : 'pi-modal-backdrop'
     );
-
-    protected readonly confirmBtnClasses = computed(() => {
-        const base =
-            'inline-flex h-9 items-center justify-center rounded-pi-md px-3.5 text-[13px] font-semibold text-pi-primary-fg transition-colors duration-150 cursor-pointer';
-        return this.danger()
-            ? `${base} bg-pi-error hover:bg-pi-error-hover`
-            : `${base} bg-pi-primary hover:bg-pi-primary-hover`;
-    });
 
     constructor() {
 

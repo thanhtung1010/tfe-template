@@ -26,7 +26,7 @@ export class LayoutComponent {
 
     protected readonly hostClasses = computed(() =>
         this.resolvedHasSider()
-            ? 'flex flex-1 min-w-0 min-h-0 flex-row bg-pi-bg text-pi-text'
-            : 'flex flex-1 min-w-0 min-h-0 flex-col bg-pi-bg text-pi-text'
+            ? 'pi-layout pi-layout--has-sider'
+            : 'pi-layout'
     );
 }

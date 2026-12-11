@@ -1,0 +1,25 @@
+<div class="pi-descriptions">
+    @if (title()) {
+        <h3 class="pi-descriptions-title">{{ title() }}</h3>
+    }
+
+    <dl [class]="gridClasses()">
+        @for (item of items(); track item.label) {
+            <div
+                [class]="itemClasses()"
+                [style.grid-column]="item.span ? 'span ' + item.span + ' / span ' + item.span : null"
+            >
+                <dt [class]="labelClasses()">
+                    @if (item.icon && item.iconPosition !== 'suffix') {
+                        <pi-icon [name]="item.icon" [size]="14" class="pi-descriptions-icon" />
+                    }
+                    <span>{{ item.label }}</span>
+                    @if (item.icon && item.iconPosition === 'suffix') {
+                        <pi-icon [name]="item.icon" [size]="14" class="pi-descriptions-icon" />
+                    }
+                </dt>
+                <dd [class]="valueClasses()">{{ item.value }}</dd>
+            </div>
+        }
+    </dl>
+</div>

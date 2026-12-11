@@ -1,0 +1,23 @@
+{
+    "name": "@pi/data-entry",
+    "version": "0.0.1",
+    "description": "Data entry components (input, textarea, editor, form, input-number, checkbox, radio, switch, select, date-picker, time-picker, upload, steps) for @pi.",
+    "license": "MIT",
+    "sideEffects": [
+        "*.css"
+    ],
+    "peerDependencies": {
+        "@angular/common": ">=22.0.0",
+        "@angular/core": ">=22.0.0",
+        "@angular/forms": ">=22.0.0",
+        "@pi/base": "^0.0.1"
+    },
+    "dependencies": {
+        "tslib": "^2.3.0"
+    },
+    "exports": {
+        "./data-entry.css": {
+            "default": "./styles/data-entry.css"
+        }
+    }
+}

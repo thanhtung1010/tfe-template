@@ -20,7 +20,7 @@ import { PI_LAYOUT_BREAKPOINT_WIDTHS, PI_LAYOUT_SIDER_BREAKPOINT } from './layou
     templateUrl: './sider.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'flex shrink-0 flex-col overflow-hidden border-e border-pi-border bg-pi-surface text-pi-text transition-[width,min-width,max-width,flex-basis] duration-200 ease-out',
+        class: 'pi-layout-sider',
         '[style.width]': 'resolvedWidth()',
         '[style.min-width]': 'resolvedWidth()',
         '[style.max-width]': 'resolvedWidth()',
@@ -36,6 +36,8 @@ export class SiderComponent {
     readonly collapsible = input(false, { transform: booleanAttribute });
     readonly reverseArrow = input(false, { transform: booleanAttribute });
     readonly breakpoint = input<PI_LAYOUT_SIDER_BREAKPOINT | undefined>(undefined);
+    readonly expandAriaLabel = input<string>('Expand sidebar');
+    readonly collapseAriaLabel = input<string>('Collapse sidebar');
 
     readonly breakpointChange = output<boolean>();
 
@@ -73,7 +75,7 @@ export class SiderComponent {
     });
 
     protected readonly toggleLabel = computed(() =>
-        this.collapsed() ? 'Expand sidebar' : 'Collapse sidebar'
+        this.collapsed() ? this.expandAriaLabel() : this.collapseAriaLabel()
     );
 
     protected readonly ariaExpanded = computed(() => (this.collapsed() ? 'false' : 'true'));

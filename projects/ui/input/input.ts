@@ -18,18 +18,6 @@ import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from 'pi/icon';
 import { PI_INPUT_SIZE, PI_INPUT_STATUS, PI_INPUT_TYPE, PI_INPUT_VARIANT } from './input.types';
 
-const SIZE_WRAPPER_CLASSES: Record<PI_INPUT_SIZE, string> = {
-    sm: 'h-10 px-3 text-sm gap-2',
-    md: 'h-10 px-3.5 text-sm gap-2',
-    lg: 'h-10 px-3.5 text-sm gap-2',
-};
-
-const ADDON_SIZE_CLASSES: Record<PI_INPUT_SIZE, string> = {
-    sm: 'h-10 px-3 text-sm',
-    md: 'h-10 px-3.5 text-sm',
-    lg: 'h-10 px-3.5 text-sm',
-};
-
 @Component({
     selector: 'pi-input',
     imports: [IconComponent],
@@ -43,7 +31,7 @@ const ADDON_SIZE_CLASSES: Record<PI_INPUT_SIZE, string> = {
         },
     ],
     host: {
-        class: 'inline-flex w-full items-stretch align-middle',
+        class: 'pi-input-host',
     },
 })
 export class InputComponent implements ControlValueAccessor, FormValueControl<string> {
@@ -61,7 +49,10 @@ export class InputComponent implements ControlValueAccessor, FormValueControl<st
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
     readonly allowClear = input(false, { transform: booleanAttribute });
+    readonly clearAriaLabel = input<string>('Clear input');
     readonly passwordToggle = input(true, { transform: booleanAttribute });
+    readonly showPasswordAriaLabel = input<string>('Show password');
+    readonly hidePasswordAriaLabel = input<string>('Hide password');
     readonly showCount = input(false, { transform: booleanAttribute });
     readonly maxLength = input<number | undefined, unknown>(undefined, {
         transform: (v: unknown) =>
@@ -116,7 +107,7 @@ export class InputComponent implements ControlValueAccessor, FormValueControl<st
     );
 
     protected readonly passwordToggleLabel = computed(() =>
-        this._passwordVisible() ? 'Hide password' : 'Show password'
+        this._passwordVisible() ? this.hidePasswordAriaLabel() : this.showPasswordAriaLabel()
     );
 
     protected readonly countText = computed(() => {
@@ -131,95 +122,27 @@ export class InputComponent implements ControlValueAccessor, FormValueControl<st
     );
 
     protected readonly addonBeforeClasses = computed(
-        () =>
-            `inline-flex items-center shrink-0 border border-e-0 border-pi-border-strong bg-pi-bg-subtle text-pi-text-secondary font-mono text-xs rounded-s-pi-md ${ADDON_SIZE_CLASSES[this.size()]}`
+        () => `pi-input-addon pi-input-addon--before pi-input-addon--${this.size()}`
     );
 
     protected readonly addonAfterClasses = computed(
-        () =>
-            `inline-flex items-center shrink-0 border border-s-0 border-pi-border-strong bg-pi-bg-subtle text-pi-text-secondary font-mono text-xs rounded-e-pi-md ${ADDON_SIZE_CLASSES[this.size()]}`
+        () => `pi-input-addon pi-input-addon--after pi-input-addon--${this.size()}`
     );
 
     protected readonly wrapperClasses = computed(() => {
-        const classes = [
-            'inline-flex flex-1 min-w-0 items-center transition-all duration-150',
-            SIZE_WRAPPER_CLASSES[this.size()],
-        ];
+        const classes = ['pi-input', `pi-input--${this.size()}`, `pi-input--${this.variant()}`];
 
-        const hasBefore = !!this.addonBefore();
-        const hasAfter = !!this.addonAfter();
-        if (hasBefore && hasAfter) {
-            classes.push('rounded-none');
-        } else if (hasBefore) {
-            classes.push('rounded-e-pi-md');
-        } else if (hasAfter) {
-            classes.push('rounded-s-pi-md');
-        } else {
-            classes.push('rounded-pi-md');
-        }
-
-        const variant = this.variant();
-        const status = this.effectiveStatus();
-        const disabled = this.isDisabled();
-        const focused = this._focused();
-
-        if (variant === 'borderless') {
-            classes.push('border border-transparent bg-transparent');
-        } else if (variant === 'filled') {
-            classes.push('border');
-            if (disabled) {
-                classes.push('bg-pi-bg-disabled border-pi-border text-pi-text-disabled cursor-not-allowed');
-            } else if (status === 'error') {
-                classes.push(
-                    focused
-                        ? 'bg-pi-surface border-pi-error ring-2 ring-pi-error/20'
-                        : 'bg-pi-error-bg border-pi-error-border hover:border-pi-error'
-                );
-            } else if (status === 'warning') {
-                classes.push(
-                    focused
-                        ? 'bg-pi-surface border-pi-warning ring-2 ring-pi-warning/20'
-                        : 'bg-pi-warning-bg border-pi-warning-border hover:border-pi-warning'
-                );
-            } else {
-                classes.push(
-                    focused
-                        ? 'bg-pi-surface border-pi-primary ring-2 ring-pi-primary/20'
-                        : 'bg-pi-bg-subtle border-transparent hover:bg-pi-surface-hover'
-                );
-            }
-        } else {
-            classes.push('border');
-            if (disabled) {
-                classes.push('bg-pi-bg-disabled border-pi-border text-pi-text-disabled cursor-not-allowed');
-            } else if (status === 'error') {
-                classes.push(
-                    focused
-                        ? 'bg-pi-surface border-pi-error ring-2 ring-pi-error/20'
-                        : 'bg-pi-surface border-pi-error hover:border-pi-error-hover'
-                );
-            } else if (status === 'warning') {
-                classes.push(
-                    focused
-                        ? 'bg-pi-surface border-pi-warning ring-2 ring-pi-warning/20'
-                        : 'bg-pi-surface border-pi-warning'
-                );
-            } else {
-                classes.push(
-                    focused
-                        ? 'bg-pi-surface border-pi-primary ring-2 ring-pi-primary/20'
-                        : 'bg-pi-surface border-pi-border-strong hover:border-pi-border-hover'
-                );
-            }
-        }
+        if (this.addonBefore()) classes.push('pi-input--has-before');
+        if (this.addonAfter()) classes.push('pi-input--has-after');
+        if (this.effectiveStatus()) classes.push(`pi-input--status-${this.effectiveStatus()}`);
+        if (this.isDisabled()) classes.push('pi-input--disabled');
+        if (this._focused()) classes.push('pi-input--focused');
 
         return classes.join(' ');
     });
 
     protected readonly inputClasses = computed(() =>
-        this.isDisabled()
-            ? 'w-full min-w-0 flex-1 bg-transparent text-pi-text-disabled placeholder:text-pi-text-disabled outline-none cursor-not-allowed'
-            : 'w-full min-w-0 flex-1 bg-transparent text-pi-text placeholder:text-pi-text-muted outline-none'
+        this.isDisabled() ? 'pi-input-control pi-input-control--disabled' : 'pi-input-control'
     );
 
     writeValue(value: string | null): void {

@@ -1,0 +1,34 @@
+<label [class]="rootClasses()">
+    <input
+        type="radio"
+        class="pi-sr-only"
+        [checked]="isSelected()"
+        [disabled]="isDisabled()"
+        [value]="value()"
+        [attr.id]="inputId() || null"
+        [attr.name]="effectiveName() || null"
+        [attr.aria-label]="ariaLabel() || null"
+        (change)="onNativeChange()"
+        (focus)="onNativeFocus()"
+        (blur)="onNativeBlur()"
+    />
+
+    @if (!isButtonMode()) {
+        <span [class]="circleClasses()" aria-hidden="true">
+            @if (isSelected()) {
+                <span [class]="dotClasses()"></span>
+            }
+        </span>
+
+        <span class="pi-radio-text">
+            <span [class]="labelClasses()">
+                <ng-content />
+            </span>
+            @if (description(); as desc) {
+                <span [class]="descriptionClasses()">{{ desc }}</span>
+            }
+        </span>
+    } @else {
+        <ng-content />
+    }
+</label>

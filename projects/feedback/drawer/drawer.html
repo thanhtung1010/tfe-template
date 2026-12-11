@@ -1,0 +1,62 @@
+@if (open()) {
+    <div
+        [class]="backdropClasses()"
+        animate.enter="pi-backdrop-enter"
+        animate.leave="pi-backdrop-leave"
+    >
+        <div
+            #panelRef
+            role="dialog"
+            aria-modal="true"
+            [attr.aria-label]="title() || defaultAriaLabel()"
+            [class]="panelClasses()"
+            [animate.enter]="panelEnterClass()"
+            [animate.leave]="panelLeaveClass()"
+            [style.max-width]="width()"
+        >
+            <div class="pi-drawer-header">
+                @if (headerTemplate()) {
+                    <div class="pi-drawer-header-slot">
+                        <ng-container [ngTemplateOutlet]="headerTemplate()!" />
+                    </div>
+                } @else if (hasCustomHeader()) {
+                    <div class="pi-drawer-header-slot">
+                        <ng-content select="[piDrawerHeader]" />
+                    </div>
+                } @else {
+                    <h2 class="pi-drawer-title">{{ title() }}</h2>
+                    @if (closable()) {
+                        <button
+                            pi-button
+                            variant="text"
+                            size="sm"
+                            icon="x"
+                            type="button"
+                            [attr.aria-label]="closeAriaLabel()"
+                            class="pi-drawer-close"
+                            (click)="close()"
+                        ></button>
+                    }
+                }
+            </div>
+
+            <div class="pi-drawer-body">
+                @if (contentTemplate()) {
+                    <ng-container [ngTemplateOutlet]="contentTemplate()!" />
+                } @else {
+                    <ng-content />
+                }
+            </div>
+
+            @if (hasFooter()) {
+                <div class="pi-drawer-footer">
+                    @if (footerTemplate()) {
+                        <ng-container [ngTemplateOutlet]="footerTemplate()!" />
+                    } @else {
+                        <ng-content select="[piDrawerFooter]" />
+                    }
+                </div>
+            }
+        </div>
+    </div>
+}

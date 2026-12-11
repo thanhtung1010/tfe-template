@@ -29,7 +29,7 @@
                 }
                 <span>{{ item.label }}</span>
                 @if (item.badge) {
-                    <span class="inline-flex h-5 items-center rounded-pi-sm border border-pi-sweet-border bg-pi-sweet px-1.5 text-[11px] font-semibold text-pi-on-sweet">
+                    <span class="pi-tabs-badge">
                         {{ item.badge }}
                     </span>
                 }
@@ -37,7 +37,7 @@
         }
     </div>
 
-    <div class="min-w-0 flex-1 overflow-hidden">
+    <div class="pi-tabs-content">
         <ng-content />
     </div>
 </div>

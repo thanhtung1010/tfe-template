@@ -1,7 +1,7 @@
 <label [class]="rootClasses()">
     <input
         type="checkbox"
-        class="sr-only"
+        class="pi-sr-only"
         [checked]="isChecked()"
         [indeterminate]="indeterminate()"
         [disabled]="isDisabled()"
@@ -42,7 +42,7 @@
         }
     </span>
 
-    <span class="flex flex-col gap-0.5">
+    <span class="pi-checkbox-text">
         <span [class]="labelClasses()">
             <ng-content />
         </span>

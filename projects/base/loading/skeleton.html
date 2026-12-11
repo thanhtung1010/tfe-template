@@ -1,0 +1,19 @@
+@if (loading()) {
+    <div class="pi-skeleton-wrap" aria-busy="true" aria-live="polite">
+        @if (avatar()) {
+            <div [class]="avatarClasses()" aria-hidden="true"></div>
+        }
+
+        <div class="pi-skeleton-lines">
+            @if (title()) {
+                <div [class]="titleClasses()" aria-hidden="true"></div>
+            }
+
+            @for (row of rowItems(); track row.index) {
+                <div [class]="row.classes" aria-hidden="true"></div>
+            }
+        </div>
+    </div>
+} @else {
+    <ng-content />
+}

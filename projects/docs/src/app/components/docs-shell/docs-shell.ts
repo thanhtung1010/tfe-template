@@ -13,15 +13,17 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from 'pi/button';
 import { IconComponent } from 'pi/icon';
 import { filter } from 'rxjs';
 import { DOCS_NAV_CATEGORIES } from '../../data/nav';
+import { LanguageService } from '../../services/language.service';
 import { ThemeService } from '../../services/theme.service';
 
 @Component({
     selector: 'docs-shell',
-    imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonComponent, IconComponent],
+    imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe, ButtonComponent, IconComponent],
     templateUrl: './docs-shell.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -34,6 +36,7 @@ export class DocsShellComponent {
     private readonly _destroyRef = inject(DestroyRef);
 
     protected readonly themeService = inject(ThemeService);
+    protected readonly languageService = inject(LanguageService);
     protected readonly categories = DOCS_NAV_CATEGORIES;
     protected readonly mobileMenuOpen = signal(false);
     protected readonly sidebarRef = viewChild<ElementRef<HTMLElement>>('sidebarRef');
@@ -79,6 +82,10 @@ export class DocsShellComponent {
 
     protected onToggleTheme(): void {
         this.themeService.toggle();
+    }
+
+    protected onToggleLanguage(): void {
+        this.languageService.toggle();
     }
 
     private _scrollActiveIntoView(behavior: ScrollBehavior, onlyIfOutOfView: boolean): void {

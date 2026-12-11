@@ -1,0 +1,54 @@
+<div #containerEl [class]="containerClasses()">
+    @for (item of renderedItems(); track item.index) {
+        <div
+            [class]="item.panelClasses"
+            [style.flex-grow]="item.flexGrow"
+            [style.flex-shrink]="0"
+            [style.flex-basis]="'0px'"
+            [attr.aria-hidden]="item.isCollapsed ? 'true' : null"
+        >
+            <ng-container [ngTemplateOutlet]="item.template" />
+        </div>
+
+        @if (item.showBar) {
+            <div
+                role="separator"
+                [attr.tabindex]="item.resizable ? 0 : null"
+                [attr.aria-orientation]="item.ariaOrientation"
+                [attr.aria-valuenow]="item.ariaValueNow"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                [attr.aria-label]="resizeAriaLabel()"
+                [class]="item.barClasses"
+                (pointerdown)="onBarPointerDown($event, item.index)"
+                (keydown)="onBarKeyDown($event, item.index)"
+            >
+                @if (item.showPrevButton) {
+                    <button
+                        type="button"
+                        [attr.aria-label]="item.prevButtonLabel"
+                        class="pi-splitter-collapse-btn"
+                        (pointerdown)="onStopProp($event)"
+                        (click)="onCollapsePrev(item.index)"
+                    >
+                        <pi-icon [name]="item.prevIcon" [size]="10" />
+                    </button>
+                }
+
+                <span [class]="item.gripClasses"></span>
+
+                @if (item.showNextButton) {
+                    <button
+                        type="button"
+                        [attr.aria-label]="item.nextButtonLabel"
+                        class="pi-splitter-collapse-btn"
+                        (pointerdown)="onStopProp($event)"
+                        (click)="onCollapseNext(item.index)"
+                    >
+                        <pi-icon [name]="item.nextIcon" [size]="10" />
+                    </button>
+                }
+            </div>
+        }
+    }
+</div>

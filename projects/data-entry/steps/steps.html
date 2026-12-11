@@ -1,0 +1,30 @@
+<div [class]="containerClasses()" role="list">
+    @if (hasDataSteps()) {
+        @for (item of steps(); track $index; let isLast = $last) {
+            <pi-step
+                [title]="item.title"
+                [description]="item.description ?? ''"
+                [icon]="item.icon"
+                [status]="item.status"
+                [disabled]="item.disabled ?? false"
+                [form]="item.form ?? null"
+                [stepIndex]="$index"
+                [lastStep]="isLast"
+            />
+        }
+    } @else {
+        <ng-content />
+    }
+</div>
+
+@if (isHorizontal() && !hasDataSteps()) {
+    @for (step of projectedSteps(); track $index) {
+        @if ($index === current()) {
+            @if (step.contentTemplate(); as tpl) {
+                <div [animate.enter]="panelEnterClass()" class="pi-steps-panel">
+                    <ng-container [ngTemplateOutlet]="tpl" />
+                </div>
+            }
+        }
+    }
+}

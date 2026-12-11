@@ -1,8 +1,8 @@
-<div class="space-y-3">
+<div class="pi-upload">
     <input
         #fileInputRef
         type="file"
-        class="hidden"
+        class="pi-upload-native-input"
         [attr.accept]="accept() || null"
         [attr.webkitdirectory]="directory() ? '' : null"
         [multiple]="multiple()"
@@ -11,7 +11,7 @@
     />
 
     @if (isPictureCard()) {
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="pi-upload-card-grid">
             @if (showUploadList()) {
                 @for (file of renderedFiles(); track file.uid) {
                     <div [class]="file.pictureCardClasses">
@@ -19,32 +19,32 @@
                             <img
                                 [src]="file.previewSrc"
                                 [alt]="file.name"
-                                class="h-full w-full object-cover"
+                                class="pi-upload-card-img"
                             />
                         } @else {
-                            <div class="flex flex-col items-center gap-1 px-2 text-center">
+                            <div class="pi-upload-card-fallback">
                                 <pi-icon [name]="file.iconName" [size]="20" [class]="file.iconClass" />
-                                <span class="line-clamp-2 text-[11px] font-medium text-pi-text-secondary">
+                                <span class="pi-upload-card-name">
                                     {{ file.name }}
                                 </span>
                             </div>
                         }
 
                         @if (file.status === 'uploading') {
-                            <div class="absolute inset-x-2 bottom-2 h-1 overflow-hidden rounded-full bg-pi-bg-muted">
+                            <div class="pi-upload-card-progress">
                                 <div
-                                    class="h-full rounded-full bg-pi-primary transition-all"
+                                    class="pi-upload-progress-fill"
                                     [style.width]="file.percentWidth"
                                 ></div>
                             </div>
                         }
 
-                        <div class="absolute inset-0 flex items-center justify-center gap-1.5 bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
+                        <div class="pi-upload-card-overlay">
                             @if (file.canPreview) {
                                 <button
                                     type="button"
-                                    aria-label="Preview file"
-                                    class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm bg-black/40 text-white hover:bg-black/70"
+                                    [attr.aria-label]="previewAriaLabel()"
+                                    class="pi-upload-card-action"
                                     (click)="onPreview(file)"
                                 >
                                     <pi-icon name="eye" [size]="14" />
@@ -52,9 +52,9 @@
                             }
                             <button
                                 type="button"
-                                aria-label="Remove file"
+                                [attr.aria-label]="removeAriaLabel()"
                                 [disabled]="isDisabled()"
-                                class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm bg-black/40 text-white hover:bg-pi-error disabled:cursor-not-allowed disabled:opacity-50"
+                                class="pi-upload-card-action pi-upload-card-action--remove"
                                 (click)="removeFile(file)"
                             >
                                 <pi-icon name="trash-2" [size]="14" />
@@ -68,11 +68,11 @@
                 <button
                     type="button"
                     [disabled]="isTriggerDisabled()"
-                    class="flex h-24 w-24 shrink-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-pi-lg border border-dashed border-pi-border-strong bg-pi-bg-subtle text-xs font-medium text-pi-text-secondary transition-colors hover:border-pi-primary hover:text-pi-primary disabled:cursor-not-allowed disabled:border-pi-border disabled:bg-pi-bg-disabled disabled:text-pi-text-disabled"
+                    class="pi-upload-card-trigger"
                     (click)="openFilePicker()"
                 >
                     <pi-icon name="plus" [size]="18" />
-                    <span>{{ title() || 'Upload' }}</span>
+                    <span>{{ title() || pictureCardText() }}</span>
                 </button>
             }
         </div>
@@ -88,17 +88,17 @@
                 (dragleave)="onDragLeave()"
                 (drop)="onDrop($event)"
             >
-                <div class="flex h-10 w-10 items-center justify-center rounded-pi-lg bg-pi-sweet text-pi-primary">
+                <div class="pi-upload-dropzone-icon">
                     <pi-icon name="upload" [size]="20" />
                 </div>
-                <div class="text-sm font-semibold text-pi-text">{{ resolvedDropTitle() }}</div>
-                <div class="text-xs text-pi-text-muted">{{ resolvedDropHint() }}</div>
+                <div class="pi-upload-dropzone-title">{{ resolvedDropTitle() }}</div>
+                <div class="pi-upload-dropzone-hint">{{ resolvedDropHint() }}</div>
             </div>
         } @else {
             <button
                 type="button"
                 [disabled]="isTriggerDisabled()"
-                class="inline-flex h-9 cursor-pointer items-center gap-2 rounded-pi-md border border-pi-border-strong bg-pi-surface px-3.5 text-[13px] font-semibold text-pi-text transition-colors hover:bg-pi-surface-hover disabled:cursor-not-allowed disabled:bg-pi-bg-disabled disabled:text-pi-text-disabled"
+                class="pi-upload-trigger-btn"
                 (click)="openFilePicker()"
             >
                 <pi-icon name="upload" [size]="15" />
@@ -107,20 +107,20 @@
         }
 
         @if (showUploadList() && renderedFiles().length > 0) {
-            <ul class="space-y-2">
+            <ul class="pi-upload-list">
                 @for (file of renderedFiles(); track file.uid) {
                     <li [class]="file.rowClasses">
-                        <div class="flex items-center justify-between gap-2.5">
-                            <div class="flex min-w-0 items-center gap-2.5">
+                        <div class="pi-upload-row-main">
+                            <div class="pi-upload-row-info">
                                 @if (isPictureList()) {
                                     @if (file.previewSrc) {
                                         <img
                                             [src]="file.previewSrc"
                                             [alt]="file.name"
-                                            class="h-11 w-11 shrink-0 rounded-pi-sm border border-pi-border object-cover"
+                                            class="pi-upload-thumb"
                                         />
                                     } @else {
-                                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-pi-sm border border-pi-border bg-pi-surface">
+                                        <span class="pi-upload-thumb-placeholder">
                                             <pi-icon [name]="file.iconName" [size]="18" [class]="file.iconClass" />
                                         </span>
                                     }
@@ -128,27 +128,27 @@
                                     <pi-icon [name]="file.iconName" [size]="15" [class]="file.iconClass" />
                                 }
 
-                                <div class="min-w-0 flex-1">
-                                    <div class="flex items-center gap-2">
+                                <div class="pi-upload-meta">
+                                    <div class="pi-upload-meta-top">
                                         <span [class]="file.textClass">{{ file.name }}</span>
                                         @if (file.resolvedSizeLabel) {
-                                            <span class="shrink-0 font-mono text-xs text-pi-text-muted">
+                                            <span class="pi-upload-filesize">
                                                 {{ file.resolvedSizeLabel }}
                                             </span>
                                         }
                                     </div>
                                     @if (file.resolvedError) {
-                                        <p class="mt-0.5 text-xs text-pi-error-text">{{ file.resolvedError }}</p>
+                                        <p class="pi-upload-error">{{ file.resolvedError }}</p>
                                     }
                                 </div>
                             </div>
 
-                            <div class="flex shrink-0 items-center gap-1">
+                            <div class="pi-upload-row-actions">
                                 @if (file.canPreview) {
                                     <button
                                         type="button"
-                                        aria-label="Preview file"
-                                        class="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-muted hover:bg-pi-surface-hover hover:text-pi-text"
+                                        [attr.aria-label]="previewAriaLabel()"
+                                        class="pi-upload-row-btn"
                                         (click)="onPreview(file)"
                                     >
                                         <pi-icon name="eye" [size]="14" />
@@ -156,9 +156,9 @@
                                 }
                                 <button
                                     type="button"
-                                    aria-label="Remove file"
+                                    [attr.aria-label]="removeAriaLabel()"
                                     [disabled]="isDisabled()"
-                                    class="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-muted hover:bg-pi-surface-hover hover:text-pi-text disabled:cursor-not-allowed disabled:opacity-50"
+                                    class="pi-upload-row-btn"
                                     (click)="removeFile(file)"
                                 >
                                     <pi-icon name="x" [size]="14" />
@@ -166,9 +166,9 @@
                             </div>
                         </div>
                         @if (file.status === 'uploading') {
-                            <div class="h-1 w-full overflow-hidden rounded-full bg-pi-bg-muted">
+                            <div class="pi-upload-row-progress">
                                 <div
-                                    class="h-full rounded-full bg-pi-primary transition-all"
+                                    class="pi-upload-progress-fill"
                                     [style.width]="file.percentWidth"
                                 ></div>
                             </div>

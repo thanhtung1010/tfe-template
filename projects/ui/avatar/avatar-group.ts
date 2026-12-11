@@ -9,19 +9,12 @@ import {
 import { AvatarComponent } from './avatar';
 import { PI_AVATAR_SIZE } from './avatar.types';
 
-const OVERFLOW_SIZE_CLASSES: Record<PI_AVATAR_SIZE, string> = {
-    sm: 'size-6 text-[10px]',
-    md: 'size-8 text-xs',
-    lg: 'size-10 text-sm',
-    xl: 'size-12 text-base',
-};
-
 @Component({
     selector: 'pi-avatar-group',
     templateUrl: './avatar-group.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'inline-flex items-center',
+        class: 'pi-avatar-group-host',
     },
 })
 export class AvatarGroupComponent {
@@ -44,11 +37,8 @@ export class AvatarGroupComponent {
         return 0;
     });
 
-    protected readonly overflowClasses = computed(() =>
-        [
-            'relative -ml-2.5 inline-flex shrink-0 items-center justify-center rounded-full bg-pi-bg-muted font-semibold text-pi-text-secondary ring-2 ring-pi-surface select-none',
-            OVERFLOW_SIZE_CLASSES[this.size()],
-        ].join(' ')
+    protected readonly overflowClasses = computed(
+        () => `pi-avatar-overflow pi-avatar-overflow--${this.size()}`
     );
 
     constructor() {

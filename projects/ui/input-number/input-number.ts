@@ -28,18 +28,6 @@ import {
     stripNumberSeparator,
 } from './number-separator.util';
 
-const SIZE_CLASSES: Record<PI_INPUT_NUMBER_SIZE, string> = {
-    sm: 'h-8 text-[13px]',
-    md: 'h-9 text-sm',
-    lg: 'h-10 text-sm',
-};
-
-const SPLIT_BTN_WIDTH: Record<PI_INPUT_NUMBER_SIZE, string> = {
-    sm: 'w-8',
-    md: 'w-9',
-    lg: 'w-10',
-};
-
 function parseOptionalNumber(v: unknown): number | undefined {
     if (v === undefined || v === null || v === '') return undefined;
     const n = numberAttribute(v);
@@ -59,7 +47,7 @@ function parseOptionalNumber(v: unknown): number | undefined {
         },
     ],
     host: {
-        class: 'inline-flex w-full align-middle',
+        class: 'pi-input-number-host',
     },
 })
 export class PiInputNumber implements ControlValueAccessor {
@@ -87,6 +75,8 @@ export class PiInputNumber implements ControlValueAccessor {
     readonly name = input<string>('');
     readonly inputId = input<string | undefined>(undefined);
     readonly ariaLabel = input<string | undefined>(undefined);
+    readonly decreaseAriaLabel = input<string>('Decrease value');
+    readonly increaseAriaLabel = input<string>('Increase value');
 
     readonly touch = output<void>();
 
@@ -139,45 +129,32 @@ export class PiInputNumber implements ControlValueAccessor {
     });
 
     protected readonly wrapperClasses = computed(() => {
-        const sizeCls = SIZE_CLASSES[this.size()];
-        const base = `inline-flex w-full min-w-0 items-center overflow-hidden rounded-pi-md border transition-all duration-150 ${sizeCls}`;
-
+        const classes = ['pi-input-number', `pi-input-number--${this.size()}`];
         if (this.isDisabled()) {
-            return `${base} border-pi-border bg-pi-bg-disabled text-pi-text-disabled cursor-not-allowed`;
+            classes.push('pi-input-number--disabled');
+        } else {
+            if (this.effectiveStatus() === 'error') classes.push('pi-input-number--error');
+            if (this._focused()) classes.push('pi-input-number--focused');
         }
-        if (this.effectiveStatus() === 'error') {
-            return this._focused()
-                ? `${base} border-pi-error bg-pi-surface ring-2 ring-pi-error/20`
-                : `${base} border-pi-error bg-pi-surface hover:border-pi-error-hover`;
-        }
-        return this._focused()
-            ? `${base} border-pi-primary bg-pi-surface ring-2 ring-pi-primary/20`
-            : `${base} border-pi-border-strong bg-pi-surface hover:border-pi-border-hover`;
+        return classes.join(' ');
     });
 
     protected readonly inputClasses = computed(() => {
-        const align = this.isSplit() ? 'text-center' : 'text-left';
-        const color = this.isDisabled()
-            ? 'text-pi-text-disabled placeholder:text-pi-text-disabled cursor-not-allowed'
-            : 'text-pi-text placeholder:text-pi-text-muted';
-        return `w-full min-w-0 flex-1 bg-transparent font-mono font-medium outline-none tabular-nums ${align} ${color}`;
+        const classes = ['pi-input-number-control'];
+        if (this.isSplit()) classes.push('pi-input-number-control--centered');
+        if (this.isDisabled()) classes.push('pi-input-number-control--disabled');
+        return classes.join(' ');
     });
 
     protected readonly affixClasses = computed(() =>
         this.isDisabled()
-            ? 'shrink-0 select-none font-medium text-pi-text-disabled'
-            : 'shrink-0 select-none font-medium text-pi-text-muted'
+            ? 'pi-input-number-affix pi-input-number-affix--disabled'
+            : 'pi-input-number-affix'
     );
 
-    protected readonly splitBtnClasses = computed(() => {
-        const width = SPLIT_BTN_WIDTH[this.size()];
-        return `inline-flex h-full shrink-0 items-center justify-center bg-pi-bg-subtle text-pi-text-secondary transition-colors hover:bg-pi-surface-hover hover:text-pi-text disabled:cursor-not-allowed disabled:text-pi-text-disabled disabled:hover:bg-pi-bg-subtle ${width}`;
-    });
+    protected readonly splitBtnClasses = computed(() => 'pi-input-number-split-btn');
 
-    protected readonly stackedBtnClasses = computed(
-        () =>
-            'inline-flex w-7 flex-1 items-center justify-center text-pi-text-muted transition-colors hover:bg-pi-surface-hover hover:text-pi-text disabled:cursor-not-allowed disabled:text-pi-text-disabled disabled:hover:bg-transparent'
-    );
+    protected readonly stackedBtnClasses = computed(() => 'pi-input-number-stacked-btn');
 
     protected readonly ariaInvalid = computed(() =>
         this.effectiveStatus() === 'error' ? 'true' : null

@@ -1,0 +1,76 @@
+@if (type() === 'line') {
+    <div
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="clampedPercent()"
+        class="pi-progress-line"
+    >
+        <div [class]="trackClasses()">
+            <div [class]="barClasses()" [style.width]="barWidth()">
+                @if (isInsideLabel()) {
+                    <span class="pi-progress-inside-label">
+                        {{ clampedPercent() }}%
+                    </span>
+                }
+            </div>
+        </div>
+
+        @if (showInfo() && !isInsideLabel()) {
+            @if (isSuccessStatus()) {
+                <pi-icon name="check" [size]="14" class="pi-progress-status-icon pi-progress-status-icon--success" />
+            } @else if (isErrorStatus()) {
+                <pi-icon name="x" [size]="14" class="pi-progress-status-icon pi-progress-status-icon--error" />
+            } @else {
+                <span [class]="outsideTextClasses()">{{ clampedPercent() }}%</span>
+            }
+        }
+    </div>
+} @else {
+    <div
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="clampedPercent()"
+        class="pi-progress-circle"
+        [style.width.px]="circleDiameter()"
+        [style.height.px]="circleDiameter()"
+    >
+        <svg [attr.viewBox]="circleViewBox()" class="pi-progress-circle-svg">
+            <circle
+                [attr.cx]="circleCenter()"
+                [attr.cy]="circleCenter()"
+                [attr.r]="circleRadius()"
+                [attr.stroke-width]="circleStrokeWidth()"
+                fill="none"
+                class="pi-progress-circle-track"
+            />
+            <circle
+                [attr.cx]="circleCenter()"
+                [attr.cy]="circleCenter()"
+                [attr.r]="circleRadius()"
+                [attr.stroke-width]="circleStrokeWidth()"
+                [attr.stroke-dasharray]="circleCircumference()"
+                [attr.stroke-dashoffset]="circleDashOffset()"
+                stroke="currentColor"
+                stroke-linecap="round"
+                fill="none"
+                [class]="circleStrokeClass()"
+            />
+        </svg>
+
+        @if (showInfo()) {
+            <div class="pi-progress-circle-info">
+                @if (isSuccessStatus() || isErrorStatus()) {
+                    <pi-icon
+                        [name]="statusIconName()"
+                        [size]="circleIconSize()"
+                        [class]="statusIconClass()"
+                    />
+                } @else {
+                    <span [class]="circleTextClasses()">{{ clampedPercent() }}%</span>
+                }
+            </div>
+        }
+    </div>
+}

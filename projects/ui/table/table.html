@@ -1,7 +1,7 @@
-<div class="overflow-hidden rounded-pi-lg border border-pi-border bg-pi-surface">
-    <div class="overflow-x-auto">
-        <table #tableRef class="min-w-full border-collapse text-left text-[13px]">
-            <thead class="border-b border-pi-border bg-pi-bg-subtle">
+<div class="pi-table-card">
+    <div class="pi-table-scroll">
+        <table #tableRef class="pi-table">
+            <thead class="pi-table-thead">
                 <tr>
                     @if (selectable()) {
                         <th #selectionHeaderCell [class]="selectionHeaderClasses()">
@@ -26,11 +26,11 @@
                             @if (m.isSortable) {
                                 <button
                                     type="button"
-                                    class="inline-flex cursor-pointer items-center gap-1.5 hover:text-pi-text"
+                                    class="pi-table-sort-btn"
                                     (click)="toggleSort(m.col)"
                                 >
                                     <span>{{ m.col.title }}</span>
-                                    <span class="inline-flex shrink-0 flex-col items-center justify-center leading-none" aria-hidden="true">
+                                    <span class="pi-table-sort-icons" aria-hidden="true">
                                         <pi-icon name="chevron-up" [size]="11" [class]="m.upIconClasses" />
                                         <pi-icon name="chevron-down" [size]="11" [class]="m.downIconClasses" />
                                     </span>
@@ -42,20 +42,20 @@
                     }
                 </tr>
             </thead>
-            <tbody class="divide-y divide-pi-border">
+            <tbody class="pi-table-tbody">
                 @if (loading()) {
                     @for (sk of skeletonRows(); track sk.key) {
                         <tr>
                             @if (selectable()) {
                                 <td
-                                    [class]="hasLeftFixed() ? 'sticky left-0 z-10 w-12 min-w-12 max-w-12 box-border bg-pi-surface px-3 py-3' : 'w-12 min-w-12 max-w-12 box-border px-3 py-3'"
+                                    [class]="hasLeftFixed() ? 'pi-table-selection-td pi-table-sticky-left-td pi-table-sticky-bg' : 'pi-table-selection-td'"
                                 >
-                                    <div class="pi-skeleton h-4 w-4 rounded-md"></div>
+                                    <div class="pi-skeleton pi-table-skeleton-box"></div>
                                 </td>
                             }
                             @for (cell of sk.cells; track cell.key) {
                                 <td
-                                    [class]="cell.meta.isFixed ? cell.meta.cellStickyClasses + ' bg-pi-surface' : cell.meta.cellStickyClasses"
+                                    [class]="cell.meta.isFixed ? cell.meta.cellStickyClasses + ' pi-table-sticky-bg' : cell.meta.cellStickyClasses"
                                     [style.width]="cell.meta.width"
                                     [style.min-width]="cell.meta.width"
                                     [style.left]="cell.meta.leftStyle"
@@ -69,8 +69,8 @@
                 } @else {
                     @for (row of pagedRows(); track row.key) {
                         <tr
-                            class="group"
-                            [class]="row.selected ? 'bg-pi-bg-selected/60' : 'hover:bg-pi-bg-subtle/60'"
+                            class="pi-table-row"
+                            [class.pi-table-row--selected]="row.selected"
                         >
                             @if (selectable()) {
                                 <td [class]="row.selectionCellClasses">
@@ -96,7 +96,7 @@
                         </tr>
                     } @empty {
                         <tr>
-                            <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="px-4 py-8 text-center">
+                            <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="pi-table-empty">
                                 <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
                             </td>
                         </tr>
@@ -107,9 +107,9 @@
     </div>
 
     @if (showPagination()) {
-        <div class="flex flex-col gap-2 border-t border-pi-border px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
-            <span class="shrink-0 text-xs text-pi-text-muted">Total {{ totalCount() }} items</span>
-            <div class="min-w-0 flex-1">
+        <div class="pi-table-footer">
+            <span class="pi-table-total">{{ totalPrefixText() }} {{ totalCount() }} {{ totalSuffixText() }}</span>
+            <div class="pi-table-pagination">
                 <pi-pagination
                     size="sm"
                     [(page)]="page"

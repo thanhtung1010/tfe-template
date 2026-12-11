@@ -1,0 +1,54 @@
+{
+    "SHELL": {
+        "TAGLINE": "Angular 22 · Signals · Tailwind CSS v4 · SSR",
+        "TOGGLE_NAV": "Bật/tắt thanh điều hướng",
+        "SWITCH_LANGUAGE": "Đổi ngôn ngữ"
+    },
+    "NAV": {
+        "OVERVIEW": "Tổng quan",
+        "CATEGORIES": {
+            "General": "Tổng quát",
+            "Layout": "Bố cục",
+            "Navigation": "Điều hướng",
+            "Data Entry": "Nhập liệu",
+            "Data Display": "Hiển thị dữ liệu",
+            "Feedback": "Phản hồi"
+        }
+    },
+    "STATUS": {
+        "READY": "Sẵn sàng",
+        "PLANNED": "Dự kiến"
+    },
+    "API_TABLE": {
+        "TITLE": "Tài liệu API",
+        "PROPERTY": "Thuộc tính",
+        "KIND": "Loại",
+        "TYPE": "Kiểu",
+        "DEFAULT": "Mặc định",
+        "DESCRIPTION": "Mô tả"
+    },
+    "DEMO_CARD": {
+        "TEMPLATE": "Mẫu HTML",
+        "TYPESCRIPT": "TypeScript",
+        "SHOW_CODE": "Hiện mã",
+        "HIDE_CODE": "Ẩn mã",
+        "COPY": "Sao chép",
+        "COPIED": "Đã sao chép"
+    },
+    "OVERVIEW": {
+        "BADGE": "Angular 22 · Signals · Tailwind CSS v4 · Hỗ trợ SSR",
+        "TITLE": "Thư viện giao diện Pi UI",
+        "SUBTITLE": "Thư viện giao diện Angular 22 nhẹ, hỗ trợ tree-shaking và zoneless, lấy cảm hứng từ API của ng-zorro-antd v22 và sử dụng trực tiếp design token của Tailwind CSS v4.",
+        "EXPLORE_BTN": "Khám phá thành phần",
+        "ICONS_BTN": "Cấu hình SVG Icons",
+        "ALERT_TITLE": "Các thành phần Tổng quát, Nhập liệu & Phản hồi đã sẵn sàng",
+        "ALERT_DESC": "Các entry point phụ như pi/icon, pi/button, pi/typography, pi/float-button, pi/input và pi/alert đã hoạt động với SSR hydration & chế độ tối.",
+        "STEP1_TITLE": "1. Cài đặt gói",
+        "STEP1_DESC": "Chỉ import những entry point bạn cần — tối ưu tree-shaking.",
+        "STEP2_TITLE": "2. Cấu hình Tailwind CSS v4",
+        "STEP2_DESC": "Import pi/styles một lần cho theme token, dark mode & @source.",
+        "STEP3_TITLE": "3. Cấu hình Sprite Sheets (Tuỳ chọn)",
+        "STEP3_DESC": "Đăng ký toàn cục một hoặc nhiều URL SVG sprite bằng providePiIcon(...).",
+        "ROADMAP_TITLE": "Lộ trình thành phần"
+    }
+}

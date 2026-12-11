@@ -1,0 +1,25 @@
+{
+    "name": "@pi/base",
+    "version": "0.0.1",
+    "description": "Core theme, overlay, layout, typography, icon, and button primitives for the @pi Angular UI library.",
+    "license": "MIT",
+    "sideEffects": [
+        "*.css"
+    ],
+    "peerDependencies": {
+        "@angular/common": ">=22.0.0",
+        "@angular/core": ">=22.0.0",
+        "rxjs": ">=7.8.0"
+    },
+    "dependencies": {
+        "tslib": "^2.3.0"
+    },
+    "exports": {
+        "./theme.css": {
+            "default": "./styles/theme.css"
+        },
+        "./base.css": {
+            "default": "./styles/base.css"
+        }
+    }
+}

@@ -1,0 +1,16 @@
+@if (inlineHtml(); as html) {
+    <span
+        class="pi-icon-inline"
+        [style.transform]="transformStyle()"
+        [innerHTML]="html"
+    ></span>
+} @else if (symbolHref(); as href) {
+    <svg
+        class="pi-icon-svg"
+        [style.transform]="transformStyle()"
+        [attr.viewBox]="resolvedViewBox()"
+        aria-hidden="true"
+    >
+        <use [attr.href]="href"></use>
+    </svg>
+}

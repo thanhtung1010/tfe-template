@@ -7,19 +7,19 @@ import {
 import { PI_ROW_ALIGN, PI_ROW_GUTTER, PI_ROW_JUSTIFY } from './grid.types';
 
 const ROW_ALIGN_CLASSES: Record<PI_ROW_ALIGN, string> = {
-    top: 'items-start',
-    middle: 'items-center',
-    bottom: 'items-end',
-    stretch: 'items-stretch',
+    top: 'pi-row--align-top',
+    middle: 'pi-row--align-middle',
+    bottom: 'pi-row--align-bottom',
+    stretch: 'pi-row--align-stretch',
 };
 
 const ROW_JUSTIFY_CLASSES: Record<PI_ROW_JUSTIFY, string> = {
-    start: 'justify-start',
-    center: 'justify-center',
-    end: 'justify-end',
-    between: 'justify-between',
-    around: 'justify-around',
-    evenly: 'justify-evenly',
+    start: 'pi-row--justify-start',
+    center: 'pi-row--justify-center',
+    end: 'pi-row--justify-end',
+    between: 'pi-row--justify-between',
+    around: 'pi-row--justify-around',
+    evenly: 'pi-row--justify-evenly',
 };
 
 @Component({
@@ -55,7 +55,7 @@ export class RowComponent {
 
     protected readonly hostClasses = computed(() =>
         [
-            'grid w-full [grid-template-columns:repeat(24,minmax(0,1fr))]',
+            'pi-row',
             ROW_ALIGN_CLASSES[this.align()],
             ROW_JUSTIFY_CLASSES[this.justify()],
         ].join(' ')

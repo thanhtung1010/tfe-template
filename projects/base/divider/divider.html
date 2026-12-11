@@ -1,0 +1,11 @@
+@if (isVertical()) {
+    <span [class]="verticalRuleClasses()"></span>
+} @else if (hasText()) {
+    <div class="pi-divider-with-text">
+        <span [class]="leadingLineClasses()"></span>
+        <span [class]="labelClasses()">{{ text() }}</span>
+        <span [class]="trailingLineClasses()"></span>
+    </div>
+} @else {
+    <div [class]="horizontalRuleClasses()"></div>
+}

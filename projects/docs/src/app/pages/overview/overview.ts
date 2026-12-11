@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AlertComponent } from 'pi/alert';
 import { ButtonComponent } from 'pi/button';
 import { IconComponent } from 'pi/icon';
@@ -7,7 +8,7 @@ import { DOCS_NAV_CATEGORIES } from '../../data/nav';
 
 @Component({
     selector: 'docs-overview-page',
-    imports: [RouterLink, AlertComponent, ButtonComponent, IconComponent],
+    imports: [RouterLink, TranslatePipe, AlertComponent, ButtonComponent, IconComponent],
     templateUrl: './overview.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })

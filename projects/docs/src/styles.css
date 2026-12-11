@@ -1,6 +1,76 @@
 @import "tailwindcss";
 @import "../../ui/styles/theme.css";
+@import "../../ui/styles/components.css";
 @source "../../ui";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+    --font-pi-sans: var(--pi-font-sans);
+    --font-pi-mono: var(--pi-font-mono);
+
+    --color-pi-primary: var(--pi-primary);
+    --color-pi-primary-hover: var(--pi-primary-hover);
+    --color-pi-primary-active: var(--pi-primary-active);
+    --color-pi-primary-subtle: var(--pi-primary-subtle);
+    --color-pi-primary-fg: var(--pi-primary-fg);
+
+    --color-pi-sweet: var(--pi-sweet);
+    --color-pi-sweet-hover: var(--pi-sweet-hover);
+    --color-pi-sweet-pressed: var(--pi-sweet-pressed);
+    --color-pi-sweet-border: var(--pi-sweet-border);
+    --color-pi-on-sweet: var(--pi-on-sweet);
+    --color-pi-highlight: var(--pi-highlight);
+
+    --color-pi-bg: var(--pi-bg);
+    --color-pi-bg-subtle: var(--pi-bg-subtle);
+    --color-pi-bg-muted: var(--pi-bg-muted);
+    --color-pi-bg-selected: var(--pi-bg-selected);
+    --color-pi-bg-pressed: var(--pi-bg-pressed);
+    --color-pi-bg-disabled: var(--pi-bg-disabled);
+    --color-pi-surface: var(--pi-surface);
+    --color-pi-surface-hover: var(--pi-surface-hover);
+
+    --color-pi-text: var(--pi-text);
+    --color-pi-text-secondary: var(--pi-text-secondary);
+    --color-pi-text-muted: var(--pi-text-muted);
+    --color-pi-text-disabled: var(--pi-text-disabled);
+
+    --color-pi-border: var(--pi-border);
+    --color-pi-border-strong: var(--pi-border-strong);
+    --color-pi-border-hover: var(--pi-border-hover);
+    --color-pi-border-subtle: var(--pi-border-subtle);
+
+    --color-pi-tooltip-bg: var(--pi-tooltip-bg);
+    --color-pi-tooltip-fg: var(--pi-tooltip-fg);
+
+    --color-pi-success: var(--pi-success);
+    --color-pi-success-text: var(--pi-success-text);
+    --color-pi-success-bg: var(--pi-success-bg);
+    --color-pi-success-border: var(--pi-success-border);
+
+    --color-pi-warning: var(--pi-warning);
+    --color-pi-warning-text: var(--pi-warning-text);
+    --color-pi-warning-bg: var(--pi-warning-bg);
+    --color-pi-warning-border: var(--pi-warning-border);
+
+    --color-pi-error: var(--pi-error);
+    --color-pi-error-hover: var(--pi-error-hover);
+    --color-pi-error-active: var(--pi-error-active);
+    --color-pi-error-text: var(--pi-error-text);
+    --color-pi-error-bg: var(--pi-error-bg);
+    --color-pi-error-border: var(--pi-error-border);
+
+    --color-pi-info: var(--pi-info);
+    --color-pi-info-text: var(--pi-info-text);
+    --color-pi-info-bg: var(--pi-info-bg);
+    --color-pi-info-border: var(--pi-info-border);
+
+    --radius-pi-sm: var(--pi-radius-sm);
+    --radius-pi-md: var(--pi-radius-md);
+    --radius-pi-lg: var(--pi-radius-lg);
+    --radius-pi-xl: var(--pi-radius-xl);
+}
 
 @layer base {
     html {

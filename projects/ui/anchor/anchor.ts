@@ -28,7 +28,7 @@ import {
     templateUrl: './anchor.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'block',
+        class: 'pi-anchor-host',
     },
 })
 export class PiAnchor {
@@ -42,6 +42,7 @@ export class PiAnchor {
     readonly direction = input<PI_ANCHOR_DIRECTION>('vertical');
     readonly variant = input<PI_ANCHOR_VARIANT>('line');
     readonly animated = input(true, { transform: booleanAttribute });
+    readonly ariaLabel = input<string>('Anchor navigation');
 
     readonly itemClick = output<IPiAnchorItem>();
 
@@ -64,18 +65,12 @@ export class PiAnchor {
     );
 
     protected readonly railClasses = computed(() =>
-        this.variant() === 'dot'
-            ? 'pointer-events-none absolute top-0 bottom-0 left-[2px] w-0.5 rounded-full bg-pi-border'
-            : 'pointer-events-none absolute top-0 bottom-0 left-0 w-0.5 rounded-full bg-pi-border'
+        this.variant() === 'dot' ? 'pi-anchor-rail pi-anchor-rail--dot' : 'pi-anchor-rail'
     );
 
     protected readonly navClasses = computed(() => {
-        if (this.isHorizontal()) {
-            return this.variant() === 'pill'
-                ? 'relative inline-flex max-w-full items-center gap-1 overflow-x-auto'
-                : 'relative flex w-full items-center gap-5 overflow-x-auto border-b border-pi-border pb-2';
-        }
-        return 'relative flex flex-col';
+        const classes = ['pi-anchor', `pi-anchor--${this.direction()}`, `pi-anchor--${this.variant()}`];
+        return classes.join(' ');
     });
 
     protected readonly resolvedActiveKey = computed(() => {
@@ -93,22 +88,19 @@ export class PiAnchor {
         const walk = (list: readonly IPiAnchorItem[], depth: number): void => {
             for (const item of list) {
                 const isActive = item.key === active;
-                let itemClasses = 'relative z-10 flex items-center bg-transparent transition-colors duration-150 ';
-                if (horizontal) {
-                    itemClasses +=
-                        variant === 'pill'
-                            ? 'h-8 shrink-0 rounded-md px-3'
-                            : 'h-8 shrink-0';
-                } else if (variant === 'pill') {
-                    itemClasses += depth > 0 ? 'h-8 rounded-md pl-6 pr-3' : 'h-8 rounded-md px-3';
-                } else {
-                    itemClasses += depth > 0 ? 'h-8 pl-6' : 'h-8 pl-3.5';
-                }
+                const itemClasses = [
+                    'pi-anchor-item',
+                    depth > 0 ? 'pi-anchor-item--nested' : '',
+                ]
+                    .filter(Boolean)
+                    .join(' ');
 
-                const textSize = !horizontal && depth > 0 ? 'text-xs' : 'text-[13px]';
-                const linkClasses = isActive
-                    ? `font-semibold text-pi-primary ${textSize}`
-                    : `font-medium text-pi-text-secondary hover:text-pi-text ${textSize}`;
+                const linkClasses = [
+                    'pi-anchor-link',
+                    isActive ? 'pi-anchor-link--active' : '',
+                ]
+                    .filter(Boolean)
+                    .join(' ');
 
                 result.push({
                     key: item.key,
@@ -138,27 +130,16 @@ export class PiAnchor {
 
     protected readonly indicatorClasses = computed(() => {
         const rect = this.indicatorRect();
-        if (!rect.ready) return 'hidden';
+        if (!rect.ready) return 'pi-anchor-indicator--hidden';
 
-        const trans =
+        const classes = [
+            'pi-anchor-indicator',
+            `pi-anchor-indicator--${this.variant()}`,
             this.animated() && this._indicatorTransitionEnabled()
-                ? 'transition-[transform,width,height] duration-220 ease-out motion-reduce:transition-none'
-                : 'transition-none';
-
-        const variant = this.variant();
-        const horizontal = this.isHorizontal();
-
-        if (variant === 'pill') {
-            return `pointer-events-none absolute top-0 left-0 rounded-md bg-pi-primary/15 ${trans}`;
-        }
-        if (variant === 'dot') {
-            return horizontal
-                ? `pointer-events-none absolute bottom-0.5 left-0 h-1.5 w-1.5 rounded-full bg-pi-primary ${trans}`
-                : `pointer-events-none absolute top-0 left-0 h-1.5 w-1.5 rounded-full bg-pi-primary ${trans}`;
-        }
-        return horizontal
-            ? `pointer-events-none absolute bottom-0 left-0 h-0.5 rounded-full bg-pi-primary ${trans}`
-            : `pointer-events-none absolute top-0 left-0 w-0.5 rounded-full bg-pi-primary ${trans}`;
+                ? 'pi-anchor-indicator--animated'
+                : '',
+        ];
+        return classes.filter(Boolean).join(' ');
     });
 
     protected readonly indicatorTransform = computed(() => {

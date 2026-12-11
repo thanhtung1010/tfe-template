@@ -1,0 +1,88 @@
+@if (open()) {
+    <div
+        [class]="backdropClasses()"
+        animate.enter="pi-backdrop-enter"
+        animate.leave="pi-backdrop-leave"
+    >
+        <div
+            #panelRef
+            role="dialog"
+            aria-modal="true"
+            [attr.aria-label]="title() || defaultAriaLabel()"
+            class="pi-modal"
+            animate.enter="pi-modal-zoom-enter"
+            animate.leave="pi-modal-zoom-leave"
+            [style.max-width]="width()"
+            [style.transform-origin]="transformOrigin()"
+        >
+            <div class="pi-modal-header">
+                @if (headerTemplate()) {
+                    <div class="pi-modal-header-slot">
+                        <ng-container [ngTemplateOutlet]="headerTemplate()!" />
+                    </div>
+                } @else if (hasCustomHeader()) {
+                    <div class="pi-modal-header-slot">
+                        <ng-content select="[piModalHeader]" />
+                    </div>
+                } @else {
+                    <div class="pi-modal-title-group">
+                        @if (danger()) {
+                            <pi-icon name="circle-alert" [size]="18" class="pi-modal-danger-icon" />
+                        }
+                        <h2 class="pi-modal-title">{{ title() }}</h2>
+                    </div>
+                    @if (closable()) {
+                        <button
+                            pi-button
+                            variant="text"
+                            size="sm"
+                            icon="x"
+                            type="button"
+                            [attr.aria-label]="closeAriaLabel()"
+                            class="pi-modal-close"
+                            (click)="close()"
+                        ></button>
+                    }
+                }
+            </div>
+
+            <div class="pi-modal-body">
+                @if (contentTemplate()) {
+                    <ng-container [ngTemplateOutlet]="contentTemplate()!" />
+                } @else {
+                    <ng-content />
+                }
+            </div>
+
+            @if (showFooter()) {
+                <div class="pi-modal-footer">
+                    @if (footerTemplate()) {
+                        <div class="pi-modal-footer-slot">
+                            <ng-container [ngTemplateOutlet]="footerTemplate()!" />
+                        </div>
+                    } @else if (hasCustomFooter()) {
+                        <span class="pi-modal-hint">{{ hint() }}</span>
+                        <ng-content select="[piModalFooter]" />
+                    } @else {
+                        <span class="pi-modal-hint">{{ hint() }}</span>
+                        <div class="pi-modal-actions">
+                            <button pi-button variant="default" size="md" type="button" (click)="close()">
+                                {{ cancelText() }}
+                            </button>
+                            <button
+                                pi-button
+                                variant="primary"
+                                [danger]="danger()"
+                                size="md"
+                                type="button"
+                                (click)="onConfirm()"
+                            >
+                                {{ confirmText() }}
+                            </button>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+}

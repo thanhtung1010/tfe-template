@@ -32,7 +32,7 @@ import {
         },
     ],
     host: {
-        class: 'block w-full',
+        class: 'pi-steps-host',
     },
 })
 export class StepsComponent implements IStepsContext {
@@ -73,9 +73,7 @@ export class StepsComponent implements IStepsContext {
     protected readonly isHorizontal = computed(() => this.direction() === 'horizontal');
 
     protected readonly containerClasses = computed(() =>
-        this.direction() === 'vertical'
-            ? 'flex w-full flex-col'
-            : 'flex w-full items-center'
+        this.direction() === 'vertical' ? 'pi-steps pi-steps--vertical' : 'pi-steps'
     );
 
     indexOf(step: unknown): number {

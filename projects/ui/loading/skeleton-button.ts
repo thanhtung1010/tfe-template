@@ -7,18 +7,6 @@ import {
 } from '@angular/core';
 import { PI_LOADING_SIZE } from './loading.types';
 
-const BUTTON_HEIGHTS: Record<PI_LOADING_SIZE, string> = {
-    sm: 'h-8',
-    md: 'h-9',
-    lg: 'h-10',
-};
-
-const BUTTON_WIDTHS: Record<PI_LOADING_SIZE, string> = {
-    sm: 'w-20',
-    md: 'w-24',
-    lg: 'w-28',
-};
-
 @Component({
     selector: 'pi-skeleton-button',
     template: `<span [class]="classes()" aria-hidden="true"></span>`,
@@ -33,12 +21,12 @@ export class PiSkeletonButton {
     readonly active = input(true, { transform: booleanAttribute });
 
     protected readonly hostClasses = computed(() =>
-        this.block() ? 'block w-full' : 'inline-block'
+        this.block() ? 'pi-skeleton-inline pi-skeleton-inline--block' : 'pi-skeleton-inline'
     );
 
     protected readonly classes = computed(() => {
-        const width = this.block() ? 'w-full' : BUTTON_WIDTHS[this.size()];
+        const width = this.block() ? 'pi-skeleton-btn--block' : '';
         const surface = this.active() ? 'pi-skeleton' : 'pi-skeleton-static';
-        return `block rounded-pi-md ${BUTTON_HEIGHTS[this.size()]} ${width} ${surface}`;
+        return `pi-skeleton-btn pi-skeleton-btn--${this.size()} ${width} ${surface}`.trim();
     });
 }

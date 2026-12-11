@@ -27,10 +27,9 @@ stack:
     apis: inject() DI; input()/output()/model(); viewChild()/contentChild()
     control_flow: "@if, @for, @switch (no *ngIf/*ngFor)"
     templates: separate .ts & .html; ZERO function or getter calls in HTML (use computed)
-  tailwind_v4:
-    config: CSS-first @theme in global styles
-    usage: utility-first; avoid custom CSS unless reusable @apply
-    variants: dark: mode; mobile-first (sm:, md:, lg:)
+  styling:
+    ui_library: pure native nested CSS (.pi-<component> prefix + var(--pi-*) tokens) in projects/ui/styles/categories/<category>.css (imported via projects/ui/styles/components.css); zero Tailwind dependency
+    docs_tailwind_v4: CSS-first @theme inline in projects/docs/src/styles.css; utility-first; dark: via [data-theme="dark"]; mobile-first (sm:, md:, lg:)
     hosts: block-level custom hosts must use display: block
   typescript:
     strict: true (no implicit any)

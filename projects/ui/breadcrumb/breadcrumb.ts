@@ -24,7 +24,7 @@ interface IRenderedBreadcrumbEntry {
     templateUrl: './breadcrumb.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'block',
+        class: 'pi-breadcrumb-host',
     },
 })
 export class BreadcrumbComponent {
@@ -33,6 +33,7 @@ export class BreadcrumbComponent {
     readonly separator = input<PI_BREADCRUMB_SEPARATOR>('/');
     readonly maxItems = input<number | undefined>(undefined);
     readonly ariaLabel = input<string>('Breadcrumb');
+    readonly expandAriaLabel = input<string>('Show collapsed breadcrumb items');
 
     readonly itemClick = output<IBreadcrumbItem>();
 

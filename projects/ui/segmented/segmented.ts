@@ -18,12 +18,6 @@ import {
 import { IconComponent } from 'pi/icon';
 import { IPiSegmentedOption, PI_SEGMENTED_SIZE } from './segmented.types';
 
-const TRACK_SIZE_CLASSES: Record<PI_SEGMENTED_SIZE, string> = {
-    sm: 'h-8 p-0.5 text-xs',
-    md: 'h-9 p-1 text-[13px]',
-    lg: 'h-10 p-1 text-sm',
-};
-
 const ICON_SIZES: Record<PI_SEGMENTED_SIZE, number> = {
     sm: 14,
     md: 15,
@@ -68,26 +62,23 @@ export class PiSegmented {
     private readonly _indicatorTransitionEnabled = signal(false);
 
     protected readonly hostClasses = computed(() =>
-        this.block() ? 'block w-full' : 'inline-block'
+        this.block() ? 'pi-segmented-host pi-segmented-host--block' : 'pi-segmented-host'
     );
 
     protected readonly iconSize = computed(() => ICON_SIZES[this.size()]);
 
     protected readonly trackClasses = computed(() => {
-        const sizeCls = TRACK_SIZE_CLASSES[this.size()];
-        const widthCls = this.block() ? 'flex w-full' : 'inline-flex';
-        return `relative ${widthCls} items-center gap-1 rounded-pi-lg border border-pi-border bg-pi-bg-subtle ${sizeCls}`;
+        const classes = ['pi-segmented', `pi-segmented--${this.size()}`];
+        if (this.block()) classes.push('pi-segmented--block');
+        if (this.animated()) classes.push('pi-segmented--animated');
+        return classes.join(' ');
     });
 
-    protected readonly indicatorClasses = computed(() => {
-        const base =
-            'pointer-events-none absolute top-0 left-0 z-0 rounded-pi-sm border border-pi-border bg-pi-surface shadow-xs';
-        const transition =
-            this.animated() && this._indicatorTransitionEnabled()
-                ? 'transition-[transform,width,height] duration-200 ease-out motion-reduce:transition-none'
-                : 'transition-none';
-        return `${base} ${transition}`;
-    });
+    protected readonly indicatorClasses = computed(() =>
+        this.animated() && this._indicatorTransitionEnabled()
+            ? 'pi-segmented-indicator pi-segmented-indicator--animated'
+            : 'pi-segmented-indicator'
+    );
 
     protected readonly indicatorTransform = computed(() => {
         const rect = this.indicatorRect();
@@ -109,32 +100,23 @@ export class PiSegmented {
     protected readonly renderedOptions = computed(() => {
         const active = this.resolvedValue();
         const groupDisabled = this.disabled();
-        const isBlock = this.block();
-        const colorTransition = this.animated()
-            ? 'transition-colors duration-150 motion-reduce:transition-none'
-            : 'transition-none';
 
         return this.options().map((opt) => {
             const isDisabled = groupDisabled || Boolean(opt.disabled);
             const selected = opt.value === active;
-            const padCls = opt.label ? 'px-3' : 'px-2.5';
-
-            let cls = `relative z-10 inline-flex h-full items-center justify-center gap-1.5 rounded-pi-sm bg-transparent font-medium ${colorTransition} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pi-primary/30 ${padCls} `;
-            if (isBlock) cls += 'flex-1 ';
-
+            const classes = ['pi-segmented-option'];
+            if (!opt.label) classes.push('pi-segmented-option--icon-only');
             if (isDisabled) {
-                cls += 'cursor-not-allowed text-pi-text-disabled ';
+                classes.push('pi-segmented-option--disabled');
             } else if (selected) {
-                cls += 'text-pi-text font-semibold ';
-            } else {
-                cls += 'text-pi-text-secondary hover:text-pi-text cursor-pointer ';
+                classes.push('pi-segmented-option--selected');
             }
 
             return {
                 ...opt,
                 isDisabled,
                 selected,
-                classes: cls,
+                classes: classes.join(' '),
             };
         });
     });

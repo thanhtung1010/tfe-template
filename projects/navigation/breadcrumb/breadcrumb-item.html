@@ -1,0 +1,36 @@
+@if (hasRouterLink()) {
+    <a [routerLink]="routerLink()" [class]="itemClasses()" (click)="onClick($event)">
+        @if (icon(); as iconName) {
+            <pi-icon [name]="iconName" [size]="14" [class]="iconClasses()" />
+        }
+        @if (label(); as text) {
+            <span>{{ text }}</span>
+        }
+        <ng-content />
+    </a>
+} @else if (hasHref()) {
+    <a [href]="href()" [class]="itemClasses()" (click)="onClick($event)">
+        @if (icon(); as iconName) {
+            <pi-icon [name]="iconName" [size]="14" [class]="iconClasses()" />
+        }
+        @if (label(); as text) {
+            <span>{{ text }}</span>
+        }
+        <ng-content />
+    </a>
+} @else {
+    <span
+        [class]="itemClasses()"
+        [attr.aria-current]="active() ? 'page' : null"
+        [attr.aria-disabled]="disabled() ? 'true' : null"
+        (click)="onClick($event)"
+    >
+        @if (icon(); as iconName) {
+            <pi-icon [name]="iconName" [size]="14" [class]="iconClasses()" />
+        }
+        @if (label(); as text) {
+            <span>{{ text }}</span>
+        }
+        <ng-content />
+    </span>
+}

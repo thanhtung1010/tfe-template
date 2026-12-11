@@ -1,0 +1,8 @@
+<div class="pi-avatar-group">
+    <ng-content />
+    @if (resolvedOverflow() > 0) {
+        <span [class]="overflowClasses()" [attr.aria-label]="resolvedOverflow() + ' more'">
+            +{{ resolvedOverflow() }}
+        </span>
+    }
+</div>

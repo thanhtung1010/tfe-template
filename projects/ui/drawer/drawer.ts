@@ -30,7 +30,7 @@ export class PiDrawerFooterDirective {}
     templateUrl: './drawer.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'contents',
+        class: 'pi-drawer-host',
     },
 })
 export class PiDrawer {
@@ -38,6 +38,8 @@ export class PiDrawer {
 
     readonly open = model<boolean>(false);
     readonly title = input<string>('');
+    readonly defaultAriaLabel = input<string>('Drawer');
+    readonly closeAriaLabel = input<string>('Close drawer');
     readonly placement = input<'left' | 'right'>('right');
     readonly width = input<string>('400px');
     readonly closable = input(true, { transform: booleanAttribute });
@@ -59,14 +61,13 @@ export class PiDrawer {
 
     protected readonly backdropClasses = computed(() =>
         this.placement() === 'left'
-            ? 'fixed inset-0 z-50 flex justify-start bg-black/50 backdrop-blur-[1px]'
-            : 'fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-[1px]'
+            ? 'pi-drawer-backdrop pi-drawer-backdrop--left'
+            : 'pi-drawer-backdrop pi-drawer-backdrop--right'
     );
 
-    protected readonly panelClasses = computed(() => {
-        const borderSide = this.placement() === 'left' ? 'border-r' : 'border-l';
-        return `flex h-full w-full flex-col bg-pi-surface ${borderSide} border-pi-border-strong shadow-2xl`;
-    });
+    protected readonly panelClasses = computed(() =>
+        this.placement() === 'left' ? 'pi-drawer pi-drawer--left' : 'pi-drawer pi-drawer--right'
+    );
 
     protected readonly panelEnterClass = computed(() =>
         this.placement() === 'left' ? 'pi-drawer-left-enter' : 'pi-drawer-right-enter'

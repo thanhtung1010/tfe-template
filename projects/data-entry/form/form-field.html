@@ -1,0 +1,40 @@
+<div [class]="containerClasses()">
+    @if (hasLabel()) {
+        <label
+            [attr.for]="forId() || null"
+            [class]="labelClasses()"
+            [style.width]="isHorizontal() ? labelWidth() : null"
+        >
+            @if (label()) {
+                <span>{{ label() }}</span>
+            } @else {
+                <ng-content select="[piLabel]" />
+            }
+            @if (isRequired()) {
+                <span aria-hidden="true" class="pi-form-field-required">*</span>
+            }
+        </label>
+    }
+
+    <div class="pi-form-field-control">
+        <ng-content />
+
+        <div class="pi-form-field-feedback">
+            @if (resolvedError(); as errMsg) {
+                <p role="alert" animate.enter="pi-form-field-error-enter" class="pi-form-field-error">
+                    {{ errMsg }}
+                </p>
+            } @else if (hasCustomError()) {
+                <div role="alert" animate.enter="pi-form-field-error-enter" class="pi-form-field-error">
+                    <ng-content select="[piError]" />
+                </div>
+            } @else if (hint()) {
+                <p class="pi-form-field-hint">{{ hint() }}</p>
+            } @else if (hasCustomHint()) {
+                <div class="pi-form-field-hint">
+                    <ng-content select="[piHint]" />
+                </div>
+            }
+        </div>
+    </div>
+</div>

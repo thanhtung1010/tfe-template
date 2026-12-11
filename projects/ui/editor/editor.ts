@@ -69,7 +69,7 @@ const DEFAULT_TOOLBAR_STATE: IToolbarState = {
         },
     ],
     host: {
-        class: 'block w-full',
+        class: 'pi-editor-host',
     },
 })
 export class PiEditorComponent implements ControlValueAccessor {
@@ -92,7 +92,21 @@ export class PiEditorComponent implements ControlValueAccessor {
     readonly status = input<PI_EDITOR_STATUS>('default');
     readonly ariaLabel = input<string>('Rich text editor');
 
-    protected readonly sizeOptions = TEXT_SIZE_OPTIONS;
+    readonly sizeOptions = input<readonly IPiEditorTextSizeOption[]>(TEXT_SIZE_OPTIONS);
+    readonly toolbarAriaLabel = input<string>('Text formatting');
+    readonly boldLabel = input<string>('Bold');
+    readonly italicLabel = input<string>('Italic');
+    readonly underlineLabel = input<string>('Underline');
+    readonly strikeLabel = input<string>('Strikethrough');
+    readonly bulletListLabel = input<string>('Bullet list');
+    readonly orderedListLabel = input<string>('Numbered list');
+    readonly blockquoteLabel = input<string>('Blockquote');
+    readonly clearFormattingLabel = input<string>('Clear formatting');
+    readonly undoLabel = input<string>('Undo');
+    readonly redoLabel = input<string>('Redo');
+    readonly textSizeAriaLabel = input<string>('Text size');
+    readonly defaultSizeLabel = input<string>('Normal');
+
     protected readonly sizeDropdownOpen = signal(false);
     protected readonly sizeCoords = signal({
         top: -9999,
@@ -121,25 +135,20 @@ export class PiEditorComponent implements ControlValueAccessor {
 
     protected readonly currentSizeLabel = computed(() => {
         const key = this._toolbarState().sizeKey;
-        return TEXT_SIZE_OPTIONS.find((opt) => opt.key === key)?.label ?? 'Normal';
+        return this.sizeOptions().find((opt) => opt.key === key)?.label ?? this.defaultSizeLabel();
     });
 
     protected readonly currentSizeKey = computed(() => this._toolbarState().sizeKey);
 
     protected readonly wrapperClasses = computed(() => {
-        const base =
-            'flex w-full flex-col overflow-hidden rounded-pi-md border transition-all duration-150';
+        const classes = ['pi-editor'];
         if (this.isDisabled()) {
-            return `${base} cursor-not-allowed border-pi-border bg-pi-bg-disabled text-pi-text-disabled`;
+            classes.push('pi-editor--disabled');
+        } else {
+            if (this.effectiveStatus() === 'error') classes.push('pi-editor--error');
+            if (this._focused()) classes.push('pi-editor--focused');
         }
-        if (this.effectiveStatus() === 'error') {
-            return this._focused()
-                ? `${base} border-pi-error bg-pi-surface ring-2 ring-pi-error/20`
-                : `${base} border-pi-error bg-pi-surface hover:border-pi-error-hover`;
-        }
-        return this._focused()
-            ? `${base} border-pi-primary bg-pi-surface ring-2 ring-pi-primary/20`
-            : `${base} border-pi-border-strong bg-pi-surface hover:border-pi-border-hover`;
+        return classes.join(' ');
     });
 
     protected readonly boldBtnClasses = computed(() => this._toolBtnClasses(this._toolbarState().bold));
@@ -160,14 +169,13 @@ export class PiEditorComponent implements ControlValueAccessor {
     protected readonly utilBtnClasses = computed(() => this._toolBtnClasses(false));
 
     protected readonly sizeTriggerClasses = computed(() => {
-        const base =
-            'inline-flex h-7 items-center justify-between gap-1.5 rounded-pi-sm border px-2 text-xs font-medium transition-colors';
+        const classes = ['pi-editor-size-trigger'];
         if (!this.isEditable()) {
-            return `${base} cursor-not-allowed border-pi-border bg-pi-bg-disabled text-pi-text-disabled`;
+            classes.push('pi-editor-size-trigger--disabled');
+        } else if (this.sizeDropdownOpen()) {
+            classes.push('pi-editor-size-trigger--open');
         }
-        return this.sizeDropdownOpen()
-            ? `${base} cursor-pointer border-pi-primary bg-pi-sweet text-pi-on-sweet`
-            : `${base} cursor-pointer border-pi-border bg-pi-surface text-pi-text hover:bg-pi-surface-hover`;
+        return classes.join(' ');
     });
 
     constructor() {
@@ -226,14 +234,12 @@ export class PiEditorComponent implements ControlValueAccessor {
     }
 
     private _toolBtnClasses(active: boolean): string {
-        const base =
-            'inline-flex h-7 w-7 items-center justify-center rounded-pi-sm transition-colors';
         if (!this.isEditable()) {
-            return `${base} cursor-not-allowed text-pi-text-disabled`;
+            return 'pi-editor-tool-btn pi-editor-tool-btn--disabled';
         }
         return active
-            ? `${base} cursor-pointer bg-pi-bg-selected text-pi-primary`
-            : `${base} cursor-pointer text-pi-text-secondary hover:bg-pi-surface-hover hover:text-pi-text`;
+            ? 'pi-editor-tool-btn pi-editor-tool-btn--active'
+            : 'pi-editor-tool-btn';
     }
 
     protected preventToolbarMouseDown(event: MouseEvent): void {

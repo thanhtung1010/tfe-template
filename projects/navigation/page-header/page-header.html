@@ -1,0 +1,38 @@
+<div [class]="containerClasses()">
+    <div class="pi-page-header-breadcrumb"><ng-content select="[piPageHeaderBreadcrumb]" /></div>
+
+    <div class="pi-page-header-main">
+        <div class="pi-page-header-leading">
+            @if (showBack()) {
+                <button
+                    pi-button
+                    variant="default"
+                    size="md"
+                    icon="arrow-left"
+                    type="button"
+                    [attr.aria-label]="backAriaLabel()"
+                    (click)="onBackClick()"
+                ></button>
+            }
+
+            <div class="pi-page-header-heading">
+                <div class="pi-page-header-title-row">
+                    @if (title(); as heading) {
+                        <h2 class="pi-page-header-title">
+                            {{ heading }}
+                        </h2>
+                    }
+                    <div class="pi-page-header-tags"><ng-content select="[piPageHeaderTags]" /></div>
+                </div>
+
+                @if (subTitle(); as sub) {
+                    <p class="pi-page-header-subtitle">{{ sub }}</p>
+                }
+            </div>
+        </div>
+
+        <div class="pi-page-header-extra"><ng-content select="[piPageHeaderExtra]" /></div>
+    </div>
+
+    <div class="pi-page-header-footer"><ng-content /></div>
+</div>

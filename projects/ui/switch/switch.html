@@ -12,7 +12,7 @@
         (blur)="onBlur()"
     >
         @if (hasInnerLabels()) {
-            <span class="inline-grid w-full items-center" aria-hidden="true">
+            <span class="pi-switch-inner" aria-hidden="true">
                 <span [class]="checkedLabelClasses()">{{ checkedLabel() ?? '' }}</span>
                 <span [class]="uncheckedLabelClasses()">{{ uncheckedLabel() ?? '' }}</span>
             </span>
@@ -27,7 +27,7 @@
             @if (loading()) {
                 <svg [class]="spinnerClasses()" viewBox="0 0 24 24" fill="none">
                     <circle
-                        class="opacity-25"
+                        class="pi-switch-spinner-track"
                         cx="12"
                         cy="12"
                         r="10"
@@ -35,7 +35,7 @@
                         stroke-width="3"
                     />
                     <path
-                        class="opacity-75"
+                        class="pi-switch-spinner-arc"
                         fill="currentColor"
                         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
                     />
@@ -46,8 +46,8 @@
         </span>
     </button>
 
-    <span class="flex flex-col gap-0.5 empty:hidden">
-        <span [class]="labelClasses()" class="empty:hidden">
+    <span class="pi-switch-text">
+        <span [class]="labelClasses()">
             <ng-content />
         </span>
         @if (description(); as desc) {

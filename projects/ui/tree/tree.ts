@@ -43,7 +43,7 @@ function collectDescendantKeys(node: IPiTreeNode): string[] {
     templateUrl: './tree.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'block w-full',
+        class: 'pi-tree-host',
     },
 })
 export class PiTree {
@@ -54,11 +54,13 @@ export class PiTree {
     readonly expandedKeys = model<readonly string[]>([]);
     readonly checkedKeys = model<readonly string[]>([]);
     readonly selectedKey = model<string>('');
+    readonly expandAriaLabel = input<string>('Toggle expand');
+    readonly checkAriaLabel = input<string>('Toggle check');
 
     protected readonly subtreeGridClasses = computed(() =>
         this.animated()
-            ? 'grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none'
-            : 'grid transition-none'
+            ? 'pi-tree-subtree pi-tree-subtree--animated'
+            : 'pi-tree-subtree'
     );
 
     protected readonly renderedTree = computed<readonly IPiRenderedTreeNode[]>(() => {
@@ -67,9 +69,6 @@ export class PiTree {
         const selected = this.selectedKey();
         const isSelectable = this.selectable();
         const isAnimated = this.animated();
-        const chevronTransition = isAnimated
-            ? 'transition-transform duration-200 ease-out motion-reduce:transition-none'
-            : 'transition-none';
 
         const mapNodes = (list: readonly IPiTreeNode[], depth: number): readonly IPiRenderedTreeNode[] =>
             list.map((node) => {
@@ -96,7 +95,13 @@ export class PiTree {
                     isIndeterminate,
                     isSelected: isSelectable && node.key === selected,
                     indentPx: depth * 20,
-                    chevronClasses: `${chevronTransition} ${isExpanded ? 'rotate-90' : 'rotate-0'}`,
+                    chevronClasses: [
+                        'pi-tree-chevron',
+                        isAnimated ? 'pi-tree-chevron--animated' : '',
+                        isExpanded ? 'pi-tree-chevron--expanded' : '',
+                    ]
+                        .filter(Boolean)
+                        .join(' '),
                     children: hasChildren && node.children ? mapNodes(node.children, depth + 1) : [],
                 };
             });

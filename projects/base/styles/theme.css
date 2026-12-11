@@ -1,0 +1,1151 @@
+:root {
+    color-scheme: light dark;
+
+    /* =========================================================
+       ROW 1 — PRIMITIVE PALETTES (design/system.pen -> Colors)
+       ========================================================= */
+    /* Primary (Vibrant Purple) */
+    --pi-purple-900: var(--purple-900, #240a4d);
+    --pi-purple-800: var(--purple-800, #361073);
+    --pi-purple-700: var(--purple-700, #471699);
+    --pi-purple-600: var(--purple-600, #571bb3);
+    --pi-purple-500: var(--purple-500, #6622cc);
+    --pi-purple-400: var(--purple-400, #8547e0);
+    --pi-purple-300: var(--purple-300, #a475eb);
+    --pi-purple-200: var(--purple-200, #c5a6f4);
+    --pi-purple-100: var(--purple-100, #e3d4fa);
+    --pi-purple-50: var(--purple-50, #f4eefd);
+
+    /* Green - Accent */
+    --pi-green-900: var(--green-900, #064e3b);
+    --pi-green-800: var(--green-800, #065f46);
+    --pi-green-700: var(--green-700, #047857);
+    --pi-green-600: var(--green-600, #059669);
+    --pi-green-500: var(--green-500, #10b981);
+    --pi-green-400: var(--green-400, #34d399);
+    --pi-green-300: var(--green-300, #6ee7b7);
+    --pi-green-200: var(--green-200, #a7f3d0);
+    --pi-green-100: var(--green-100, #d1fae5);
+    --pi-green-50: var(--green-50, #ecfdf5);
+
+    /* Red - Warning / Destructive */
+    --pi-red-900: var(--red-900, #7f1d1d);
+    --pi-red-800: var(--red-800, #991b1b);
+    --pi-red-700: var(--red-700, #b91c1c);
+    --pi-red-600: var(--red-600, #dc2626);
+    --pi-red-500: var(--red-500, #ef4444);
+    --pi-red-400: var(--red-400, #f87171);
+    --pi-red-300: var(--red-300, #fca5a5);
+    --pi-red-200: var(--red-200, #fecaca);
+    --pi-red-100: var(--red-100, #fee2e2);
+    --pi-red-50: var(--red-50, #fef2f2);
+
+    /* Secondary (Neutral) */
+    --pi-neutral-900: var(--neutral-900, #131a22);
+    --pi-neutral-800: var(--neutral-800, #1f2937);
+    --pi-neutral-700: var(--neutral-700, #374151);
+    --pi-neutral-600: var(--neutral-600, #4b5563);
+    --pi-neutral-500: var(--neutral-500, #6b7280);
+    --pi-neutral-400: var(--neutral-400, #9ca3af);
+    --pi-neutral-300: var(--neutral-300, #d1d5db);
+    --pi-neutral-200: var(--neutral-200, #e5e7eb);
+    --pi-neutral-100: var(--neutral-100, #f3f4f6);
+    --pi-neutral-50: var(--neutral-50, #f8f9fa);
+
+    /* Blue */
+    --pi-blue-900: var(--blue-900, #1e3a8a);
+    --pi-blue-800: var(--blue-800, #1e40af);
+    --pi-blue-700: var(--blue-700, #1d4ed8);
+    --pi-blue-600: var(--blue-600, #2563eb);
+    --pi-blue-500: var(--blue-500, #3b82f6);
+    --pi-blue-400: var(--blue-400, #60a5fa);
+    --pi-blue-300: var(--blue-300, #93c5fd);
+    --pi-blue-200: var(--blue-200, #bfdbfe);
+    --pi-blue-100: var(--blue-100, #dbeafe);
+    --pi-blue-50: var(--blue-50, #eff6ff);
+
+    /* Teal */
+    --pi-teal-900: var(--teal-900, #134e4a);
+    --pi-teal-800: var(--teal-800, #115e59);
+    --pi-teal-700: var(--teal-700, #0f766e);
+    --pi-teal-600: var(--teal-600, #0d9488);
+    --pi-teal-500: var(--teal-500, #14b8a6);
+    --pi-teal-400: var(--teal-400, #2dd4bf);
+    --pi-teal-300: var(--teal-300, #5eead4);
+    --pi-teal-200: var(--teal-200, #99f6e4);
+    --pi-teal-100: var(--teal-100, #ccfbf1);
+    --pi-teal-50: var(--teal-50, #f0fdfa);
+
+    /* Orange */
+    --pi-orange-900: var(--orange-900, #7c2d12);
+    --pi-orange-800: var(--orange-800, #9a3412);
+    --pi-orange-700: var(--orange-700, #c2410c);
+    --pi-orange-600: var(--orange-600, #ea580c);
+    --pi-orange-500: var(--orange-500, #f97316);
+    --pi-orange-400: var(--orange-400, #fb923c);
+    --pi-orange-300: var(--orange-300, #fdba74);
+    --pi-orange-200: var(--orange-200, #fed7aa);
+    --pi-orange-100: var(--orange-100, #ffedd5);
+    --pi-orange-50: var(--orange-50, #fff7ed);
+
+    /* Violet */
+    --pi-violet-900: var(--violet-900, #2e1065);
+    --pi-violet-800: var(--violet-800, #4c1d95);
+    --pi-violet-700: var(--violet-700, #5b21b6);
+    --pi-violet-600: var(--violet-600, #6d28d9);
+    --pi-violet-500: var(--violet-500, #8b5cf6);
+    --pi-violet-400: var(--violet-400, #a78bfa);
+    --pi-violet-300: var(--violet-300, #c4b5fd);
+    --pi-violet-200: var(--violet-200, #ddd6fe);
+    --pi-violet-100: var(--violet-100, #ede9fe);
+    --pi-violet-50: var(--violet-50, #f5f3ff);
+
+    /* Pink */
+    --pi-pink-900: var(--pink-900, #831843);
+    --pi-pink-800: var(--pink-800, #9d174d);
+    --pi-pink-700: var(--pink-700, #be185d);
+    --pi-pink-600: var(--pink-600, #db2777);
+    --pi-pink-500: var(--pink-500, #ec4899);
+    --pi-pink-400: var(--pink-400, #f472b6);
+    --pi-pink-300: var(--pink-300, #f9a8d4);
+    --pi-pink-200: var(--pink-200, #fbcfe8);
+    --pi-pink-100: var(--pink-100, #fce7f3);
+    --pi-pink-50: var(--pink-50, #fdf2f8);
+
+    /* Peach */
+    --pi-peach-900: var(--peach-900, #7c281e);
+    --pi-peach-800: var(--peach-800, #9c3528);
+    --pi-peach-700: var(--peach-700, #c04535);
+    --pi-peach-600: var(--peach-600, #de5b49);
+    --pi-peach-500: var(--peach-500, #f47663);
+    --pi-peach-400: var(--peach-400, #f89687);
+    --pi-peach-300: var(--peach-300, #fbb5aa);
+    --pi-peach-200: var(--peach-200, #fdd1ca);
+    --pi-peach-100: var(--peach-100, #fee6e2);
+    --pi-peach-50: var(--peach-50, #fff4f2);
+
+    /* =========================================================
+       SEMANTIC SURFACES — LIGHT MODE (Background Board)
+       ========================================================= */
+    --pi-bg: #f8f9fa;              /* BG/CANVAS */
+    --pi-surface: #ffffff;         /* BG/RAISED */
+    --pi-bg-subtle: #f3f4f6;       /* BG/SUBTLE */
+    --pi-bg-muted: #e5e7eb;        /* BG/MUTED */
+    --pi-surface-hover: #eceef2;   /* BG/HOVER */
+    --pi-bg-selected: #f4eefd;     /* BG/SELECTED */
+    --pi-bg-pressed: #e3d4fa;      /* BG/PRESSED */
+    --pi-bg-disabled: #f1f3f5;     /* BG/DISABLED */
+
+    --pi-primary: #6622cc;         /* BG/PRIMARY */
+    --pi-primary-hover: #571bb3;   /* BG/PRIMARY-HOVER */
+    --pi-primary-active: #471699;  /* BG/PRIMARY-PRESSED */
+    --pi-primary-subtle: #f4eefd;  /* BG/SWEET */
+    --pi-sweet: #f4eefd;           /* BG/SWEET */
+    --pi-sweet-hover: #e3d4fa;     /* BG/SWEET-HOVER */
+    --pi-sweet-pressed: #c5a6f4;   /* BG/SWEET-PRESSED */
+    --pi-sweet-border: var(--sweet-border, #e3d4fa);
+
+    /* =========================================================
+       SEMANTIC TEXT TIERS — LIGHT MODE (Text Colors Board)
+       ========================================================= */
+    --pi-text: #131a22;            /* TEXT/PRIMARY */
+    --pi-text-secondary: #4b5563;  /* TEXT/SECONDARY */
+    --pi-text-muted: #6b7280;      /* TEXT/TERTIARY */
+    --pi-text-disabled: #9ca3af;   /* TEXT/DISABLED */
+    --pi-primary-fg: #ffffff;      /* TEXT/ON-PRIMARY */
+    --pi-on-sweet: #6622cc;        /* TEXT/ON-SWEET */
+    --pi-highlight: #6622cc;       /* TEXT/HIGHLIGHT */
+
+    /* =========================================================
+       BORDERS & TOOLTIP — LIGHT MODE
+       ========================================================= */
+    --pi-border: var(--border, #e5e7eb);
+    --pi-border-strong: var(--border-strong, #d1d5db);
+    --pi-border-hover: var(--border-hover, #8547e0);
+    --pi-border-subtle: var(--border-subtle, #e5e7eb);
+    --pi-tooltip-bg: var(--tooltip-bg, #131a22);
+    --pi-tooltip-fg: var(--tooltip-fg, #ffffff);
+
+    /* =========================================================
+       SEMANTIC STATUS — LIGHT MODE (Docs Alert & Status Tokens)
+       ========================================================= */
+    --pi-success: var(--success, #059669);
+    --pi-success-text: var(--success-text, #065f46);
+    --pi-success-bg: var(--success-bg, #ecfdf5);
+    --pi-success-border: var(--success-border, #a7f3d0);
+
+    --pi-warning: var(--warning, #ea580c);
+    --pi-warning-text: var(--warning-text, #9a3412);
+    --pi-warning-bg: var(--warning-bg, #fff7ed);
+    --pi-warning-border: var(--warning-border, #fed7aa);
+
+    --pi-error: var(--error, #dc2626);
+    --pi-error-hover: var(--error-hover, #b91c1c);
+    --pi-error-active: var(--error-active, #991b1b);
+    --pi-error-text: var(--error-text, #991b1b);
+    --pi-error-bg: var(--error-bg, #fef2f2);
+    --pi-error-border: var(--error-border, #fecaca);
+
+    --pi-info: var(--info, #2563eb);
+    --pi-info-text: var(--info-text, #1e40af);
+    --pi-info-bg: var(--info-bg, #eff6ff);
+    --pi-info-border: var(--info-border, #bfdbfe);
+
+    /* =========================================================
+       TYPOGRAPHY & SIZING SCALE (Typography Board + 4px Scale)
+       ========================================================= */
+    --pi-font-sans: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    --pi-font-mono: var(--font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+
+    --pi-h1-size: var(--h1-size, 64px);
+    --pi-h1-lh: var(--h1-lh, 68px);
+    --pi-h1-ls: var(--h1-ls, -0.02em);
+
+    --pi-h2-size: var(--h2-size, 48px);
+    --pi-h2-lh: var(--h2-lh, 54px);
+    --pi-h2-ls: var(--h2-ls, -0.02em);
+
+    --pi-h3-size: var(--h3-size, 36px);
+    --pi-h3-lh: var(--h3-lh, 44px);
+    --pi-h3-ls: var(--h3-ls, -0.015em);
+
+    --pi-h4-size: var(--h4-size, 28px);
+    --pi-h4-lh: var(--h4-lh, 36px);
+    --pi-h4-ls: var(--h4-ls, -0.01em);
+
+    --pi-h5-size: var(--h5-size, 20px);
+    --pi-h5-lh: var(--h5-lh, 28px);
+    --pi-h5-ls: var(--h5-ls, -0.01em);
+
+    --pi-subtitle1-size: var(--subtitle1-size, 17px);
+    --pi-subtitle1-lh: var(--subtitle1-lh, 24px);
+    --pi-subtitle2-size: var(--subtitle2-size, 15px);
+    --pi-subtitle2-lh: var(--subtitle2-lh, 22px);
+    --pi-subtitle3-size: var(--subtitle3-size, 13px);
+    --pi-subtitle3-lh: var(--subtitle3-lh, 18px);
+
+    --pi-body1-size: var(--body1-size, 17px);
+    --pi-body1-lh: var(--body1-lh, 26px);
+    --pi-body2-size: var(--body2-size, 15px);
+    --pi-body2-lh: var(--body2-lh, 22px);
+    --pi-body3-size: var(--body3-size, 13px);
+    --pi-body3-lh: var(--body3-lh, 20px);
+
+    --pi-caption1-size: var(--caption1-size, 12px);
+    --pi-caption1-lh: var(--caption1-lh, 16px);
+    --pi-caption1-ls: var(--caption1-ls, 0.01em);
+    --pi-caption2-size: var(--caption2-size, 11px);
+    --pi-caption2-lh: var(--caption2-lh, 14px);
+    --pi-caption2-ls: var(--caption2-ls, 0.01em);
+
+    --pi-radius-sm: var(--radius-sm, 6px);
+    --pi-radius-md: var(--radius-md, 8px);
+    --pi-radius-lg: var(--radius-lg, 10px);
+    --pi-radius-xl: var(--radius-xl, 14px);
+
+    --pi-control-sm: var(--control-sm, 32px);
+    --pi-control-md: var(--control-md, 36px);
+    --pi-control-lg: var(--control-lg, 40px);
+    --pi-input-height: var(--input-height, 40px);
+
+    --pi-font-size: var(--font-size, 15px);
+    --pi-text-sm: var(--text-sm, 13px);
+    --pi-text-lg: var(--text-lg, 17px);
+    --pi-spacing: var(--spacing, 4px);
+
+    --pi-scrollbar-size: var(--scrollbar-size, 6px);
+    --pi-scrollbar-radius: var(--scrollbar-radius, 9999px);
+    --pi-scrollbar-track: var(--scrollbar-track, transparent);
+    --pi-scrollbar-thumb: var(--scrollbar-thumb, var(--pi-border));
+    --pi-scrollbar-thumb-hover: var(--scrollbar-thumb-hover, var(--pi-text-muted));
+    --pi-scrollbar-thumb-border: var(--scrollbar-thumb-border, 1px solid transparent);
+
+    &:has(> head > meta[name="color-scheme"][content="light"]),
+    &[data-theme="light"] {
+        color-scheme: light;
+    }
+
+    &:has(> head > meta[name="color-scheme"][content="dark"]),
+    &[data-theme="dark"] {
+        color-scheme: dark;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
+        --pi-bg: var(--bg, #09090b);
+        --pi-surface: var(--surface, #141418);
+        --pi-bg-subtle: var(--bg-subtle, #18181d);
+        --pi-bg-muted: var(--bg-muted, #22222a);
+        --pi-surface-hover: var(--surface-hover, #282833);
+        --pi-bg-selected: var(--bg-selected, #241342);
+        --pi-bg-pressed: var(--bg-pressed, #2f1957);
+        --pi-bg-disabled: var(--bg-disabled, #1a1a20);
+
+        --pi-primary: var(--primary, #7c3aed);
+        --pi-primary-hover: var(--primary-hover, #8b5cf6);
+        --pi-primary-active: var(--primary-active, #6d28d9);
+        --pi-primary-subtle: var(--primary-subtle, #21123b);
+        --pi-sweet: var(--sweet, #21123b);
+        --pi-sweet-hover: var(--sweet-hover, #2d1852);
+        --pi-sweet-pressed: var(--sweet-pressed, #3b1f6b);
+        --pi-sweet-border: var(--sweet-border, #361073);
+
+        --pi-text: var(--text, #f8f9fa);
+        --pi-text-secondary: var(--text-secondary, #d1d5db);
+        --pi-text-muted: var(--text-muted, #9ca3af);
+        --pi-text-disabled: var(--text-disabled, #4b5563);
+        --pi-primary-fg: var(--primary-fg, #ffffff);
+        --pi-on-sweet: var(--on-sweet, #c5a6f4);
+        --pi-highlight: var(--highlight, #a475eb);
+
+        --pi-border: var(--border, #27272a);
+        --pi-border-strong: var(--border-strong, #374151);
+        --pi-border-hover: var(--border-hover, #8b5cf6);
+        --pi-border-subtle: var(--border-subtle, #27272a);
+        --pi-tooltip-bg: var(--tooltip-bg, #27272a);
+        --pi-tooltip-fg: var(--tooltip-fg, #f8f9fa);
+
+        --pi-success: var(--success, #34d399);
+        --pi-success-text: var(--success-text, #6ee7b7);
+        --pi-success-bg: var(--success-bg, #06281e);
+        --pi-success-border: var(--success-border, #065f46);
+
+        --pi-warning: var(--warning, #fb923c);
+        --pi-warning-text: var(--warning-text, #fdba74);
+        --pi-warning-bg: var(--warning-bg, #2b1608);
+        --pi-warning-border: var(--warning-border, #7c2d12);
+
+        --pi-error: var(--error, #f87171);
+        --pi-error-hover: var(--error-hover, #fca5a5);
+        --pi-error-active: var(--error-active, #ef4444);
+        --pi-error-text: var(--error-text, #fca5a5);
+        --pi-error-bg: var(--error-bg, #2c1014);
+        --pi-error-border: var(--error-border, #7f1d1d);
+
+        --pi-info: var(--info, #60a5fa);
+        --pi-info-text: var(--info-text, #93c5fd);
+        --pi-info-bg: var(--info-bg, #0c1e3a);
+        --pi-info-border: var(--info-border, #1e3a8a);
+    }
+}
+
+:root[data-theme="dark"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --pi-bg: var(--bg, #09090b);
+    --pi-surface: var(--surface, #141418);
+    --pi-bg-subtle: var(--bg-subtle, #18181d);
+    --pi-bg-muted: var(--bg-muted, #22222a);
+    --pi-surface-hover: var(--surface-hover, #282833);
+    --pi-bg-selected: var(--bg-selected, #241342);
+    --pi-bg-pressed: var(--bg-pressed, #2f1957);
+    --pi-bg-disabled: var(--bg-disabled, #1a1a20);
+
+    --pi-primary: var(--primary, #7c3aed);
+    --pi-primary-hover: var(--primary-hover, #8b5cf6);
+    --pi-primary-active: var(--primary-active, #6d28d9);
+    --pi-primary-subtle: var(--primary-subtle, #21123b);
+    --pi-sweet: var(--sweet, #21123b);
+    --pi-sweet-hover: var(--sweet-hover, #2d1852);
+    --pi-sweet-pressed: var(--sweet-pressed, #3b1f6b);
+    --pi-sweet-border: var(--sweet-border, #361073);
+
+    --pi-text: var(--text, #f8f9fa);
+    --pi-text-secondary: var(--text-secondary, #d1d5db);
+    --pi-text-muted: var(--text-muted, #9ca3af);
+    --pi-text-disabled: var(--text-disabled, #4b5563);
+    --pi-primary-fg: var(--primary-fg, #ffffff);
+    --pi-on-sweet: var(--on-sweet, #c5a6f4);
+    --pi-highlight: var(--highlight, #a475eb);
+
+    --pi-border: var(--border, #27272a);
+    --pi-border-strong: var(--border-strong, #374151);
+    --pi-border-hover: var(--border-hover, #8b5cf6);
+    --pi-border-subtle: var(--border-subtle, #27272a);
+    --pi-tooltip-bg: var(--tooltip-bg, #27272a);
+    --pi-tooltip-fg: var(--tooltip-fg, #f8f9fa);
+
+    --pi-success: var(--success, #34d399);
+    --pi-success-text: var(--success-text, #6ee7b7);
+    --pi-success-bg: var(--success-bg, #06281e);
+    --pi-success-border: var(--success-border, #065f46);
+
+    --pi-warning: var(--warning, #fb923c);
+    --pi-warning-text: var(--warning-text, #fdba74);
+    --pi-warning-bg: var(--warning-bg, #2b1608);
+    --pi-warning-border: var(--warning-border, #7c2d12);
+
+    --pi-error: var(--error, #f87171);
+    --pi-error-hover: var(--error-hover, #fca5a5);
+    --pi-error-active: var(--error-active, #ef4444);
+    --pi-error-text: var(--error-text, #fca5a5);
+    --pi-error-bg: var(--error-bg, #2c1014);
+    --pi-error-border: var(--error-border, #7f1d1d);
+
+    --pi-info: var(--info, #60a5fa);
+    --pi-info-text: var(--info-text, #93c5fd);
+    --pi-info-bg: var(--info-bg, #0c1e3a);
+    --pi-info-border: var(--info-border, #1e3a8a);
+}
+
+/* =========================================================
+   OVERLAY & MODAL MOTION (Paper Unroll & Click-Origin Zoom)
+   ========================================================= */
+@keyframes pi-unroll-down-enter {
+    0% {
+        opacity: 0;
+        transform: scaleY(0.75);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+@keyframes pi-unroll-down-leave {
+    0% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scaleY(0.75);
+    }
+}
+
+@keyframes pi-unroll-x-enter {
+    0% {
+        opacity: 0;
+        transform: scaleX(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+@keyframes pi-unroll-x-leave {
+    0% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scaleX(0.8);
+    }
+}
+
+@keyframes pi-modal-zoom-enter {
+    0% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pi-modal-zoom-leave {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+}
+
+@keyframes pi-backdrop-enter {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes pi-backdrop-leave {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.pi-unroll-down-enter {
+    animation: pi-unroll-down-enter 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-unroll-down-leave {
+    animation: pi-unroll-down-leave 140ms cubic-bezier(0.755, 0.05, 0.855, 0.06) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pi-unroll-x-enter {
+    animation: pi-unroll-x-enter 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-unroll-x-leave {
+    animation: pi-unroll-x-leave 140ms cubic-bezier(0.755, 0.05, 0.855, 0.06) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pi-modal-zoom-enter {
+    animation: pi-modal-zoom-enter 220ms cubic-bezier(0.08, 0.82, 0.17, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-modal-zoom-leave {
+    animation: pi-modal-zoom-leave 180ms cubic-bezier(0.6, 0.04, 0.98, 0.34) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pi-backdrop-enter {
+    animation: pi-backdrop-enter 220ms ease-out both;
+    will-change: opacity;
+}
+
+.pi-backdrop-leave {
+    animation: pi-backdrop-leave 180ms ease-in both;
+    pointer-events: none;
+    will-change: opacity;
+}
+
+@keyframes pi-drawer-right-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pi-drawer-right-leave {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+@keyframes pi-drawer-left-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pi-drawer-left-leave {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+}
+
+.pi-drawer-right-enter {
+    animation: pi-drawer-right-enter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-drawer-right-leave {
+    animation: pi-drawer-right-leave 180ms cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pi-drawer-left-enter {
+    animation: pi-drawer-left-enter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-drawer-left-leave {
+    animation: pi-drawer-left-leave 180ms cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-message-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pi-message-leave {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.96);
+    }
+}
+
+.pi-message-enter {
+    animation: pi-message-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-message-leave {
+    animation: pi-message-leave 150ms cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-notification-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(20px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes pi-notification-leave {
+    0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(16px) scale(0.97);
+    }
+}
+
+.pi-notification-enter {
+    animation: pi-notification-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+}
+
+.pi-notification-leave {
+    animation: pi-notification-leave 160ms cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-step-icon-enter {
+    0% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.pi-step-icon-enter {
+    animation: pi-step-icon-enter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-step-panel-next-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.pi-step-panel-next-enter {
+    animation: pi-step-panel-next-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-step-panel-prev-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.pi-step-panel-prev-enter {
+    animation: pi-step-panel-prev-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-panel-slide-down-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pi-panel-slide-down-enter {
+    animation: pi-panel-slide-down-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-panel-slide-up-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pi-panel-slide-up-enter {
+    animation: pi-panel-slide-up-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-form-field-error-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(-2px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pi-form-field-error-enter {
+    animation: pi-form-field-error-enter 150ms ease-out both;
+    will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @keyframes pi-unroll-down-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-unroll-down-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-unroll-x-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-unroll-x-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-modal-zoom-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-modal-zoom-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-drawer-right-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-drawer-right-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-drawer-left-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-drawer-left-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-message-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-message-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-notification-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-notification-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-step-icon-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-step-panel-next-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-step-panel-prev-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-panel-slide-down-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-panel-slide-up-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-form-field-error-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    .pi-unroll-down-enter,
+    .pi-unroll-x-enter,
+    .pi-modal-zoom-enter,
+    .pi-backdrop-enter,
+    .pi-drawer-right-enter,
+    .pi-drawer-left-enter,
+    .pi-message-enter,
+    .pi-notification-enter,
+    .pi-step-icon-enter,
+    .pi-step-panel-next-enter,
+    .pi-step-panel-prev-enter,
+    .pi-panel-slide-down-enter,
+    .pi-panel-slide-up-enter,
+    .pi-form-field-error-enter {
+        animation-duration: 100ms;
+        will-change: opacity;
+    }
+
+    .pi-unroll-down-leave,
+    .pi-unroll-x-leave,
+    .pi-modal-zoom-leave,
+    .pi-backdrop-leave,
+    .pi-drawer-right-leave,
+    .pi-drawer-left-leave,
+    .pi-message-leave,
+    .pi-notification-leave {
+        animation-duration: 80ms;
+        will-change: opacity;
+    }
+}
+
+@layer base {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--pi-scrollbar-thumb) var(--pi-scrollbar-track);
+    }
+
+    *::-webkit-scrollbar {
+        width: var(--pi-scrollbar-size);
+        height: var(--pi-scrollbar-size);
+    }
+
+    *::-webkit-scrollbar-track {
+        background: var(--pi-scrollbar-track);
+    }
+
+    *::-webkit-scrollbar-thumb {
+        background-color: var(--pi-scrollbar-thumb);
+        border-radius: var(--pi-scrollbar-radius);
+        border: var(--pi-scrollbar-thumb-border);
+        background-clip: content-box;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+        background-color: var(--pi-scrollbar-thumb-hover);
+    }
+
+    *::-webkit-scrollbar-corner {
+        background: var(--pi-scrollbar-track);
+    }
+}
+
+/* =========================================================
+   RICH TEXT EDITOR PROSE (.pi-editor-content)
+   ========================================================= */
+.pi-editor-content {
+    outline: none;
+    line-height: 1.65;
+    word-break: break-word;
+}
+
+.pi-editor-content:empty::before {
+    content: attr(data-placeholder);
+    color: var(--pi-text-muted);
+    pointer-events: none;
+}
+
+.pi-editor-content p {
+    margin: 0.35em 0;
+}
+
+.pi-editor-content p:first-child {
+    margin-top: 0;
+}
+
+.pi-editor-content p:last-child {
+    margin-bottom: 0;
+}
+
+.pi-editor-content h1 {
+    margin: 0.5em 0 0.3em;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--pi-text);
+}
+
+.pi-editor-content h2 {
+    margin: 0.45em 0 0.25em;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--pi-text);
+}
+
+.pi-editor-content h3 {
+    margin: 0.4em 0 0.25em;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--pi-text);
+}
+
+.pi-editor-content ul {
+    margin: 0.4em 0;
+    padding-left: 1.5rem;
+    list-style-type: disc;
+}
+
+.pi-editor-content ol {
+    margin: 0.4em 0;
+    padding-left: 1.5rem;
+    list-style-type: decimal;
+}
+
+.pi-editor-content li {
+    margin: 0.15em 0;
+}
+
+.pi-editor-content blockquote {
+    margin: 0.5em 0;
+    border-left: 3px solid var(--pi-primary);
+    padding-left: 0.875rem;
+    color: var(--pi-text-secondary);
+}
+
+.pi-editor-content .pi-text-sm {
+    font-size: 0.8125rem;
+}
+
+.pi-editor-content .pi-text-base {
+    font-size: 0.875rem;
+}
+
+.pi-editor-content .pi-text-lg {
+    font-size: 1.125rem;
+}
+
+.pi-editor-content .pi-text-xl {
+    font-size: 1.375rem;
+}
+
+/* ==========================================================================
+   Skeleton Shimmer Utility
+   ========================================================================== */
+:root {
+    --pi-skeleton-base: #e2e8f0;
+    --pi-skeleton-highlight: #f8fafc;
+}
+
+[data-theme="dark"] {
+    --pi-skeleton-base: rgba(255, 255, 255, 0.12);
+    --pi-skeleton-highlight: rgba(255, 255, 255, 0.22);
+}
+
+@keyframes pi-skeleton-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.pi-skeleton {
+    background-color: var(--pi-skeleton-base);
+    background-image: linear-gradient(
+        90deg,
+        var(--pi-skeleton-base) 25%,
+        var(--pi-skeleton-highlight) 50%,
+        var(--pi-skeleton-base) 75%
+    );
+    background-size: 200% 100%;
+    animation: pi-skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.pi-skeleton-static {
+    background-color: var(--pi-skeleton-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pi-skeleton {
+        animation: none;
+        background-image: none;
+    }
+}
+
+/* ==========================================================================
+   Loading Progress Bar Indeterminate Animation
+   ========================================================================== */
+@keyframes pi-loading-progress-indeterminate {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(260%);
+    }
+}
+
+.pi-loading-progress-indeterminate {
+    animation: pi-loading-progress-indeterminate 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pi-loading-progress-indeterminate {
+        animation: none;
+        width: 100%;
+        transform: none;
+    }
+}

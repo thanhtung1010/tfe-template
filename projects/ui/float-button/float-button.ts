@@ -20,20 +20,6 @@ import {
 
 let nextFloatTooltipSeq = 0;
 
-const SIZE_CLASSES: Record<PI_FLOAT_BUTTON_SIZE, string> = {
-    sm: 'size-9',
-    md: 'size-10',
-};
-
-const TYPE_CLASSES: Record<PI_FLOAT_BUTTON_TYPE, string> = {
-    primary:
-        'bg-pi-primary border-pi-primary text-pi-primary-fg shadow-md hover:bg-pi-primary-hover hover:border-pi-primary-hover active:bg-pi-primary-active',
-    default:
-        'bg-pi-surface border-pi-border-strong text-pi-text shadow-sm hover:bg-pi-surface-hover hover:border-pi-border-hover hover:text-pi-highlight',
-    sweet:
-        'bg-pi-sweet border-pi-sweet-border text-pi-on-sweet shadow-sm hover:bg-pi-sweet-hover',
-};
-
 function transformBadge(value: unknown): number | boolean | undefined {
     if (value === undefined || value === null || value === '') return undefined;
     if (typeof value === 'boolean') return value;
@@ -87,6 +73,8 @@ export class FloatButtonComponent {
     readonly backTopTarget = input<HTMLElement | null>(null);
     readonly floating = input(false, { transform: booleanAttribute });
     readonly disabled = input(false, { transform: booleanAttribute });
+    readonly backTopAriaLabel = input<string>('Back to top');
+    readonly defaultAriaLabel = input<string>('Floating action');
 
     readonly clicked = output<MouseEvent>();
 
@@ -136,7 +124,7 @@ export class FloatButtonComponent {
         if (explicit) return explicit;
         const tip = this.tooltip();
         if (tip) return tip;
-        return this.isBackTop() ? 'Back to top' : 'Floating action';
+        return this.isBackTop() ? this.backTopAriaLabel() : this.defaultAriaLabel();
     });
 
     protected readonly describedByAttr = computed(() => {
@@ -156,30 +144,26 @@ export class FloatButtonComponent {
     protected readonly showBadgeDot = computed(() => this.badge() === true);
 
     protected readonly hostClasses = computed(() =>
-        this.floating() ? 'fixed bottom-6 end-6 z-40 inline-flex' : 'inline-flex'
+        this.floating() ? 'pi-float-button-host pi-float-button-host--floating' : 'pi-float-button-host'
     );
 
-    protected readonly tooltipClasses = computed(() => {
-        const base =
-            'pointer-events-none me-2.5 inline-flex h-7 items-center whitespace-nowrap rounded-pi-sm bg-pi-tooltip-bg px-2.5 text-[11.5px] font-medium text-pi-tooltip-fg shadow-sm transition-opacity duration-150';
-        return this.tooltipAlwaysOpen()
-            ? base
-            : `${base} absolute end-full opacity-0 group-hover:opacity-100 group-focus-within:opacity-100`;
-    });
+    protected readonly tooltipClasses = computed(() =>
+        this.tooltipAlwaysOpen()
+            ? 'pi-float-button-tooltip pi-float-button-tooltip--always-open'
+            : 'pi-float-button-tooltip'
+    );
 
     protected readonly buttonClasses = computed(() => {
-        const shapeClass = this.shape() === 'square' ? 'rounded-pi-lg' : 'rounded-full';
-        const stateClass = this.disabled()
-            ? 'bg-pi-bg-disabled border-pi-border text-pi-text-disabled cursor-not-allowed'
-            : `${TYPE_CLASSES[this.type()]} cursor-pointer active:translate-y-[0.5px]`;
-
-        return [
-            'inline-flex shrink-0 items-center justify-center border transition-all duration-150',
-            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pi-primary',
-            SIZE_CLASSES[this.size()],
-            shapeClass,
-            stateClass,
-        ].join(' ');
+        const classes = [
+            'pi-float-button',
+            `pi-float-button--${this.size()}`,
+            `pi-float-button--${this.shape()}`,
+            `pi-float-button--${this.type()}`,
+        ];
+        if (this.disabled()) {
+            classes.push('pi-float-button--disabled');
+        }
+        return classes.join(' ');
     });
 
     protected onClick(event: MouseEvent): void {

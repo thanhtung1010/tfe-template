@@ -19,16 +19,16 @@ import {
 } from './space.types';
 
 const SIZE_GAP_CLASSES: Record<PI_SPACE_PRESET_SIZE, string> = {
-    sm: 'gap-2',
-    md: 'gap-4',
-    lg: 'gap-6',
+    sm: 'pi-space--gap-sm',
+    md: 'pi-space--gap-md',
+    lg: 'pi-space--gap-lg',
 };
 
 const ALIGN_CLASSES: Record<PI_SPACE_ALIGN, string> = {
-    start: 'items-start',
-    center: 'items-center',
-    end: 'items-end',
-    baseline: 'items-baseline',
+    start: 'pi-space--align-start',
+    center: 'pi-space--align-center',
+    end: 'pi-space--align-end',
+    baseline: 'pi-space--align-baseline',
 };
 
 @Directive({
@@ -80,8 +80,8 @@ export class SpaceComponent {
 
     protected readonly pipeSeparatorClasses = computed(() =>
         this.direction() === 'vertical'
-            ? 'block h-px w-full bg-pi-border-strong'
-            : 'inline-block h-3.5 w-px bg-pi-border-strong'
+            ? 'pi-space-separator pi-space-separator--vertical'
+            : 'pi-space-separator pi-space-separator--horizontal'
     );
 
     protected readonly customGapPx = computed<number | null>(() => {
@@ -95,9 +95,10 @@ export class SpaceComponent {
         const size = this.size();
 
         return [
-            isVertical ? 'flex w-full flex-col' : 'inline-flex flex-row',
-            align ? ALIGN_CLASSES[align] : isVertical ? 'items-stretch' : 'items-center',
-            this.wrap() ? 'flex-wrap' : 'flex-nowrap',
+            'pi-space',
+            isVertical ? 'pi-space--vertical' : 'pi-space--horizontal',
+            align ? ALIGN_CLASSES[align] : isVertical ? 'pi-space--align-stretch' : 'pi-space--align-center',
+            this.wrap() ? 'pi-space--wrap' : 'pi-space--nowrap',
             typeof size === 'string' ? SIZE_GAP_CLASSES[size] : '',
         ]
             .filter(Boolean)

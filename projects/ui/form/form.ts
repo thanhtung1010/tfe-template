@@ -10,7 +10,7 @@ export const PI_FORM_PARENT = new InjectionToken<IPiFormParent>('PI_FORM_PARENT'
 @Component({
     selector: 'pi-form',
     template: `
-        <form class="flex w-full flex-col gap-2" (submit)="onSubmit($event)" (reset)="onReset()">
+        <form class="pi-form" (submit)="onSubmit($event)" (reset)="onReset()">
             <ng-content />
         </form>
     `,
@@ -22,7 +22,7 @@ export const PI_FORM_PARENT = new InjectionToken<IPiFormParent>('PI_FORM_PARENT'
         },
     ],
     host: {
-        class: 'block w-full',
+        class: 'pi-form-host',
     },
 })
 export class PiForm {

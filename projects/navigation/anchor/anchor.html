@@ -1,0 +1,26 @@
+<nav #anchorListRef [attr.aria-label]="ariaLabel()" [class]="navClasses()">
+    @if (showRail()) {
+        <span aria-hidden="true" [class]="railClasses()"></span>
+    }
+
+    <span
+        aria-hidden="true"
+        [class]="indicatorClasses()"
+        [style.transform]="indicatorTransform()"
+        [style.width]="indicatorWidth()"
+        [style.height]="indicatorHeight()"
+    ></span>
+
+    @for (item of flatItems(); track item.key) {
+        <a
+            #anchorLink
+            [href]="item.href"
+            [class]="item.itemClasses"
+            (click)="onSelect($event, item)"
+        >
+            <span [class]="item.linkClasses">
+                {{ item.title }}
+            </span>
+        </a>
+    }
+</nav>

@@ -15,7 +15,7 @@ import { ButtonComponent } from 'pi/button';
     templateUrl: './page-header.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'block w-full',
+        class: 'pi-page-header-host',
     },
 })
 export class PageHeaderComponent {
@@ -28,10 +28,9 @@ export class PageHeaderComponent {
 
     readonly backClick = output<void>();
 
-    protected readonly containerClasses = computed(() => {
-        const base = 'w-full rounded-pi-lg bg-pi-surface px-5 py-4';
-        return this.bordered() ? `${base} border border-pi-border` : base;
-    });
+    protected readonly containerClasses = computed(() =>
+        this.bordered() ? 'pi-page-header pi-page-header--bordered' : 'pi-page-header'
+    );
 
     protected onBackClick(): void {
         this.backClick.emit();

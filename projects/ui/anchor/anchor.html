@@ -1,4 +1,4 @@
-<nav #anchorListRef aria-label="Anchor navigation" [class]="navClasses()">
+<nav #anchorListRef [attr.aria-label]="ariaLabel()" [class]="navClasses()">
     @if (showRail()) {
         <span aria-hidden="true" [class]="railClasses()"></span>
     }
@@ -18,7 +18,7 @@
             [class]="item.itemClasses"
             (click)="onSelect($event, item)"
         >
-            <span class="truncate transition-colors duration-150" [class]="item.linkClasses">
+            <span [class]="item.linkClasses">
                 {{ item.title }}
             </span>
         </a>

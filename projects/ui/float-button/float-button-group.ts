@@ -35,9 +35,12 @@ export class FloatButtonGroupComponent {
     readonly closeTooltip = input<string | undefined>('Close');
     readonly tooltipAlwaysOpen = input(false, { transform: booleanAttribute });
     readonly floating = input(false, { transform: booleanAttribute });
+    readonly groupAriaLabel = input<string>('Quick actions');
+    readonly openAriaLabel = input<string>('Open quick actions');
+    readonly closeAriaLabel = input<string>('Close quick actions');
 
     protected readonly hostClasses = computed(() =>
-        this.floating() ? 'fixed bottom-6 end-6 z-40 inline-flex' : 'inline-flex'
+        this.floating() ? 'pi-float-button-host pi-float-button-host--floating' : 'pi-float-button-host'
     );
 
     protected readonly triggerIcon = computed(() =>
@@ -49,7 +52,7 @@ export class FloatButtonGroupComponent {
     );
 
     protected readonly triggerAriaLabel = computed(() =>
-        this.open() ? 'Close quick actions' : (this.tooltip() ?? 'Open quick actions')
+        this.open() ? this.closeAriaLabel() : (this.tooltip() ?? this.openAriaLabel())
     );
 
     protected onTriggerClick(): void {

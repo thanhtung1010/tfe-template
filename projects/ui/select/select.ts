@@ -16,18 +16,11 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { PiOverlayService } from 'pi/internal/overlay';
 import { IconComponent } from 'pi/icon';
 import { ResultComponent } from 'pi/result';
-import { TagComponent } from 'pi/tag';
 import { IPiSelectOption, PI_SELECT_SIZE } from './select.types';
-
-const SIZE_CLASSES: Record<PI_SELECT_SIZE, string> = {
-    sm: 'min-h-8 text-xs',
-    md: 'min-h-9 text-[13px]',
-    lg: 'min-h-10 text-sm',
-};
 
 @Component({
     selector: 'pi-select',
-    imports: [IconComponent, ResultComponent, TagComponent],
+    imports: [IconComponent, ResultComponent],
     templateUrl: './select.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -38,7 +31,7 @@ const SIZE_CLASSES: Record<PI_SELECT_SIZE, string> = {
         },
     ],
     host: {
-        class: 'block w-full',
+        class: 'pi-select-host',
     },
 })
 export class PiSelect implements ControlValueAccessor {
@@ -47,6 +40,9 @@ export class PiSelect implements ControlValueAccessor {
     readonly options = input<readonly IPiSelectOption[]>([]);
     readonly value = model<string | readonly string[] | null>(null);
     readonly placeholder = input<string>('Select...');
+    readonly searchPlaceholder = input<string>('Search...');
+    readonly emptyText = input<string>('No options found');
+    readonly clearAriaLabel = input<string>('Clear selection');
     readonly size = input<PI_SELECT_SIZE>('lg');
     readonly multiple = input(false, { transform: booleanAttribute });
     readonly searchable = input(false, { transform: booleanAttribute });
@@ -111,17 +107,15 @@ export class PiSelect implements ControlValueAccessor {
     protected readonly hasValue = computed(() => this.selectedArray().length > 0);
 
     protected readonly triggerClasses = computed(() => {
-        const sizeCls = SIZE_CLASSES[this.size()];
-        const base = `flex w-full items-center justify-between gap-2 rounded-pi-md border px-3 py-1 transition-all duration-150 ${sizeCls}`;
+        const classes = ['pi-select-trigger', `pi-select-trigger--${this.size()}`];
         if (this.isDisabled()) {
-            return `${base} cursor-not-allowed border-pi-border bg-pi-bg-disabled text-pi-text-disabled`;
+            classes.push('pi-select-trigger--disabled');
+        } else if (this.invalid()) {
+            classes.push('pi-select-trigger--invalid');
+        } else if (this.open()) {
+            classes.push('pi-select-trigger--open');
         }
-        if (this.invalid()) {
-            return `${base} cursor-pointer border-pi-error bg-pi-surface`;
-        }
-        return this.open()
-            ? `${base} cursor-pointer border-pi-primary bg-pi-surface ring-2 ring-pi-primary/20`
-            : `${base} cursor-pointer border-pi-border-strong bg-pi-surface hover:border-pi-border-hover`;
+        return classes.join(' ');
     });
 
     protected readonly filteredOptions = computed(() => {
@@ -129,15 +123,20 @@ export class PiSelect implements ControlValueAccessor {
         const selected = new Set(this.selectedArray());
         return this.options()
             .filter((o) => !q || o.label.toLowerCase().includes(q))
-            .map((o) => ({
-                ...o,
-                selected: selected.has(o.value),
-                classes: o.disabled
-                    ? 'flex h-8 w-full cursor-not-allowed items-center justify-between rounded-pi-sm px-2.5 text-[13px] text-pi-text-disabled'
-                    : selected.has(o.value)
-                    ? 'flex h-8 w-full cursor-pointer items-center justify-between rounded-pi-sm bg-pi-bg-selected px-2.5 text-[13px] font-semibold text-pi-primary'
-                    : 'flex h-8 w-full cursor-pointer items-center justify-between rounded-pi-sm px-2.5 text-[13px] text-pi-text hover:bg-pi-surface-hover',
-            }));
+            .map((o) => {
+                const isSelected = selected.has(o.value);
+                const classes = ['pi-select-option'];
+                if (o.disabled) {
+                    classes.push('pi-select-option--disabled');
+                } else if (isSelected) {
+                    classes.push('pi-select-option--selected');
+                }
+                return {
+                    ...o,
+                    selected: isSelected,
+                    classes: classes.join(' '),
+                };
+            });
     });
 
     protected toggle(): void {

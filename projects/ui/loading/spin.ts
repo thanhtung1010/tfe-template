@@ -29,12 +29,13 @@ export class PiSpinComponent {
     readonly loading = input(true, { transform: booleanAttribute });
     readonly size = input<PI_LOADING_SIZE>('md');
     readonly tip = input<string>('');
+    readonly defaultSrLabel = input<string>('Loading');
     readonly overlay = input(false, { transform: booleanAttribute });
     readonly icon = input<string | null>(null);
     readonly iconTemplate = input<TemplateRef<unknown> | null>(null);
 
     protected readonly hostClasses = computed(() =>
-        this.overlay() ? 'relative block' : 'inline-flex flex-col items-center justify-center'
+        this.overlay() ? 'pi-spin pi-spin--overlay' : 'pi-spin'
     );
 
     protected readonly spinnerSize = computed(() => SPIN_PIXEL_SIZES[this.size()]);
@@ -43,7 +44,7 @@ export class PiSpinComponent {
 
     protected readonly indicatorClasses = computed(() =>
         this.overlay()
-            ? 'absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 rounded-[inherit] bg-pi-surface/80 backdrop-blur-[1px]'
-            : 'inline-flex flex-col items-center justify-center gap-2.5'
+            ? 'pi-spin-indicator pi-spin-indicator--overlay'
+            : 'pi-spin-indicator'
     );
 }

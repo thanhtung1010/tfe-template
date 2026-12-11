@@ -8,18 +8,12 @@ import {
 } from '@angular/core';
 import { IPiLoadingSkeletonRow, PI_LOADING_SIZE } from './loading.types';
 
-const AVATAR_SIZE_CLASSES: Record<PI_LOADING_SIZE, string> = {
-    sm: 'h-8 w-8',
-    md: 'h-10 w-10',
-    lg: 'h-12 w-12',
-};
-
 @Component({
     selector: 'pi-skeleton',
     templateUrl: './skeleton.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'block w-full',
+        class: 'pi-skeleton-host',
     },
 })
 export class PiSkeletonComponent {
@@ -35,12 +29,11 @@ export class PiSkeletonComponent {
     );
 
     protected readonly avatarClasses = computed(
-        () =>
-            `shrink-0 rounded-full ${AVATAR_SIZE_CLASSES[this.avatarSize()]} ${this.surfaceClass()}`
+        () => `pi-skeleton-avatar pi-skeleton-avatar--${this.avatarSize()} ${this.surfaceClass()}`
     );
 
     protected readonly titleClasses = computed(
-        () => `h-4 w-2/5 rounded-md ${this.surfaceClass()}`
+        () => `pi-skeleton-title ${this.surfaceClass()}`
     );
 
     protected readonly rowItems = computed<readonly IPiLoadingSkeletonRow[]>(() => {
@@ -48,10 +41,10 @@ export class PiSkeletonComponent {
         const surface = this.surfaceClass();
         return Array.from({ length: count }, (_, index) => {
             const isLast = count > 1 && index === count - 1;
-            const width = isLast ? 'w-3/5' : 'w-full';
+            const width = isLast ? 'pi-skeleton-row--short' : 'pi-skeleton-row--full';
             return {
                 index,
-                classes: `h-3.5 rounded-md ${width} ${surface}`,
+                classes: `pi-skeleton-row ${width} ${surface}`,
             };
         });
     });

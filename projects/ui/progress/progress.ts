@@ -15,27 +15,6 @@ import {
     PI_PROGRESS_TYPE,
 } from './progress.types';
 
-const STATUS_BAR_CLASSES: Record<PI_PROGRESS_STATUS, string> = {
-    default: 'bg-pi-primary',
-    success: 'bg-pi-success',
-    warning: 'bg-pi-warning',
-    error: 'bg-pi-error',
-};
-
-const STATUS_STROKE_CLASSES: Record<PI_PROGRESS_STATUS, string> = {
-    default: 'text-pi-primary',
-    success: 'text-pi-success',
-    warning: 'text-pi-warning',
-    error: 'text-pi-error',
-};
-
-const STATUS_TEXT_CLASSES: Record<PI_PROGRESS_STATUS, string> = {
-    default: 'text-pi-text-secondary',
-    success: 'text-pi-success-text',
-    warning: 'text-pi-warning-text',
-    error: 'text-pi-error-text',
-};
-
 @Component({
     selector: 'pi-progress',
     imports: [IconComponent],
@@ -55,7 +34,7 @@ export class ProgressComponent {
     readonly labelPosition = input<PI_PROGRESS_LABEL_POSITION>('outside');
 
     protected readonly hostClasses = computed(() =>
-        this.type() === 'circle' ? 'inline-flex items-center justify-center' : 'block w-full'
+        this.type() === 'circle' ? 'pi-progress-host pi-progress-host--circle' : 'pi-progress-host'
     );
 
     protected readonly clampedPercent = computed(() => {
@@ -70,24 +49,23 @@ export class ProgressComponent {
 
     protected readonly trackClasses = computed(() => {
         if (this.isInsideLabel()) {
-            return 'h-5 w-full overflow-hidden rounded-full bg-pi-bg-muted';
+            return 'pi-progress-track pi-progress-track--inside';
         }
-        const height = this.size() === 'sm' ? 'h-1' : 'h-2';
-        return `${height} w-full flex-1 overflow-hidden rounded-full bg-pi-bg-muted`;
+        return `pi-progress-track pi-progress-track--${this.size()}`;
     });
 
     protected readonly barClasses = computed(() => {
-        const color = STATUS_BAR_CLASSES[this.status()];
-        const base = `h-full rounded-full transition-all duration-300 ${color}`;
-        return this.isInsideLabel()
-            ? `${base} flex items-center justify-end px-2.5`
-            : base;
+        const classes = ['pi-progress-bar', `pi-progress-bar--${this.status()}`];
+        if (this.isInsideLabel()) {
+            classes.push('pi-progress-bar--inside');
+        }
+        return classes.join(' ');
     });
 
     protected readonly barWidth = computed(() => `${this.clampedPercent()}%`);
 
     protected readonly outsideTextClasses = computed(
-        () => `shrink-0 font-mono text-xs font-semibold ${STATUS_TEXT_CLASSES[this.status()]}`
+        () => `pi-progress-text pi-progress-text--${this.status()}`
     );
 
     // Circular ring geometry
@@ -107,12 +85,14 @@ export class ProgressComponent {
     protected readonly circleViewBox = computed(
         () => `0 0 ${this.circleDiameter()} ${this.circleDiameter()}`
     );
-    protected readonly circleStrokeClass = computed(() => STATUS_STROKE_CLASSES[this.status()]);
+    protected readonly circleStrokeClass = computed(
+        () => `pi-progress-circle-stroke pi-progress-circle-stroke--${this.status()}`
+    );
     protected readonly circleIconSize = computed(() => (this.size() === 'sm' ? 18 : 24));
     protected readonly circleTextClasses = computed(() =>
         this.size() === 'sm'
-            ? 'font-mono text-[13px] font-bold text-pi-text'
-            : 'font-mono text-lg font-bold text-pi-text'
+            ? 'pi-progress-circle-text pi-progress-circle-text--sm'
+            : 'pi-progress-circle-text'
     );
     protected readonly isSuccessStatus = computed(() => this.status() === 'success');
     protected readonly isErrorStatus = computed(() => this.status() === 'error');
@@ -120,6 +100,8 @@ export class ProgressComponent {
         this.isErrorStatus() ? 'x' : 'check'
     );
     protected readonly statusIconClass = computed(() =>
-        this.isErrorStatus() ? 'text-pi-error' : 'text-pi-success'
+        this.isErrorStatus()
+            ? 'pi-progress-status-icon pi-progress-status-icon--error'
+            : 'pi-progress-status-icon pi-progress-status-icon--success'
     );
 }

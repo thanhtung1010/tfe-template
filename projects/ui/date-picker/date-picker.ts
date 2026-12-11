@@ -146,7 +146,7 @@ function buildIsoFromYmd(ymd: string, existingRaw: string | null | undefined): s
         },
     ],
     host: {
-        class: 'inline-block w-full max-w-xs',
+        class: 'pi-date-picker-host',
     },
 })
 export class PiDatePicker implements ControlValueAccessor {
@@ -159,8 +159,12 @@ export class PiDatePicker implements ControlValueAccessor {
     readonly allowInput = input(true, { transform: booleanAttribute });
     readonly size = input<PI_DATE_PICKER_SIZE>('lg');
     readonly disabled = input(false, { transform: booleanAttribute });
+    readonly weekdays = input<readonly string[]>(WEEKDAYS);
+    readonly months = input<readonly string[]>(MONTHS);
+    readonly toggleAriaLabel = input<string>('Toggle calendar');
+    readonly prevMonthAriaLabel = input<string>('Previous month');
+    readonly nextMonthAriaLabel = input<string>('Next month');
 
-    protected readonly weekdays = WEEKDAYS;
     protected readonly open = signal(false);
     protected readonly focused = signal(false);
     protected readonly inputText = signal('');
@@ -222,7 +226,9 @@ export class PiDatePicker implements ControlValueAccessor {
     protected readonly isEditableInput = computed(
         () => this.allowInput() && this.mode() === 'single'
     );
-    protected readonly monthLabel = computed(() => `${MONTHS[this.viewMonth()]} ${this.viewYear()}`);
+    protected readonly monthLabel = computed(
+        () => `${this.months()[this.viewMonth()]} ${this.viewYear()}`
+    );
 
     protected readonly displayText = computed(() => {
         const v = this.value();
@@ -236,24 +242,24 @@ export class PiDatePicker implements ControlValueAccessor {
     });
 
     protected readonly triggerClasses = computed(() => {
-        const sizeCls = SIZE_CLASSES[this.size()];
-        const base = `flex w-full items-center justify-between gap-2 rounded-pi-md border px-3 transition-all duration-150 ${sizeCls}`;
+        const classes = ['pi-date-picker-trigger', `pi-date-picker-trigger--${this.size()}`];
         if (this.isDisabled()) {
-            return `${base} cursor-not-allowed border-pi-border bg-pi-bg-disabled text-pi-text-disabled`;
+            classes.push('pi-date-picker-trigger--disabled');
+        } else {
+            if (!this.isEditableInput()) classes.push('pi-date-picker-trigger--readonly');
+            if (this.open() || this.focused()) classes.push('pi-date-picker-trigger--focused');
         }
-        const cursor = this.isEditableInput() ? '' : 'cursor-pointer';
-        return this.open() || this.focused()
-            ? `${base} ${cursor} border-pi-primary bg-pi-surface ring-2 ring-pi-primary/20`
-            : `${base} ${cursor} border-pi-border-strong bg-pi-surface hover:border-pi-border-hover`;
+        return classes.join(' ');
     });
 
     protected readonly inputClasses = computed(() => {
-        const base = 'w-full min-w-0 flex-1 bg-transparent font-mono outline-none';
+        const classes = ['pi-date-picker-input'];
         if (this.isDisabled()) {
-            return `${base} cursor-not-allowed text-pi-text-disabled placeholder:text-pi-text-disabled`;
+            classes.push('pi-date-picker-input--disabled');
+        } else if (!this.isEditableInput()) {
+            classes.push('pi-date-picker-input--readonly');
         }
-        const mode = this.isEditableInput() ? '' : 'cursor-pointer select-none caret-transparent';
-        return `${base} ${mode} text-pi-text placeholder:text-pi-text-muted`;
+        return classes.join(' ');
     });
 
     protected readonly calendarCells = computed(() => {
@@ -275,7 +281,7 @@ export class PiDatePicker implements ControlValueAccessor {
         }> = [];
 
         for (let i = 0; i < firstDay; i++) {
-            cells.push({ key: `empty-${i}`, day: null, iso: '', classes: 'h-8 w-8' });
+            cells.push({ key: `empty-${i}`, day: null, iso: '', classes: 'pi-date-picker-cell-empty' });
         }
 
         for (let d = 1; d <= daysInMonth; d++) {
@@ -284,19 +290,16 @@ export class PiDatePicker implements ControlValueAccessor {
             const inRange = Boolean(rangeStart && rangeEnd && iso > rangeStart && iso < rangeEnd);
             const isToday = iso === this.todayIso;
 
-            let cls =
-                'flex h-8 w-8 cursor-pointer items-center justify-center rounded-pi-md text-xs transition-colors ';
+            const classes = ['pi-date-picker-day'];
             if (isSelected) {
-                cls += 'bg-pi-primary font-semibold text-pi-primary-fg ';
+                classes.push('pi-date-picker-day--selected');
             } else if (inRange) {
-                cls += 'bg-pi-sweet font-medium text-pi-on-sweet ';
+                classes.push('pi-date-picker-day--in-range');
             } else if (isToday) {
-                cls += 'border border-pi-primary font-semibold text-pi-primary hover:bg-pi-surface-hover ';
-            } else {
-                cls += 'text-pi-text hover:bg-pi-surface-hover ';
+                classes.push('pi-date-picker-day--today');
             }
 
-            cells.push({ key: iso, day: d, iso, classes: cls });
+            cells.push({ key: iso, day: d, iso, classes: classes.join(' ') });
         }
 
         return cells;

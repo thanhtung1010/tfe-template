@@ -1,9 +1,13 @@
-<nav aria-label="Pagination" class="@container flex w-full flex-wrap items-center justify-between gap-3">
+<nav
+    [attr.aria-label]="ariaLabel()"
+    class="pi-pagination"
+    [class.pi-pagination--sm]="size() === 'sm'"
+>
     @if (simple()) {
-        <div class="flex items-center gap-2">
+        <div class="pi-pagination-simple">
             <button
                 type="button"
-                aria-label="Previous page"
+                [attr.aria-label]="prevPageAriaLabel()"
                 [disabled]="isPrevDisabled()"
                 [class]="prevIconButtonClasses()"
                 (click)="onPrev()"
@@ -14,7 +18,7 @@
             <input
                 type="text"
                 inputmode="numeric"
-                aria-label="Current page"
+                [attr.aria-label]="currentPageAriaLabel()"
                 [value]="currentPage()"
                 [disabled]="disabled()"
                 [class]="simpleInputClasses()"
@@ -24,13 +28,13 @@
                 (blur)="onPageInputCommit($event, false)"
             />
 
-            <span class="text-[13px] font-medium text-pi-text-muted select-none">
+            <span class="pi-pagination-simple-total">
                 / {{ totalPages() }}
             </span>
 
             <button
                 type="button"
-                aria-label="Next page"
+                [attr.aria-label]="nextPageAriaLabel()"
                 [disabled]="isNextDisabled()"
                 [class]="nextIconButtonClasses()"
                 (click)="onNext()"
@@ -40,15 +44,15 @@
         </div>
     } @else {
         <!-- Left Section: Page [currentPage] showing [currentLimit] items -->
-        <div class="flex flex-wrap items-center gap-1.5 text-[13px] text-pi-text-secondary">
-            <span>Page</span>
+        <div class="pi-pagination-info">
+            <span>{{ pageLabel() }}</span>
 
             <div #pageTriggerRef [class]="comboboxClasses()">
                 <input
                     type="text"
                     inputmode="numeric"
                     role="combobox"
-                    aria-label="Current page"
+                    [attr.aria-label]="currentPageAriaLabel()"
                     [attr.aria-expanded]="pageDropdownOpen()"
                     [value]="currentPage()"
                     [disabled]="disabled()"
@@ -60,7 +64,7 @@
                 />
                 <button
                     type="button"
-                    aria-label="Select page"
+                    [attr.aria-label]="selectPageAriaLabel()"
                     [disabled]="disabled()"
                     [class]="comboboxTriggerClasses()"
                     (click)="togglePageDropdown()"
@@ -69,14 +73,14 @@
                 </button>
             </div>
 
-            <span>showing</span>
+            <span>{{ showingLabel() }}</span>
 
             <div #limitTriggerRef [class]="comboboxClasses()">
                 <input
                     type="text"
                     inputmode="numeric"
                     role="combobox"
-                    aria-label="Items per page"
+                    [attr.aria-label]="itemsPerPageAriaLabel()"
                     [attr.aria-expanded]="limitDropdownOpen()"
                     [value]="effectivePageSize()"
                     [disabled]="disabled()"
@@ -88,7 +92,7 @@
                 />
                 <button
                     type="button"
-                    aria-label="Select items per page"
+                    [attr.aria-label]="selectItemsPerPageAriaLabel()"
                     [disabled]="disabled()"
                     [class]="comboboxTriggerClasses()"
                     (click)="toggleLimitDropdown()"
@@ -97,25 +101,25 @@
                 </button>
             </div>
 
-            <span>items</span>
+            <span>{{ itemsLabel() }}</span>
 
             @if (showTotal()) {
-                <span class="text-pi-text-muted">({{ totalRangeText() }})</span>
+                <span class="pi-pagination-total">({{ totalRangeText() }})</span>
             }
         </div>
 
         <!-- Right Section: Responsive Navigation Controls -->
         <!-- Wide (@md and up): Prev + numbered pages + Next -->
-        <div class="hidden @md:flex items-center gap-1.5">
+        <div class="pi-pagination-controls pi-pagination-controls--wide">
             <button
                 type="button"
-                aria-label="Previous page"
+                [attr.aria-label]="prevPageAriaLabel()"
                 [disabled]="isPrevDisabled()"
                 [class]="prevWideButtonClasses()"
                 (click)="onPrev()"
             >
                 <pi-icon name="chevron-left" [size]="iconSize()" />
-                <span>Prev</span>
+                <span>{{ prevLabel() }}</span>
             </button>
 
             @for (item of pageItems(); track $index) {
@@ -136,21 +140,21 @@
 
             <button
                 type="button"
-                aria-label="Next page"
+                [attr.aria-label]="nextPageAriaLabel()"
                 [disabled]="isNextDisabled()"
                 [class]="nextWideButtonClasses()"
                 (click)="onNext()"
             >
-                <span>Next</span>
+                <span>{{ nextLabel() }}</span>
                 <pi-icon name="chevron-right" [size]="iconSize()" />
             </button>
         </div>
 
         <!-- Medium (@sm to @md): icon-only < and > + compact page numbers -->
-        <div class="hidden @sm:flex @md:hidden items-center gap-1">
+        <div class="pi-pagination-controls pi-pagination-controls--medium">
             <button
                 type="button"
-                aria-label="Previous page"
+                [attr.aria-label]="prevPageAriaLabel()"
                 [disabled]="isPrevDisabled()"
                 [class]="prevIconButtonClasses()"
                 (click)="onPrev()"
@@ -176,7 +180,7 @@
 
             <button
                 type="button"
-                aria-label="Next page"
+                [attr.aria-label]="nextPageAriaLabel()"
                 [disabled]="isNextDisabled()"
                 [class]="nextIconButtonClasses()"
                 (click)="onNext()"
@@ -186,10 +190,10 @@
         </div>
 
         <!-- Small (below @sm): icon-only < and > with non-clickable currentPage/totalPages -->
-        <div class="flex @sm:hidden items-center gap-1.5">
+        <div class="pi-pagination-controls pi-pagination-controls--compact">
             <button
                 type="button"
-                aria-label="Previous page"
+                [attr.aria-label]="prevPageAriaLabel()"
                 [disabled]="isPrevDisabled()"
                 [class]="prevIconButtonClasses()"
                 (click)="onPrev()"
@@ -197,13 +201,13 @@
                 <pi-icon name="chevron-left" [size]="iconSize()" />
             </button>
 
-            <span class="pointer-events-none px-1.5 text-[13px] font-medium text-pi-text-secondary select-none tabular-nums">
+            <span class="pi-pagination-compact-status">
                 {{ currentPage() }}/{{ totalPages() }}
             </span>
 
             <button
                 type="button"
-                aria-label="Next page"
+                [attr.aria-label]="nextPageAriaLabel()"
                 [disabled]="isNextDisabled()"
                 [class]="nextIconButtonClasses()"
                 (click)="onNext()"
@@ -218,8 +222,8 @@
     <div
         #pagePanelRef
         role="listbox"
-        aria-label="Available pages"
-        class="fixed z-50 max-h-56 w-20 overflow-y-auto rounded-pi-lg border border-pi-border-strong bg-pi-surface p-1 shadow-xl"
+        [attr.aria-label]="availablePagesAriaLabel()"
+        class="pi-pagination-dropdown pi-pagination-dropdown--page"
         animate.enter="pi-unroll-down-enter"
         animate.leave="pi-unroll-down-leave"
         [style.top.px]="pageCoords().top"
@@ -231,13 +235,13 @@
                 type="button"
                 role="option"
                 [attr.aria-selected]="p === currentPage()"
-                class="flex h-8 w-full cursor-pointer items-center justify-between rounded-pi-sm px-2.5 text-[13px] tabular-nums transition-colors"
-                [class]="p === currentPage() ? 'bg-pi-bg-selected font-semibold text-pi-primary' : 'text-pi-text hover:bg-pi-surface-hover'"
+                class="pi-pagination-dropdown-option"
+                [class.pi-pagination-dropdown-option--selected]="p === currentPage()"
                 (click)="goToPage(p)"
             >
                 <span>{{ p }}</span>
                 @if (p === currentPage()) {
-                    <pi-icon name="check" [size]="13" class="shrink-0 text-pi-primary" />
+                    <pi-icon name="check" [size]="13" class="pi-pagination-dropdown-check" />
                 }
             </button>
         }
@@ -248,8 +252,8 @@
     <div
         #limitPanelRef
         role="listbox"
-        aria-label="Page size options"
-        class="fixed z-50 max-h-56 w-24 overflow-y-auto rounded-pi-lg border border-pi-border-strong bg-pi-surface p-1 shadow-xl"
+        [attr.aria-label]="pageSizeOptionsAriaLabel()"
+        class="pi-pagination-dropdown pi-pagination-dropdown--limit"
         animate.enter="pi-unroll-down-enter"
         animate.leave="pi-unroll-down-leave"
         [style.top.px]="limitCoords().top"
@@ -261,13 +265,13 @@
                 type="button"
                 role="option"
                 [attr.aria-selected]="opt === effectivePageSize()"
-                class="flex h-8 w-full cursor-pointer items-center justify-between rounded-pi-sm px-2.5 text-[13px] tabular-nums transition-colors"
-                [class]="opt === effectivePageSize() ? 'bg-pi-bg-selected font-semibold text-pi-primary' : 'text-pi-text hover:bg-pi-surface-hover'"
+                class="pi-pagination-dropdown-option"
+                [class.pi-pagination-dropdown-option--selected]="opt === effectivePageSize()"
                 (click)="selectPageSize(opt)"
             >
                 <span>{{ opt }}</span>
                 @if (opt === effectivePageSize()) {
-                    <pi-icon name="check" [size]="13" class="shrink-0 text-pi-primary" />
+                    <pi-icon name="check" [size]="13" class="pi-pagination-dropdown-check" />
                 }
             </button>
         }

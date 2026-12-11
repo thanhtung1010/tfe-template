@@ -2,17 +2,17 @@
     @if (isSplit()) {
         <button
             type="button"
-            aria-label="Decrease value"
+            [attr.aria-label]="decreaseAriaLabel()"
             [disabled]="!canDecrement()"
             [class]="splitBtnClasses()"
             (click)="onStepDown()"
         >
             <pi-icon name="minus" [size]="14" />
         </button>
-        <span class="h-full w-px shrink-0 bg-pi-border"></span>
+        <span class="pi-input-number-divider-v"></span>
     }
 
-    <div class="flex min-w-0 flex-1 items-center gap-1.5 px-3">
+    <div class="pi-input-number-field">
         @if (prefix(); as pre) {
             <span [class]="affixClasses()">{{ pre }}</span>
         }
@@ -43,10 +43,10 @@
     </div>
 
     @if (isSplit()) {
-        <span class="h-full w-px shrink-0 bg-pi-border"></span>
+        <span class="pi-input-number-divider-v"></span>
         <button
             type="button"
-            aria-label="Increase value"
+            [attr.aria-label]="increaseAriaLabel()"
             [disabled]="!canIncrement()"
             [class]="splitBtnClasses()"
             (click)="onStepUp()"
@@ -54,21 +54,21 @@
             <pi-icon name="plus" [size]="14" />
         </button>
     } @else if (isStacked()) {
-        <span class="h-full w-px shrink-0 bg-pi-border"></span>
-        <div class="flex h-full flex-col">
+        <span class="pi-input-number-divider-v"></span>
+        <div class="pi-input-number-stacked">
             <button
                 type="button"
-                aria-label="Increase value"
+                [attr.aria-label]="increaseAriaLabel()"
                 [disabled]="!canIncrement()"
                 [class]="stackedBtnClasses()"
                 (click)="onStepUp()"
             >
                 <pi-icon name="chevron-up" [size]="12" />
             </button>
-            <span class="h-px w-full bg-pi-border"></span>
+            <span class="pi-input-number-divider-h"></span>
             <button
                 type="button"
-                aria-label="Decrease value"
+                [attr.aria-label]="decreaseAriaLabel()"
                 [disabled]="!canDecrement()"
                 [class]="stackedBtnClasses()"
                 (click)="onStepDown()"

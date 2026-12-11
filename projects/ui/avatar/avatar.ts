@@ -10,32 +10,11 @@ import {
 import { IconComponent } from 'pi/icon';
 import { PI_AVATAR_SHAPE, PI_AVATAR_SIZE, PI_AVATAR_TONE } from './avatar.types';
 
-const SIZE_CLASSES: Record<PI_AVATAR_SIZE, string> = {
-    sm: 'size-6 text-[10px]',
-    md: 'size-8 text-xs',
-    lg: 'size-10 text-sm',
-    xl: 'size-12 text-base',
-};
-
 const ICON_SIZES: Record<PI_AVATAR_SIZE, number> = {
     sm: 13,
     md: 16,
     lg: 20,
     xl: 24,
-};
-
-const SHAPE_CLASSES: Record<PI_AVATAR_SHAPE, string> = {
-    circle: 'rounded-full',
-    square: 'rounded-pi-md',
-};
-
-const TONE_CLASSES: Record<PI_AVATAR_TONE, string> = {
-    default: 'bg-pi-bg-muted text-pi-text-secondary',
-    primary: 'bg-pi-primary-subtle text-pi-on-sweet',
-    success: 'bg-pi-success-bg text-pi-success-text',
-    warning: 'bg-pi-warning-bg text-pi-warning-text',
-    error: 'bg-pi-error-bg text-pi-error-text',
-    info: 'bg-pi-info-bg text-pi-info-text',
 };
 
 @Component({
@@ -65,7 +44,7 @@ export class AvatarComponent {
     private readonly _groupHidden = signal(false);
 
     protected readonly hostClasses = computed(() =>
-        this._groupHidden() ? 'hidden' : 'inline-flex shrink-0 align-middle'
+        this._groupHidden() ? 'pi-avatar-host pi-avatar-host--hidden' : 'pi-avatar-host'
     );
 
     protected readonly showImage = computed(() => Boolean(this.src()) && !this._imgFailed());
@@ -83,10 +62,10 @@ export class AvatarComponent {
 
     protected readonly containerClasses = computed(() =>
         [
-            'relative inline-flex shrink-0 items-center justify-center overflow-hidden font-semibold select-none',
-            SIZE_CLASSES[this.size()],
-            SHAPE_CLASSES[this.shape()],
-            TONE_CLASSES[this.tone()],
+            'pi-avatar',
+            `pi-avatar--${this.size()}`,
+            `pi-avatar--${this.shape()}`,
+            `pi-avatar--${this.tone()}`,
         ].join(' ')
     );
 

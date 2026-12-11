@@ -1,0 +1,22 @@
+{
+    "name": "@pi/navigation",
+    "version": "0.0.1",
+    "description": "Navigation components (anchor, breadcrumb, dropdown, float-button, menu, page-header, tabs) for @pi.",
+    "license": "MIT",
+    "sideEffects": [
+        "*.css"
+    ],
+    "peerDependencies": {
+        "@angular/common": ">=22.0.0",
+        "@angular/core": ">=22.0.0",
+        "@pi/base": "^0.0.1"
+    },
+    "dependencies": {
+        "tslib": "^2.3.0"
+    },
+    "exports": {
+        "./navigation.css": {
+            "default": "./styles/navigation.css"
+        }
+    }
+}

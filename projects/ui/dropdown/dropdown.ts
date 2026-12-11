@@ -19,7 +19,7 @@ import { IPiDropdownItem } from './dropdown.types';
     selector: 'pi-dropdown',
     imports: [IconComponent],
     template: `
-        <span #triggerRef class="inline-flex" (click)="toggle()">
+        <span #triggerRef class="pi-dropdown-trigger" (click)="toggle()">
             <ng-content />
         </span>
 
@@ -27,7 +27,7 @@ import { IPiDropdownItem } from './dropdown.types';
             <div
                 #panelRef
                 role="menu"
-                class="fixed z-50 w-56 rounded-pi-lg border border-pi-border-strong bg-pi-surface p-1.5 shadow-xl"
+                class="pi-dropdown-panel"
                 [animate.enter]="enterClass()"
                 [animate.leave]="leaveClass()"
                 [style.top.px]="coords().top"
@@ -36,7 +36,7 @@ import { IPiDropdownItem } from './dropdown.types';
             >
                 @for (item of renderedItems(); track item.key) {
                     @if (item.dividerBefore) {
-                        <div class="my-1 h-px w-full bg-pi-border"></div>
+                        <div class="pi-dropdown-divider"></div>
                     }
                     <button
                         type="button"
@@ -45,14 +45,14 @@ import { IPiDropdownItem } from './dropdown.types';
                         [class]="item.classes"
                         (click)="onSelect(item)"
                     >
-                        <span class="flex min-w-0 items-center gap-2">
+                        <span class="pi-dropdown-item-main">
                             @if (item.icon) {
-                                <pi-icon [name]="item.icon" [size]="14" class="shrink-0" />
+                                <pi-icon [name]="item.icon" [size]="14" class="pi-dropdown-item-icon" />
                             }
-                            <span class="truncate">{{ item.label }}</span>
+                            <span class="pi-dropdown-item-label">{{ item.label }}</span>
                         </span>
                         @if (item.shortcut) {
-                            <span class="font-mono text-[11px] opacity-70">{{ item.shortcut }}</span>
+                            <span class="pi-dropdown-item-shortcut">{{ item.shortcut }}</span>
                         }
                     </button>
                 }
@@ -61,7 +61,7 @@ import { IPiDropdownItem } from './dropdown.types';
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'inline-block',
+        class: 'pi-dropdown',
     },
 })
 export class PiDropdown {
@@ -101,15 +101,13 @@ export class PiDropdown {
 
     protected readonly renderedItems = computed(() =>
         this.items().map((item) => {
-            const base =
-                'flex h-8 w-full items-center justify-between gap-2 rounded-pi-sm px-2.5 text-[13px] font-medium transition-colors ';
-            let tone = 'cursor-pointer text-pi-text hover:bg-pi-surface-hover';
+            const classes = ['pi-dropdown-item'];
             if (item.disabled) {
-                tone = 'cursor-not-allowed text-pi-text-disabled';
+                classes.push('pi-dropdown-item--disabled');
             } else if (item.danger) {
-                tone = 'cursor-pointer text-pi-error hover:bg-pi-error-bg';
+                classes.push('pi-dropdown-item--danger');
             }
-            return { ...item, classes: base + tone };
+            return { ...item, classes: classes.join(' ') };
         })
     );
 

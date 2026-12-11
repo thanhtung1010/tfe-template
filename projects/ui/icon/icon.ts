@@ -60,9 +60,7 @@ export class IconComponent {
         });
     }
 
-    protected readonly hostClasses = computed(
-        () => 'inline-flex shrink-0 items-center justify-center leading-none align-middle'
-    );
+    protected readonly hostClasses = computed(() => 'pi-icon');
 
     protected readonly resolvedWidth = computed(() => {
         const size = this.size();

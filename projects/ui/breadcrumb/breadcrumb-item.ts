@@ -16,7 +16,7 @@ import { IconComponent } from 'pi/icon';
     templateUrl: './breadcrumb-item.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'inline-flex items-center',
+        class: 'pi-breadcrumb-item-host',
     },
 })
 export class BreadcrumbItemComponent {
@@ -34,18 +34,17 @@ export class BreadcrumbItemComponent {
     protected readonly hasHref = computed(() => this.href() !== undefined && !this.hasRouterLink() && !this.active() && !this.disabled());
 
     protected readonly itemClasses = computed(() => {
-        const base = 'inline-flex items-center gap-1.5 rounded-pi-sm px-1.5 py-0.5 text-sm transition-colors';
         if (this.active()) {
-            return `${base} bg-pi-bg-subtle font-semibold text-pi-text`;
+            return 'pi-breadcrumb-item pi-breadcrumb-item--active';
         }
         if (this.disabled()) {
-            return `${base} cursor-not-allowed text-pi-text-disabled`;
+            return 'pi-breadcrumb-item pi-breadcrumb-item--disabled';
         }
-        return `${base} text-pi-text-muted hover:bg-pi-bg-subtle hover:text-pi-text`;
+        return 'pi-breadcrumb-item';
     });
 
     protected readonly iconClasses = computed(() =>
-        this.active() ? 'shrink-0 text-pi-primary' : 'shrink-0 text-pi-text-muted'
+        this.active() ? 'pi-breadcrumb-item-icon pi-breadcrumb-item-icon--active' : 'pi-breadcrumb-item-icon'
     );
 
     protected onClick(event: MouseEvent): void {

@@ -1,0 +1,70 @@
+<div role="tree" class="pi-tree">
+    <ng-container [ngTemplateOutlet]="treeNodes" [ngTemplateOutletContext]="{ $implicit: renderedTree() }" />
+</div>
+
+<ng-template #treeNodes let-list>
+    @for (row of list; track row.key) {
+        <div
+            role="treeitem"
+            [attr.aria-expanded]="row.hasChildren ? row.isExpanded : null"
+            [attr.aria-selected]="row.isSelected"
+            class="pi-tree-item"
+            [class.pi-tree-item--selected]="row.isSelected"
+            [style.padding-left.px]="8 + row.indentPx"
+        >
+            @if (row.hasChildren) {
+                <button
+                    type="button"
+                    [attr.aria-label]="expandAriaLabel()"
+                    class="pi-tree-expander"
+                    (click)="toggleExpand(row.key)"
+                >
+                    <pi-icon name="chevron-right" [size]="14" [class]="row.chevronClasses" />
+                </button>
+            } @else {
+                <span class="pi-tree-expander-spacer"></span>
+            }
+
+            @if (checkable()) {
+                <pi-checkbox
+                    size="sm"
+                    [ariaLabel]="checkAriaLabel()"
+                    [disabled]="row.disabled"
+                    [checked]="row.isChecked"
+                    [indeterminate]="row.isIndeterminate"
+                    (checkedChange)="toggleCheck(row.node, row.isChecked)"
+                />
+            }
+
+            <button
+                type="button"
+                [disabled]="row.disabled"
+                class="pi-tree-node-btn"
+                (click)="selectNode(row.node)"
+            >
+                <pi-icon
+                    [name]="row.iconName"
+                    [size]="15"
+                    class="pi-tree-node-icon"
+                />
+                <span class="pi-tree-node-label">{{ row.title }}</span>
+            </button>
+        </div>
+
+        @if (row.hasChildren) {
+            <div
+                [class]="subtreeGridClasses()"
+                [class.pi-tree-subtree--expanded]="row.isExpanded"
+                [attr.aria-hidden]="!row.isExpanded"
+                [attr.inert]="!row.isExpanded ? '' : null"
+            >
+                <div class="pi-tree-subtree-overflow">
+                    <ng-container
+                        [ngTemplateOutlet]="treeNodes"
+                        [ngTemplateOutletContext]="{ $implicit: row.children }"
+                    />
+                </div>
+            </div>
+        }
+    }
+</ng-template>

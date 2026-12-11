@@ -1,0 +1,31 @@
+<div [class]="cardClasses()">
+    @if (hasCover()) {
+        <div class="pi-card-cover">
+            <ng-content select="[piCardCover]" />
+        </div>
+    }
+
+    @if (hasHeader()) {
+        <div [class]="headerClasses()">
+            @if (title()) {
+                <h3 class="pi-card-title">{{ title() }}</h3>
+            }
+            <div class="pi-card-extra">
+                @if (extra()) {
+                    <span class="pi-card-extra-text">{{ extra() }}</span>
+                }
+                <ng-content select="[piCardExtra]" />
+            </div>
+        </div>
+    }
+
+    <div [class]="bodyClasses()">
+        <ng-content />
+    </div>
+
+    @if (hasFooter()) {
+        <div [class]="footerClasses()">
+            <ng-content select="[piCardFooter]" />
+        </div>
+    }
+</div>

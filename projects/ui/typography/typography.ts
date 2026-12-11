@@ -20,19 +20,19 @@ import {
 } from './typography.types';
 
 const VARIANT_CLASSES: Record<PI_TYPOGRAPHY_VARIANT, string> = {
-    h1: 'text-[40px] leading-[46px] sm:text-[64px] sm:leading-[68px] tracking-[-0.02em]',
-    h2: 'text-[34px] leading-[40px] sm:text-[48px] sm:leading-[54px] tracking-[-0.02em]',
-    h3: 'text-[28px] leading-[36px] sm:text-[36px] sm:leading-[44px] tracking-[-0.015em]',
-    h4: 'text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] tracking-[-0.01em]',
-    h5: 'text-[20px] leading-[28px] tracking-[-0.01em]',
-    subtitle1: 'text-[17px] leading-[24px]',
-    subtitle2: 'text-[15px] leading-[22px]',
-    subtitle3: 'text-[13px] leading-[18px]',
-    body1: 'text-[17px] leading-[26px]',
-    body2: 'text-[15px] leading-[22px]',
-    body3: 'text-[13px] leading-[20px]',
-    caption1: 'text-[12px] leading-[16px] tracking-[0.01em]',
-    caption2: 'text-[11px] leading-[14px] tracking-[0.01em]',
+    h1: 'pi-typography--h1',
+    h2: 'pi-typography--h2',
+    h3: 'pi-typography--h3',
+    h4: 'pi-typography--h4',
+    h5: 'pi-typography--h5',
+    subtitle1: 'pi-typography--subtitle1',
+    subtitle2: 'pi-typography--subtitle2',
+    subtitle3: 'pi-typography--subtitle3',
+    body1: 'pi-typography--body1',
+    body2: 'pi-typography--body2',
+    body3: 'pi-typography--body3',
+    caption1: 'pi-typography--caption1',
+    caption2: 'pi-typography--caption2',
 };
 
 const DEFAULT_WEIGHT_BY_VARIANT: Record<PI_TYPOGRAPHY_VARIANT, PI_TYPOGRAPHY_WEIGHT> = {
@@ -52,21 +52,21 @@ const DEFAULT_WEIGHT_BY_VARIANT: Record<PI_TYPOGRAPHY_VARIANT, PI_TYPOGRAPHY_WEI
 };
 
 const WEIGHT_CLASSES: Record<PI_TYPOGRAPHY_WEIGHT, string> = {
-    normal: 'font-normal',
-    medium: 'font-medium',
-    semibold: 'font-semibold',
-    bold: 'font-bold',
+    normal: 'pi-typography--weight-normal',
+    medium: 'pi-typography--weight-medium',
+    semibold: 'pi-typography--weight-semibold',
+    bold: 'pi-typography--weight-bold',
 };
 
 const COLOR_CLASSES: Record<PI_TYPOGRAPHY_COLOR, string> = {
-    primary: 'text-pi-text',
-    secondary: 'text-pi-text-secondary',
-    tertiary: 'text-pi-text-muted',
-    disabled: 'text-pi-text-disabled',
-    highlight: 'text-pi-highlight',
-    success: 'text-pi-success',
-    warning: 'text-pi-warning',
-    danger: 'text-pi-error',
+    primary: 'pi-typography--color-primary',
+    secondary: 'pi-typography--color-secondary',
+    tertiary: 'pi-typography--color-tertiary',
+    disabled: 'pi-typography--color-disabled',
+    highlight: 'pi-typography--color-highlight',
+    success: 'pi-typography--color-success',
+    warning: 'pi-typography--color-warning',
+    danger: 'pi-typography--color-danger',
 };
 
 function transformEllipsis(value: unknown): boolean | number {
@@ -122,6 +122,8 @@ export class TypographyComponent {
     readonly copyable = input<boolean | string, unknown>(false, {
         transform: transformCopyable,
     });
+    readonly copyLabel = input<string>('Copy text');
+    readonly copiedLabel = input<string>('Copied to clipboard');
 
     readonly copied = output<string>();
 
@@ -137,7 +139,7 @@ export class TypographyComponent {
     );
 
     protected readonly copyButtonLabel = computed(() =>
-        this._justCopied() ? 'Copied to clipboard' : 'Copy text'
+        this._justCopied() ? this.copiedLabel() : this.copyLabel()
     );
 
     protected readonly lineClampStyle = computed<number | null>(() => {
@@ -151,17 +153,18 @@ export class TypographyComponent {
         const ell = this.ellipsis();
 
         const classes = [
+            'pi-typography',
             VARIANT_CLASSES[variant],
             WEIGHT_CLASSES[resolvedWeight],
             COLOR_CLASSES[this.color()],
         ];
 
         if (this.isCopyable()) {
-            classes.push('inline-flex items-center min-w-0 max-w-full');
+            classes.push('pi-typography--copyable');
         } else if (ell !== false) {
-            classes.push('block min-w-0 max-w-full');
+            classes.push('pi-typography--ellipsis-host');
         } else if (this._isCustomTag && !this.code()) {
-            classes.push('block');
+            classes.push('pi-typography--block');
         }
 
         return classes.join(' ');
@@ -171,20 +174,18 @@ export class TypographyComponent {
         const classes: string[] = [];
 
         if (this.underline() && this.delete()) {
-            classes.push('[text-decoration-line:underline_line-through] underline-offset-4');
+            classes.push('pi-typography-content--underline-delete');
         } else if (this.underline()) {
-            classes.push('underline underline-offset-4');
+            classes.push('pi-typography-content--underline');
         } else if (this.delete()) {
-            classes.push('line-through');
+            classes.push('pi-typography-content--delete');
         }
 
         const ell = this.ellipsis();
         if (ell === true || ell === 1) {
-            classes.push('block min-w-0 overflow-hidden text-ellipsis whitespace-nowrap');
+            classes.push('pi-typography-content--ellipsis-single');
         } else if (typeof ell === 'number' && ell >= 2) {
-            classes.push(
-                'overflow-hidden [display:-webkit-box] [-webkit-box-orient:vertical]'
-            );
+            classes.push('pi-typography-content--ellipsis-multi');
         }
 
         return classes.join(' ');

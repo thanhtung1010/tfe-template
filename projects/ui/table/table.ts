@@ -37,7 +37,7 @@ function parsePixelWidth(width: string | undefined): number {
     templateUrl: './table.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'block w-full',
+        class: 'pi-table-host',
     },
 })
 export class PiTable {
@@ -50,6 +50,8 @@ export class PiTable {
     readonly selectedKeys = model<readonly string[]>([]);
     readonly loading = input(false, { transform: booleanAttribute });
     readonly emptyText = input<string>('No matching records');
+    readonly totalPrefixText = input<string>('Total');
+    readonly totalSuffixText = input<string>('items');
     readonly page = model<number>(1);
     readonly pageSize = model<number>(10);
     readonly showPagination = input(true, { transform: booleanAttribute });
@@ -72,17 +74,17 @@ export class PiTable {
         this.columns().some((col) => col.fixed === 'left')
     );
 
-    protected readonly selectionHeaderClasses = computed(() => {
-        const base = 'w-12 min-w-12 max-w-12 box-border px-3 py-3';
-        return this.hasLeftFixed()
-            ? `${base} sticky left-0 z-20 bg-pi-bg-subtle`
-            : base;
-    });
+    protected readonly selectionHeaderClasses = computed(() =>
+        this.hasLeftFixed()
+            ? 'pi-table-selection-th pi-table-sticky-left-th'
+            : 'pi-table-selection-th'
+    );
 
-    protected readonly selectionCellBaseClasses = computed(() => {
-        const base = 'w-12 min-w-12 max-w-12 box-border px-3 py-3';
-        return this.hasLeftFixed() ? `${base} sticky left-0 z-10` : base;
-    });
+    protected readonly selectionCellBaseClasses = computed(() =>
+        this.hasLeftFixed()
+            ? 'pi-table-selection-td pi-table-sticky-left-td'
+            : 'pi-table-selection-td'
+    );
 
     protected readonly columnMeta = computed(() => {
         const cols = this.columns();
@@ -127,17 +129,17 @@ export class PiTable {
 
             const upIconClasses =
                 activeDir === 'asc'
-                    ? '-mb-0.5 text-pi-primary opacity-100'
+                    ? 'pi-table-sort-up pi-table-sort--active'
                     : activeDir === 'desc'
-                      ? '-mb-0.5 text-pi-text-muted opacity-25'
-                      : '-mb-0.5 text-pi-text-secondary opacity-70';
+                      ? 'pi-table-sort-up pi-table-sort--dim'
+                      : 'pi-table-sort-up';
 
             const downIconClasses =
                 activeDir === 'desc'
-                    ? '-mt-0.5 text-pi-primary opacity-100'
+                    ? 'pi-table-sort-down pi-table-sort--active'
                     : activeDir === 'asc'
-                      ? '-mt-0.5 text-pi-text-muted opacity-25'
-                      : '-mt-0.5 text-pi-text-secondary opacity-70';
+                      ? 'pi-table-sort-down pi-table-sort--dim'
+                      : 'pi-table-sort-down';
 
             const leftPx = leftOffsets[idx];
             const rightPx = rightOffsets[idx];
@@ -147,20 +149,18 @@ export class PiTable {
 
             let edgeShadow = '';
             if (idx === lastLeftIdx) {
-                edgeShadow =
-                    'border-r border-pi-border shadow-[4px_0_8px_-4px_rgba(0,0,0,0.12)]';
+                edgeShadow = 'pi-table-edge-left';
             } else if (idx === firstRightIdx) {
-                edgeShadow =
-                    'border-l border-pi-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.12)]';
+                edgeShadow = 'pi-table-edge-right';
             }
 
             const headerClasses = isFixed
-                ? `sticky z-20 bg-pi-bg-subtle px-4 py-3 font-semibold text-pi-text-secondary whitespace-nowrap ${edgeShadow}`
-                : 'px-4 py-3 font-semibold text-pi-text-secondary whitespace-nowrap';
+                ? `pi-table-th pi-table-sticky-th ${edgeShadow}`.trim()
+                : 'pi-table-th';
 
             const cellStickyClasses = isFixed
-                ? `sticky z-10 px-4 py-3 text-pi-text ${edgeShadow}`
-                : 'px-4 py-3 text-pi-text';
+                ? `pi-table-td pi-table-sticky-td ${edgeShadow}`.trim()
+                : 'pi-table-td';
 
             return {
                 col,
@@ -187,7 +187,12 @@ export class PiTable {
 
     protected readonly skeletonRows = computed(() => {
         const count = Math.min(Math.max(this.pageSize(), 1), 5);
-        const widths = ['w-3/4', 'w-2/3', 'w-4/5', 'w-1/2'];
+        const widths = [
+            'pi-table-skeleton-bar--w75',
+            'pi-table-skeleton-bar--w66',
+            'pi-table-skeleton-bar--w80',
+            'pi-table-skeleton-bar--w50',
+        ];
         const meta = this.columnMeta();
 
         return Array.from({ length: count }, (_, rowIdx) => ({
@@ -195,7 +200,7 @@ export class PiTable {
             cells: meta.map((m, colIdx) => ({
                 key: `${rowIdx}-${m.col.key}`,
                 meta: m,
-                barClass: `pi-skeleton h-3.5 rounded-md ${widths[(rowIdx + colIdx) % widths.length]}`,
+                barClass: `pi-skeleton pi-table-skeleton-bar ${widths[(rowIdx + colIdx) % widths.length]}`,
             })),
         }));
     });
@@ -215,8 +220,8 @@ export class PiTable {
             const rk = String(row[keyField] ?? idx);
             const isSelected = selected.has(rk);
             const stickyBg = isSelected
-                ? 'bg-pi-bg-selected'
-                : 'bg-pi-surface group-hover:bg-pi-bg-subtle';
+                ? 'pi-table-sticky-bg--selected'
+                : 'pi-table-sticky-bg';
 
             return {
                 key: rk,

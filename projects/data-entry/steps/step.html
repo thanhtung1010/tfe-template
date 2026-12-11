@@ -1,0 +1,88 @@
+<ng-template #stepContent>
+    <ng-content />
+</ng-template>
+
+@if (isVertical()) {
+    <div class="pi-step-vertical-row">
+        <div class="pi-step-rail">
+            <button
+                type="button"
+                [disabled]="!isClickable()"
+                [class]="indicatorClasses()"
+                [attr.aria-current]="resolvedStatus() === 'process' ? 'step' : null"
+                (click)="onSelect()"
+            >
+                @if (icon(); as customIcon) {
+                    <pi-icon [name]="customIcon" [size]="iconSize()" [animate.enter]="iconEnterClass()" />
+                } @else if (showCheckIcon()) {
+                    <pi-icon name="check" [size]="iconSize()" [animate.enter]="iconEnterClass()" />
+                } @else if (showErrorIcon()) {
+                    <pi-icon name="x" [size]="iconSize()" [animate.enter]="iconEnterClass()" />
+                } @else {
+                    <span [animate.enter]="iconEnterClass()">{{ displayNumber() }}</span>
+                }
+            </button>
+
+            @if (!isLast()) {
+                <div class="pi-step-connector pi-step-connector--vertical">
+                    <div [class]="verticalConnectorFillClasses()"></div>
+                </div>
+            }
+        </div>
+
+        <div class="pi-step-vertical-body">
+            <button
+                type="button"
+                [disabled]="!isClickable()"
+                class="pi-step-trigger pi-step-trigger--vertical"
+                (click)="onSelect()"
+            >
+                <div [class]="titleClasses()">{{ title() }}</div>
+                @if (description(); as desc) {
+                    <div [class]="descriptionClasses()">{{ desc }}</div>
+                }
+            </button>
+
+            @if (isCurrent()) {
+                @if (contentTemplate(); as tpl) {
+                    <div [animate.enter]="panelEnterClass()" class="pi-step-panel">
+                        <ng-container [ngTemplateOutlet]="tpl" />
+                    </div>
+                }
+            }
+        </div>
+    </div>
+} @else {
+    <button
+        type="button"
+        [disabled]="!isClickable()"
+        [class]="triggerClasses()"
+        [attr.aria-current]="resolvedStatus() === 'process' ? 'step' : null"
+        (click)="onSelect()"
+    >
+        <span [class]="indicatorClasses()">
+            @if (icon(); as customIcon) {
+                <pi-icon [name]="customIcon" [size]="iconSize()" [animate.enter]="iconEnterClass()" />
+            } @else if (showCheckIcon()) {
+                <pi-icon name="check" [size]="iconSize()" [animate.enter]="iconEnterClass()" />
+            } @else if (showErrorIcon()) {
+                <pi-icon name="x" [size]="iconSize()" [animate.enter]="iconEnterClass()" />
+            } @else {
+                <span [animate.enter]="iconEnterClass()">{{ displayNumber() }}</span>
+            }
+        </span>
+
+        <span class="pi-step-heading">
+            <span [class]="titleClasses()">{{ title() }}</span>
+            @if (description(); as desc) {
+                <span [class]="descriptionClasses()">{{ desc }}</span>
+            }
+        </span>
+    </button>
+
+    @if (!isLast()) {
+        <div class="pi-step-connector pi-step-connector--horizontal">
+            <div [class]="horizontalConnectorFillClasses()"></div>
+        </div>
+    }
+}

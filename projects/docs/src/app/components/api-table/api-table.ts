@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 export interface IApiTableRow {
     readonly name: string;
@@ -10,6 +11,7 @@ export interface IApiTableRow {
 
 @Component({
     selector: 'docs-api-table',
+    imports: [TranslatePipe],
     templateUrl: './api-table.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -17,6 +19,6 @@ export interface IApiTableRow {
     },
 })
 export class ApiTableComponent {
-    readonly title = input<string>('API Reference');
+    readonly title = input<string>('API_TABLE.TITLE');
     readonly rows = input.required<readonly IApiTableRow[]>();
 }

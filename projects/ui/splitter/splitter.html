@@ -18,7 +18,7 @@
                 [attr.aria-valuenow]="item.ariaValueNow"
                 aria-valuemin="0"
                 aria-valuemax="100"
-                aria-label="Resize panels"
+                [attr.aria-label]="resizeAriaLabel()"
                 [class]="item.barClasses"
                 (pointerdown)="onBarPointerDown($event, item.index)"
                 (keydown)="onBarKeyDown($event, item.index)"
@@ -27,7 +27,7 @@
                     <button
                         type="button"
                         [attr.aria-label]="item.prevButtonLabel"
-                        class="z-10 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-pi-border-strong bg-pi-surface text-pi-text-secondary transition-colors hover:border-pi-primary hover:text-pi-highlight"
+                        class="pi-splitter-collapse-btn"
                         (pointerdown)="onStopProp($event)"
                         (click)="onCollapsePrev(item.index)"
                     >
@@ -41,7 +41,7 @@
                     <button
                         type="button"
                         [attr.aria-label]="item.nextButtonLabel"
-                        class="z-10 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-pi-border-strong bg-pi-surface text-pi-text-secondary transition-colors hover:border-pi-primary hover:text-pi-highlight"
+                        class="pi-splitter-collapse-btn"
                         (pointerdown)="onStopProp($event)"
                         (click)="onCollapseNext(item.index)"
                     >

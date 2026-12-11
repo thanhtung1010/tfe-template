@@ -122,75 +122,28 @@ export class StepComponent {
     protected readonly iconSize = computed(() => (this.isSmall() ? 13 : 15));
 
     protected readonly hostClasses = computed(() => {
-        if (this.isVertical()) return 'block w-full';
-        return this.isLast() ? 'flex shrink-0 items-center' : 'flex min-w-0 flex-1 items-center';
+        const classes = ['pi-step'];
+        if (this.isVertical()) classes.push('pi-step--vertical');
+        if (this.isLast()) classes.push('pi-step--last');
+        if (this.isSmall()) classes.push('pi-step--sm');
+        if (this.animated()) classes.push('pi-step--animated');
+        if (this.isClickable()) classes.push('pi-step--clickable');
+        if (this.disabled()) classes.push('pi-step--disabled');
+        classes.push(`pi-step--${this.resolvedStatus()}`);
+        return classes.join(' ');
     });
 
-    protected readonly triggerClasses = computed(() => {
-        const base = 'inline-flex items-start gap-2.5 text-left transition-opacity';
-        const align = this.isVertical() ? 'items-start' : 'items-center';
-        const cursor = this.isClickable()
-            ? 'cursor-pointer hover:opacity-85'
-            : this.disabled()
-              ? 'cursor-not-allowed opacity-60'
-              : 'cursor-default';
-        return `${base} ${align} ${cursor}`;
-    });
+    protected readonly triggerClasses = computed(() => 'pi-step-trigger');
 
-    protected readonly indicatorClasses = computed(() => {
-        const dim = this.isSmall() ? 'h-6 w-6 text-xs' : 'h-8 w-8 text-[13px]';
-        const trans = this.animated()
-            ? 'transition-[background-color,border-color,color,transform] duration-200 ease-out'
-            : 'transition-none';
-        const base = `inline-flex shrink-0 items-center justify-center rounded-full font-semibold ${trans} ${dim}`;
+    protected readonly indicatorClasses = computed(() => 'pi-step-indicator');
 
-        switch (this.resolvedStatus()) {
-            case 'finish':
-                return `${base} border border-pi-primary bg-pi-sweet text-pi-primary`;
-            case 'process':
-                return `${base} bg-pi-primary text-pi-primary-fg`;
-            case 'error':
-                return `${base} border border-pi-error bg-pi-error-bg text-pi-error`;
-            case 'wait':
-            default:
-                return `${base} border border-pi-border-strong bg-pi-bg-subtle text-pi-text-muted`;
-        }
-    });
+    protected readonly titleClasses = computed(() => 'pi-step-title');
 
-    protected readonly titleClasses = computed(() => {
-        const textSize = this.isSmall() ? 'text-[13px]' : 'text-sm';
-        const trans = this.animated() ? 'transition-colors duration-200' : 'transition-none';
-        switch (this.resolvedStatus()) {
-            case 'error':
-                return `${textSize} ${trans} font-semibold text-pi-error`;
-            case 'process':
-                return `${textSize} ${trans} font-semibold text-pi-text`;
-            case 'finish':
-                return `${textSize} ${trans} font-medium text-pi-text`;
-            case 'wait':
-            default:
-                return `${textSize} ${trans} font-medium text-pi-text-muted`;
-        }
-    });
+    protected readonly descriptionClasses = computed(() => 'pi-step-description');
 
-    protected readonly descriptionClasses = computed(() => {
-        const trans = this.animated() ? 'transition-colors duration-200' : 'transition-none';
-        return this.resolvedStatus() === 'error'
-            ? `text-xs leading-4 ${trans} text-pi-error-text`
-            : `text-xs leading-4 ${trans} text-pi-text-muted`;
-    });
+    protected readonly horizontalConnectorFillClasses = computed(() => 'pi-step-connector-fill pi-step-connector-fill--horizontal');
 
-    protected readonly horizontalConnectorFillClasses = computed(() => {
-        const trans = this.animated() ? 'transition-transform duration-250 ease-out' : 'transition-none';
-        const scale = this.resolvedStatus() === 'finish' ? 'scale-x-100' : 'scale-x-0';
-        return `absolute inset-0 origin-left rounded-full bg-pi-primary ${trans} ${scale}`;
-    });
-
-    protected readonly verticalConnectorFillClasses = computed(() => {
-        const trans = this.animated() ? 'transition-transform duration-250 ease-out' : 'transition-none';
-        const scale = this.resolvedStatus() === 'finish' ? 'scale-y-100' : 'scale-y-0';
-        return `absolute inset-0 origin-top rounded-full bg-pi-primary ${trans} ${scale}`;
-    });
+    protected readonly verticalConnectorFillClasses = computed(() => 'pi-step-connector-fill pi-step-connector-fill--vertical');
 
     protected onSelect(): void {
         if (!this.isClickable() || !this._ctx) return;

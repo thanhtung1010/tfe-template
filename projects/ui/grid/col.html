@@ -1,3 +1,10 @@
-<div [class]="innerClasses()">
+<div
+    [class]="innerClasses()"
+    [style.--pi-col-start]="baseStart()"
+    [style.--pi-col-start-sm]="smStart()"
+    [style.--pi-col-start-md]="mdStart()"
+    [style.--pi-col-start-lg]="lgStart()"
+    [style.--pi-col-start-xl]="xlStart()"
+>
     <ng-content />
 </div>

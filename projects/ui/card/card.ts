@@ -22,7 +22,7 @@ export class PiCardFooterDirective {}
     templateUrl: './card.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'block',
+        class: 'pi-card-host',
     },
 })
 export class PiCard {
@@ -43,27 +43,15 @@ export class PiCard {
     protected readonly hasFooter = computed(() => Boolean(this.footerSlot()));
 
     protected readonly cardClasses = computed(() => {
-        const base = 'overflow-hidden rounded-pi-lg bg-pi-surface transition-all duration-150';
-        const borderCls = this.bordered() ? 'border border-pi-border' : '';
-        const hoverCls = this.hoverable()
-            ? 'hover:border-pi-border-hover hover:shadow-md cursor-pointer'
-            : '';
-        return [base, borderCls, hoverCls].filter(Boolean).join(' ');
+        const classes = ['pi-card', `pi-card--${this.size()}`];
+        if (this.bordered()) classes.push('pi-card--bordered');
+        if (this.hoverable()) classes.push('pi-card--hoverable');
+        return classes.join(' ');
     });
 
-    protected readonly headerClasses = computed(() =>
-        this.size() === 'sm'
-            ? 'flex items-center justify-between gap-3 border-b border-pi-border px-4 py-3'
-            : 'flex items-center justify-between gap-3 border-b border-pi-border px-5 py-3.5'
-    );
+    protected readonly headerClasses = computed(() => 'pi-card-header');
 
-    protected readonly bodyClasses = computed(() =>
-        this.size() === 'sm' ? 'p-4 text-[13px] text-pi-text-secondary' : 'p-5 text-sm text-pi-text-secondary'
-    );
+    protected readonly bodyClasses = computed(() => 'pi-card-body');
 
-    protected readonly footerClasses = computed(() =>
-        this.size() === 'sm'
-            ? 'border-t border-pi-border bg-pi-bg-subtle px-4 py-2.5'
-            : 'border-t border-pi-border bg-pi-bg-subtle px-5 py-3'
-    );
+    protected readonly footerClasses = computed(() => 'pi-card-footer');
 }

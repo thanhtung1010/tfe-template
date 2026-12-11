@@ -4,9 +4,9 @@
 
 <div [class]="wrapperClasses()">
     @if (prefixIcon(); as icon) {
-        <pi-icon [name]="icon" [size]="iconSize()" class="text-pi-text-muted" />
+        <pi-icon [name]="icon" [size]="iconSize()" class="pi-input-affix-icon" />
     }
-    <span class="inline-flex items-center text-pi-text-muted empty:hidden">
+    <span class="pi-input-affix-slot">
         <ng-content select="[piPrefix]" />
     </span>
 
@@ -33,8 +33,8 @@
     @if (showClearButton()) {
         <button
             type="button"
-            aria-label="Clear input"
-            class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-pi-text-muted transition-colors hover:text-pi-text-secondary"
+            [attr.aria-label]="clearAriaLabel()"
+            class="pi-input-action-btn pi-input-action-btn--clear"
             (click)="onClear()"
         >
             <pi-icon name="circle-x" [size]="iconSize()" />
@@ -45,7 +45,7 @@
         <button
             type="button"
             [attr.aria-label]="passwordToggleLabel()"
-            class="inline-flex shrink-0 cursor-pointer items-center justify-center text-pi-text-muted transition-colors hover:text-pi-text-secondary"
+            class="pi-input-action-btn"
             (click)="onTogglePassword()"
         >
             <pi-icon [name]="passwordIconName()" [size]="iconSize()" />
@@ -53,14 +53,14 @@
     }
 
     @if (countText(); as count) {
-        <span class="shrink-0 text-xs tabular-nums text-pi-text-muted">{{ count }}</span>
+        <span class="pi-input-count">{{ count }}</span>
     }
 
-    <span class="inline-flex items-center text-pi-text-muted empty:hidden">
+    <span class="pi-input-affix-slot">
         <ng-content select="[piSuffix]" />
     </span>
     @if (suffixIcon(); as icon) {
-        <pi-icon [name]="icon" [size]="iconSize()" class="text-pi-text-muted" />
+        <pi-icon [name]="icon" [size]="iconSize()" class="pi-input-affix-icon" />
     }
 </div>
 

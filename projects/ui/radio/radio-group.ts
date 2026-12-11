@@ -38,7 +38,7 @@ let nextGroupId = 0;
         },
     ],
     host: {
-        class: 'block',
+        class: 'pi-radio-group-host',
         role: 'radiogroup',
     },
 })
@@ -79,27 +79,27 @@ export class PiRadioGroup implements ControlValueAccessor {
 
     protected readonly containerClasses = computed(() => {
         if (this.optionType() === 'button') {
-            if (this.buttonStyle() === 'solid') {
-                return 'relative inline-flex h-10 items-center gap-1 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-1';
-            }
-            return 'inline-flex flex-wrap items-center gap-2';
+            return this.buttonStyle() === 'solid'
+                ? 'pi-radio-group pi-radio-group--solid'
+                : 'pi-radio-group pi-radio-group--outline';
         }
         return this.direction() === 'vertical'
-            ? 'flex flex-col gap-3'
-            : 'flex flex-wrap items-center gap-x-6 gap-y-2.5';
+            ? 'pi-radio-group pi-radio-group--vertical'
+            : 'pi-radio-group';
     });
 
     protected readonly indicatorClasses = computed(() => {
         const rect = this.indicatorRect();
-        if (!rect.ready || !this.isButtonMode()) return 'hidden';
+        if (!rect.ready || !this.isButtonMode()) return 'pi-radio-indicator--hidden';
 
-        const trans =
-            this.animated() && this._indicatorTransitionEnabled()
-                ? 'transition-[transform,width,height] duration-200 ease-out motion-reduce:transition-none'
-                : 'transition-none';
-
-        const bg = this.isDisabled() ? 'bg-pi-bg-muted' : 'bg-pi-primary shadow-xs';
-        return `pointer-events-none absolute top-0 left-0 z-0 rounded-pi-sm ${bg} ${trans}`;
+        const classes = ['pi-radio-indicator'];
+        if (this.animated() && this._indicatorTransitionEnabled()) {
+            classes.push('pi-radio-indicator--animated');
+        }
+        if (this.isDisabled()) {
+            classes.push('pi-radio-indicator--disabled');
+        }
+        return classes.join(' ');
     });
 
     protected readonly indicatorTransform = computed(() => {

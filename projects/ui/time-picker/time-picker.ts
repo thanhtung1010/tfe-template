@@ -62,7 +62,7 @@ const HOURS_12 = rangeStrings(12, 1);
         },
     ],
     host: {
-        class: 'inline-block w-full max-w-xs',
+        class: 'pi-time-picker-host',
     },
 })
 export class PiTimePicker implements ControlValueAccessor {
@@ -74,6 +74,9 @@ export class PiTimePicker implements ControlValueAccessor {
     readonly allowInput = input(true, { transform: booleanAttribute });
     readonly size = input<'sm' | 'md' | 'lg'>('lg');
     readonly disabled = input(false, { transform: booleanAttribute });
+    readonly nowText = input<string>('Now');
+    readonly okText = input<string>('OK');
+    readonly toggleAriaLabel = input<string>('Toggle time picker');
 
     protected readonly open = signal(false);
     protected readonly focused = signal(false);
@@ -165,24 +168,24 @@ export class PiTimePicker implements ControlValueAccessor {
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
 
     protected readonly triggerClasses = computed(() => {
-        const sizeCls = SIZE_CLASSES[this.size()];
-        const base = `flex w-full items-center justify-between gap-2 rounded-pi-md border px-3 transition-all duration-150 ${sizeCls}`;
+        const classes = ['pi-time-picker-trigger', `pi-time-picker-trigger--${this.size()}`];
         if (this.isDisabled()) {
-            return `${base} cursor-not-allowed border-pi-border bg-pi-bg-disabled text-pi-text-disabled`;
+            classes.push('pi-time-picker-trigger--disabled');
+        } else {
+            if (!this.allowInput()) classes.push('pi-time-picker-trigger--readonly');
+            if (this.open() || this.focused()) classes.push('pi-time-picker-trigger--focused');
         }
-        const cursor = this.allowInput() ? '' : 'cursor-pointer';
-        return this.open() || this.focused()
-            ? `${base} ${cursor} border-pi-primary bg-pi-surface ring-2 ring-pi-primary/20`
-            : `${base} ${cursor} border-pi-border-strong bg-pi-surface hover:border-pi-border-hover`;
+        return classes.join(' ');
     });
 
     protected readonly inputClasses = computed(() => {
-        const base = 'w-full min-w-0 flex-1 bg-transparent font-mono outline-none';
+        const classes = ['pi-time-picker-input'];
         if (this.isDisabled()) {
-            return `${base} cursor-not-allowed text-pi-text-disabled placeholder:text-pi-text-disabled`;
+            classes.push('pi-time-picker-input--disabled');
+        } else if (!this.allowInput()) {
+            classes.push('pi-time-picker-input--readonly');
         }
-        const mode = this.allowInput() ? '' : 'cursor-pointer select-none caret-transparent';
-        return `${base} ${mode} text-pi-text placeholder:text-pi-text-muted`;
+        return classes.join(' ');
     });
 
     protected toggle(): void {

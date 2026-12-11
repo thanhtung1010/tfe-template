@@ -1,0 +1,24 @@
+<div [class]="wrapperClasses()">
+    <textarea
+        #nativeTextarea
+        [id]="inputId() || null"
+        [attr.aria-label]="ariaLabel() || null"
+        [attr.aria-invalid]="ariaInvalid()"
+        [rows]="rows()"
+        [value]="value()"
+        [placeholder]="placeholder()"
+        [disabled]="isDisabled()"
+        [readOnly]="readonly()"
+        [attr.maxlength]="maxLength()"
+        [class]="textareaClasses()"
+        (input)="onInput($event)"
+        (focus)="onFocus()"
+        (blur)="onBlur()"
+    ></textarea>
+
+    @if (countText(); as count) {
+        <span class="pi-textarea-count">
+            {{ count }}
+        </span>
+    }
+</div>

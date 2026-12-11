@@ -1,0 +1,15 @@
+<div class="pi-layout-sider-body">
+    <ng-content />
+</div>
+
+@if (collapsible()) {
+    <button
+        type="button"
+        [attr.aria-label]="toggleLabel()"
+        [attr.aria-expanded]="ariaExpanded()"
+        class="pi-layout-sider-trigger"
+        (click)="onToggleCollapse()"
+    >
+        <pi-icon [name]="toggleIconName()" [size]="15" />
+    </button>
+}

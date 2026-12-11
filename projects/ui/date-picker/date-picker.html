@@ -14,9 +14,9 @@
     />
     <button
         type="button"
-        aria-label="Toggle calendar"
+        [attr.aria-label]="toggleAriaLabel()"
         [disabled]="isDisabled()"
-        class="inline-flex shrink-0 cursor-pointer items-center justify-center text-pi-text-muted transition-colors hover:text-pi-text disabled:cursor-not-allowed disabled:text-pi-text-disabled"
+        class="pi-date-picker-toggle"
         (click)="toggle()"
     >
         <pi-icon name="calendar" [size]="15" />
@@ -27,47 +27,47 @@
     <div
         #panelRef
         role="dialog"
-        class="fixed z-50 w-72 rounded-pi-xl border border-pi-border-strong bg-pi-surface p-3.5 shadow-xl"
+        class="pi-date-picker-panel"
         animate.enter="pi-unroll-down-enter"
         animate.leave="pi-unroll-down-leave"
         [style.top.px]="coords().top"
         [style.left.px]="coords().left"
         [style.transform-origin]="coords().transformOrigin"
     >
-        <div class="mb-3 flex items-center justify-between">
+        <div class="pi-date-picker-header">
             <button
                 type="button"
-                aria-label="Previous month"
-                class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-secondary hover:bg-pi-surface-hover"
+                [attr.aria-label]="prevMonthAriaLabel()"
+                class="pi-date-picker-nav-btn"
                 (click)="prevMonth()"
             >
                 <pi-icon name="chevron-left" [size]="15" />
             </button>
-            <span class="text-sm font-semibold text-pi-text">{{ monthLabel() }}</span>
+            <span class="pi-date-picker-month-label">{{ monthLabel() }}</span>
             <button
                 type="button"
-                aria-label="Next month"
-                class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-secondary hover:bg-pi-surface-hover"
+                [attr.aria-label]="nextMonthAriaLabel()"
+                class="pi-date-picker-nav-btn"
                 (click)="nextMonth()"
             >
                 <pi-icon name="chevron-right" [size]="15" />
             </button>
         </div>
 
-        <div class="mb-1 grid grid-cols-7 gap-1 text-center">
-            @for (day of weekdays; track day) {
-                <span class="text-[11px] font-semibold text-pi-text-muted">{{ day }}</span>
+        <div class="pi-date-picker-weekdays">
+            @for (day of weekdays(); track day) {
+                <span class="pi-date-picker-weekday">{{ day }}</span>
             }
         </div>
 
-        <div class="grid grid-cols-7 gap-1">
+        <div class="pi-date-picker-grid">
             @for (cell of calendarCells(); track cell.key) {
                 @if (cell.day) {
                     <button type="button" [class]="cell.classes" (click)="selectDay(cell.iso)">
                         {{ cell.day }}
                     </button>
                 } @else {
-                    <span class="h-8 w-8"></span>
+                    <span class="pi-date-picker-cell-empty"></span>
                 }
             }
         </div>

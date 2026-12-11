@@ -16,30 +16,60 @@ import {
 import { NgControl, ValidationErrors, Validators } from '@angular/forms';
 import { PI_FORM_PARENT } from './form';
 
-function formatValidationError(errors: ValidationErrors | null): string {
+export interface IPiFormErrorMessages {
+    readonly required: string;
+    readonly email: string;
+    readonly minlength: string;
+    readonly maxlength: string;
+    readonly min: string;
+    readonly max: string;
+    readonly pattern: string;
+    readonly invalid: string;
+}
+
+const DEFAULT_ERROR_MESSAGES: IPiFormErrorMessages = {
+    required: 'This field is required.',
+    email: 'Please enter a valid email address.',
+    minlength: 'Input is too short.',
+    maxlength: 'Input is too long.',
+    min: 'Value is too small.',
+    max: 'Value is too large.',
+    pattern: 'Invalid format.',
+    invalid: 'Invalid value.',
+};
+
+function formatValidationError(
+    errors: ValidationErrors | null,
+    overrides: Partial<IPiFormErrorMessages>
+): string {
     if (!errors) return '';
-    if (errors['required']) return 'This field is required.';
-    if (errors['email']) return 'Please enter a valid email address.';
+    const msgs = { ...DEFAULT_ERROR_MESSAGES, ...overrides };
+    if (errors['required']) return msgs.required;
+    if (errors['email']) return msgs.email;
     if (errors['minlength']) {
+        if (overrides.minlength) return overrides.minlength;
         const req = (errors['minlength'] as { requiredLength?: number }).requiredLength;
-        return req ? `Must be at least ${req} characters.` : 'Input is too short.';
+        return req ? `Must be at least ${req} characters.` : msgs.minlength;
     }
     if (errors['maxlength']) {
+        if (overrides.maxlength) return overrides.maxlength;
         const req = (errors['maxlength'] as { requiredLength?: number }).requiredLength;
-        return req ? `Must be at most ${req} characters.` : 'Input is too long.';
+        return req ? `Must be at most ${req} characters.` : msgs.maxlength;
     }
     if (errors['min']) {
+        if (overrides.min) return overrides.min;
         const min = (errors['min'] as { min?: number }).min;
-        return min !== undefined ? `Value must be at least ${min}.` : 'Value is too small.';
+        return min !== undefined ? `Value must be at least ${min}.` : msgs.min;
     }
     if (errors['max']) {
+        if (overrides.max) return overrides.max;
         const max = (errors['max'] as { max?: number }).max;
-        return max !== undefined ? `Value must be at most ${max}.` : 'Value is too large.';
+        return max !== undefined ? `Value must be at most ${max}.` : msgs.max;
     }
-    if (errors['pattern']) return 'Invalid format.';
+    if (errors['pattern']) return msgs.pattern;
     const firstKey = Object.keys(errors)[0];
     const firstVal = firstKey ? errors[firstKey] : undefined;
-    return typeof firstVal === 'string' ? firstVal : 'Invalid value.';
+    return typeof firstVal === 'string' ? firstVal : msgs.invalid;
 }
 
 @Directive({ selector: '[piLabel]' })
@@ -59,7 +89,7 @@ export class PiFormFieldControlDirective {}
     templateUrl: './form-field.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'block w-full',
+        class: 'pi-form-field-host',
     },
 })
 export class PiFormFieldComponent {
@@ -73,6 +103,7 @@ export class PiFormFieldComponent {
     });
     readonly hint = input<string>('');
     readonly error = input<string>('');
+    readonly errorMessages = input<Partial<IPiFormErrorMessages>>({});
     readonly forId = input<string>('');
 
     private readonly _customLabel = contentChild(PiFormFieldLabelDirective);
@@ -93,15 +124,11 @@ export class PiFormFieldComponent {
     );
 
     protected readonly containerClasses = computed(() =>
-        this.isHorizontal()
-            ? 'flex w-full flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-4'
-            : 'flex w-full flex-col'
+        this.isHorizontal() ? 'pi-form-field pi-form-field--horizontal' : 'pi-form-field'
     );
 
     protected readonly labelClasses = computed(() =>
-        this.isHorizontal()
-            ? 'flex shrink-0 items-center gap-1 text-sm font-medium text-pi-text sm:h-10 sm:justify-end'
-            : 'mb-1.5 flex items-center gap-1 text-sm font-medium text-pi-text'
+        this.isHorizontal() ? 'pi-form-field-label pi-form-field-label--horizontal' : 'pi-form-field-label'
     );
 
     protected readonly hasLabel = computed(() => Boolean(this.label() || this._customLabel()));
@@ -124,7 +151,7 @@ export class PiFormFieldComponent {
         if (!ctrl || !ctrl.invalid || !(ctrl.touched || ctrl.dirty)) {
             return '';
         }
-        return formatValidationError(ctrl.errors);
+        return formatValidationError(ctrl.errors, this.errorMessages());
     });
 
     constructor() {

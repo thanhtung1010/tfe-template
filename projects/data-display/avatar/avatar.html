@@ -1,0 +1,14 @@
+<span [class]="containerClasses()">
+    @if (showImage()) {
+        <img
+            [src]="src()"
+            [alt]="alt()"
+            class="pi-avatar-img"
+            (error)="onImageError()"
+        />
+    } @else if (showText()) {
+        <span>{{ initials() }}</span>
+    } @else {
+        <pi-icon [name]="resolvedIcon()" [size]="iconSize()" />
+    }
+</span>

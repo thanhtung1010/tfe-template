@@ -1,0 +1,22 @@
+<div
+    class="pi-float-button-group"
+    (mouseenter)="onMouseEnter()"
+    (mouseleave)="onMouseLeave()"
+>
+    @if (open()) {
+        <div class="pi-float-button-group-list" role="group" [attr.aria-label]="groupAriaLabel()">
+            <ng-content />
+        </div>
+    }
+
+    <pi-float-button
+        [icon]="triggerIcon()"
+        [type]="type()"
+        [shape]="shape()"
+        [size]="size()"
+        [tooltip]="resolvedTriggerTooltip()"
+        [tooltipAlwaysOpen]="tooltipAlwaysOpen()"
+        [ariaLabel]="triggerAriaLabel()"
+        (clicked)="onTriggerClick()"
+    />
+</div>

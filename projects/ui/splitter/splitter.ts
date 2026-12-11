@@ -46,7 +46,7 @@ interface ISplitterRenderItem {
     templateUrl: './splitter.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'block h-full w-full min-h-0 min-w-0',
+        class: 'pi-splitter-host',
     },
 })
 export class SplitterComponent {
@@ -56,6 +56,11 @@ export class SplitterComponent {
     private readonly _panels = contentChildren(SplitterPanelComponent);
 
     readonly layout = input<PI_SPLITTER_LAYOUT>('horizontal');
+    readonly resizeAriaLabel = input<string>('Resize panels');
+    readonly restoreNextAriaLabel = input<string>('Restore next panel');
+    readonly collapsePrevAriaLabel = input<string>('Collapse previous panel');
+    readonly restorePrevAriaLabel = input<string>('Restore previous panel');
+    readonly collapseNextAriaLabel = input<string>('Collapse next panel');
 
     readonly resizeStart = output<readonly number[]>();
     readonly resize = output<readonly number[]>();
@@ -110,9 +115,7 @@ export class SplitterComponent {
     protected readonly isVertical = computed(() => this.layout() === 'vertical');
 
     protected readonly containerClasses = computed(() =>
-        this.isVertical()
-            ? 'flex h-full w-full min-h-0 min-w-0 flex-col overflow-hidden'
-            : 'flex h-full w-full min-h-0 min-w-0 flex-row overflow-hidden'
+        this.isVertical() ? 'pi-splitter pi-splitter--vertical' : 'pi-splitter'
     );
 
     protected readonly renderedItems = computed<readonly ISplitterRenderItem[]>(() => {
@@ -139,50 +142,35 @@ export class SplitterComponent {
             const showNextButton =
                 showBar && ((canCollapseNext && !nextCollapsed) || (canCollapsePrev && prevCollapsed));
 
-            const barSizeClass = vertical
-                ? hasButtons
-                    ? 'h-4.5 w-full flex-row'
-                    : 'h-2 w-full flex-row'
-                : hasButtons
-                  ? 'w-4.5 h-full flex-col'
-                  : 'w-2 h-full flex-col';
+            const barClasses = [
+                'pi-splitter-bar',
+                hasButtons ? 'pi-splitter-bar--with-buttons' : '',
+                resizable ? 'pi-splitter-bar--resizable' : 'pi-splitter-bar--fixed',
+                isDragging ? 'pi-splitter-bar--dragging' : '',
+            ]
+                .filter(Boolean)
+                .join(' ');
 
-            const cursorClass = resizable
-                ? vertical
-                    ? 'cursor-row-resize'
-                    : 'cursor-col-resize'
-                : 'cursor-default';
-
-            const stateBg = isDragging
-                ? 'bg-pi-sweet'
-                : resizable
-                  ? 'bg-pi-bg-subtle hover:bg-pi-sweet/70'
-                  : 'bg-pi-bg-subtle';
-
-            const gripClasses = vertical
-                ? isDragging
-                    ? 'h-[3px] w-9 rounded-full bg-pi-primary transition-colors'
-                    : 'h-[2px] w-7 rounded-full bg-pi-border-strong group-hover:bg-pi-primary transition-colors'
-                : isDragging
-                  ? 'w-[3px] h-9 rounded-full bg-pi-primary transition-colors'
-                  : 'w-[2px] h-7 rounded-full bg-pi-border-strong group-hover:bg-pi-primary transition-colors';
+            const gripClasses = isDragging
+                ? 'pi-splitter-grip pi-splitter-grip--dragging'
+                : 'pi-splitter-grip';
 
             return {
                 index,
                 template: panel.panelTemplate(),
                 flexGrow: Math.max(0, pct),
                 panelClasses: prevCollapsed
-                    ? 'min-h-0 min-w-0 overflow-hidden'
-                    : 'min-h-0 min-w-0 overflow-auto',
+                    ? 'pi-splitter-pane pi-splitter-pane--collapsed'
+                    : 'pi-splitter-pane',
                 isCollapsed: prevCollapsed,
                 showBar,
                 resizable,
-                barClasses: `group relative z-10 flex shrink-0 select-none items-center justify-center gap-1 transition-colors focus-visible:outline-2 focus-visible:outline-pi-primary ${barSizeClass} ${cursorClass} ${stateBg}`,
+                barClasses,
                 gripClasses,
                 showPrevButton,
                 showNextButton,
-                prevButtonLabel: nextCollapsed ? 'Restore next panel' : 'Collapse previous panel',
-                nextButtonLabel: prevCollapsed ? 'Restore previous panel' : 'Collapse next panel',
+                prevButtonLabel: nextCollapsed ? this.restoreNextAriaLabel() : this.collapsePrevAriaLabel(),
+                nextButtonLabel: prevCollapsed ? this.restorePrevAriaLabel() : this.collapseNextAriaLabel(),
                 ariaOrientation: vertical ? 'horizontal' : 'vertical',
                 ariaValueNow: Math.round(pct),
                 prevIcon: vertical ? 'chevron-up' : 'chevron-left',

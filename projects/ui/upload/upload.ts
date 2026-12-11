@@ -75,7 +75,7 @@ function matchesAccept(file: File, acceptStr: string): boolean {
         },
     ],
     host: {
-        class: 'block w-full',
+        class: 'pi-upload-host',
     },
 })
 export class PiUpload implements ControlValueAccessor {
@@ -96,6 +96,13 @@ export class PiUpload implements ControlValueAccessor {
     readonly buttonText = input<string>('Upload File');
     readonly title = input<string>('');
     readonly hint = input<string>('');
+    readonly dropTitle = input<string>('Click or drag files to upload');
+    readonly dropHint = input<string>('Supports PNG, JPG, SVG, or PDF');
+    readonly pictureCardText = input<string>('Upload');
+    readonly previewAriaLabel = input<string>('Preview file');
+    readonly removeAriaLabel = input<string>('Remove file');
+    readonly unsupportedFileTypeText = input<string>('Unsupported file type');
+    readonly uploadFailedText = input<string>('Upload failed');
 
     readonly beforeUpload = input<
         ((file: File, fileList: File[]) => boolean | Promise<boolean>) | null
@@ -153,21 +160,20 @@ export class PiUpload implements ControlValueAccessor {
         () => this.title() || this.buttonText()
     );
     protected readonly resolvedDropTitle = computed(
-        () => this.title() || 'Click or drag files to upload'
+        () => this.title() || this.dropTitle()
     );
     protected readonly resolvedDropHint = computed(
-        () => this.hint() || 'Supports PNG, JPG, SVG, or PDF'
+        () => this.hint() || this.dropHint()
     );
 
     protected readonly dropzoneClasses = computed(() => {
-        const base =
-            'flex w-full flex-col items-center justify-center gap-2 rounded-pi-xl border border-dashed p-7 text-center transition-colors duration-150';
+        const classes = ['pi-upload-dropzone'];
         if (this.isTriggerDisabled()) {
-            return `${base} cursor-not-allowed border-pi-border bg-pi-bg-disabled text-pi-text-disabled`;
+            classes.push('pi-upload-dropzone--disabled');
+        } else if (this.dragging()) {
+            classes.push('pi-upload-dropzone--dragging');
         }
-        return this.dragging()
-            ? `${base} cursor-pointer border-pi-primary bg-pi-sweet/60`
-            : `${base} cursor-pointer border-pi-border-strong bg-pi-bg-subtle hover:border-pi-border-hover`;
+        return classes.join(' ');
     });
 
     protected readonly renderedFiles = computed(() =>
@@ -183,21 +189,19 @@ export class PiUpload implements ControlValueAccessor {
                 resolvedError: errText,
                 previewSrc,
                 canPreview: Boolean(previewSrc),
-                rowClasses: isError
-                    ? 'flex flex-col gap-1.5 rounded-pi-md border border-pi-error-border bg-pi-error-bg px-3 py-2.5'
-                    : 'flex flex-col gap-1.5 rounded-pi-md border border-pi-border bg-pi-bg-subtle px-3 py-2.5',
+                rowClasses: isError ? 'pi-upload-row pi-upload-row--error' : 'pi-upload-row',
                 pictureCardClasses: isError
-                    ? 'group relative flex h-24 w-24 shrink-0 flex-col items-center justify-center overflow-hidden rounded-pi-lg border border-pi-error bg-pi-error-bg'
-                    : 'group relative flex h-24 w-24 shrink-0 flex-col items-center justify-center overflow-hidden rounded-pi-lg border border-pi-border-strong bg-pi-surface',
+                    ? 'pi-upload-card pi-upload-card--error'
+                    : 'pi-upload-card',
                 iconName: isError ? 'circle-x' : isDone ? 'circle-check' : 'file-text',
                 iconClass: isError
-                    ? 'shrink-0 text-pi-error'
+                    ? 'pi-upload-status-icon pi-upload-status-icon--error'
                     : isDone
-                    ? 'shrink-0 text-pi-success'
-                    : 'shrink-0 text-pi-primary',
+                      ? 'pi-upload-status-icon pi-upload-status-icon--done'
+                      : 'pi-upload-status-icon',
                 textClass: isError
-                    ? 'truncate text-[13px] font-medium text-pi-error-text'
-                    : 'truncate text-[13px] font-medium text-pi-text',
+                    ? 'pi-upload-filename pi-upload-filename--error'
+                    : 'pi-upload-filename',
                 percentWidth: `${Math.min(100, Math.max(0, f.percent ?? 0))}%`,
             };
         })
@@ -282,7 +286,7 @@ export class PiUpload implements ControlValueAccessor {
             // Step 4: JS-level accept validation
             let validationError = '';
             if (acceptStr && !matchesAccept(file, acceptStr)) {
-                validationError = 'Unsupported file type';
+                validationError = this.unsupportedFileTypeText();
             }
 
             // Step 5: maxSize validation (MB)
@@ -359,7 +363,7 @@ export class PiUpload implements ControlValueAccessor {
                     },
                     onError: (err: string | Error) => {
                         this._activeRequests.delete(uid);
-                        const msg = typeof err === 'string' ? err : err.message || 'Upload failed';
+                        const msg = typeof err === 'string' ? err : err.message || this.uploadFailedText();
                         this._patchFile(uid, {
                             status: 'error',
                             error: msg,

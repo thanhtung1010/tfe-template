@@ -1,0 +1,54 @@
+{
+    "SHELL": {
+        "TAGLINE": "Angular 22 · Signals · Tailwind CSS v4 · SSR",
+        "TOGGLE_NAV": "Toggle navigation",
+        "SWITCH_LANGUAGE": "Switch language"
+    },
+    "NAV": {
+        "OVERVIEW": "Overview",
+        "CATEGORIES": {
+            "General": "General",
+            "Layout": "Layout",
+            "Navigation": "Navigation",
+            "Data Entry": "Data Entry",
+            "Data Display": "Data Display",
+            "Feedback": "Feedback"
+        }
+    },
+    "STATUS": {
+        "READY": "Ready",
+        "PLANNED": "Planned"
+    },
+    "API_TABLE": {
+        "TITLE": "API Reference",
+        "PROPERTY": "Property",
+        "KIND": "Kind",
+        "TYPE": "Type",
+        "DEFAULT": "Default",
+        "DESCRIPTION": "Description"
+    },
+    "DEMO_CARD": {
+        "TEMPLATE": "Template",
+        "TYPESCRIPT": "TypeScript",
+        "SHOW_CODE": "Show code",
+        "HIDE_CODE": "Hide code",
+        "COPY": "Copy",
+        "COPIED": "Copied"
+    },
+    "OVERVIEW": {
+        "BADGE": "Angular 22 · Signals · Tailwind CSS v4 · SSR Ready",
+        "TITLE": "Pi UI Component Library",
+        "SUBTITLE": "A lightweight, tree-shakable, zoneless-compatible Angular 22 UI library inspired by ng-zorro-antd v22 APIs and powered natively by Tailwind CSS v4 design tokens.",
+        "EXPLORE_BTN": "Explore Components",
+        "ICONS_BTN": "Configure SVG Icons",
+        "ALERT_TITLE": "General, Data Entry & Feedback Components Ready",
+        "ALERT_DESC": "Secondary entry points pi/icon, pi/button, pi/typography, pi/float-button, pi/input, and pi/alert are live with SSR hydration & dark mode.",
+        "STEP1_TITLE": "1. Install Package",
+        "STEP1_DESC": "Import only feature entry points you use — tree-shakable.",
+        "STEP2_TITLE": "2. Configure Tailwind CSS v4",
+        "STEP2_DESC": "Import pi/styles once for theme tokens, dark mode & @source.",
+        "STEP3_TITLE": "3. Configure Sprite Sheets (Optional)",
+        "STEP3_DESC": "Register one or more SVG sprite URLs globally using providePiIcon(...).",
+        "ROADMAP_TITLE": "Component Roadmap"
+    }
+}

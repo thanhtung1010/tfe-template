@@ -1,0 +1,23 @@
+@if (isStatusMode()) {
+    <span class="pi-badge-status">
+        <span [class]="statusDotClasses()"></span>
+        @if (text(); as label) {
+            <span class="pi-badge-status-text">{{ label }}</span>
+        }
+    </span>
+} @else if (standalone()) {
+    @if (dot()) {
+        <span class="pi-badge-standalone-dot"></span>
+    } @else if (shouldShowCount()) {
+        <span [class]="standalonePillClasses()">{{ displayCount() }}</span>
+    }
+} @else {
+    <span class="pi-badge-attached">
+        <ng-content />
+        @if (dot()) {
+            <span [class]="attachedDotClasses()" [attr.aria-label]="dotAriaLabel()"></span>
+        } @else if (shouldShowCount()) {
+            <span [class]="attachedCountClasses()">{{ displayCount() }}</span>
+        }
+    </span>
+}

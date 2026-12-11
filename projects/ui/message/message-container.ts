@@ -12,25 +12,6 @@ const TYPE_ICON: Record<PI_MESSAGE_TYPE, string> = {
     loading: 'loader-circle',
 };
 
-const TYPE_COLOR: Record<PI_MESSAGE_TYPE, string> = {
-    info: 'text-pi-info',
-    success: 'text-pi-success',
-    warning: 'text-pi-warning',
-    error: 'text-pi-error',
-    loading: 'text-pi-primary animate-spin',
-};
-
-const PLACEMENT_CLASSES: Record<PiToastPlacement, string> = {
-    top: 'pointer-events-none fixed inset-x-0 top-5 z-50 flex flex-col items-center gap-2.5 px-4',
-    'top-left': 'pointer-events-none fixed left-5 top-5 z-50 flex flex-col items-start gap-2.5',
-    'top-right': 'pointer-events-none fixed right-5 top-5 z-50 flex flex-col items-end gap-2.5',
-    bottom: 'pointer-events-none fixed inset-x-0 bottom-5 z-50 flex flex-col-reverse items-center gap-2.5 px-4',
-    'bottom-left':
-        'pointer-events-none fixed bottom-5 left-5 z-50 flex flex-col-reverse items-start gap-2.5',
-    'bottom-right':
-        'pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col-reverse items-end gap-2.5',
-};
-
 const PLACEMENT_ORDER: readonly PiToastPlacement[] = [
     'top',
     'top-left',
@@ -51,7 +32,7 @@ const PLACEMENT_ORDER: readonly PiToastPlacement[] = [
                         role="status"
                         animate.enter="pi-message-enter"
                         animate.leave="pi-message-leave"
-                        class="pointer-events-auto flex items-center gap-2.5 rounded-pi-lg border border-pi-border-strong bg-pi-surface px-4 py-2.5 text-[13px] font-medium text-pi-text shadow-lg"
+                        class="pi-message"
                     >
                         <pi-icon [name]="item.icon" [size]="16" [class]="item.iconClass" />
                         <span>{{ item.content }}</span>
@@ -63,7 +44,7 @@ const PLACEMENT_ORDER: readonly PiToastPlacement[] = [
                                 icon="x"
                                 type="button"
                                 aria-label="Close message"
-                                class="!h-5 !w-5 shrink-0 text-pi-text-muted"
+                                class="pi-message-close"
                                 (click)="dismiss(item.id)"
                             ></button>
                         }
@@ -92,7 +73,7 @@ export class PiMessageContainer {
 
         return PLACEMENT_ORDER.filter((p) => byPlacement.has(p)).map((placement) => ({
             placement,
-            containerClasses: PLACEMENT_CLASSES[placement],
+            containerClasses: `pi-message-stack pi-message-stack--${placement}`,
             items: byPlacement.get(placement)!,
         }));
     });
@@ -105,7 +86,7 @@ export class PiMessageContainer {
         return {
             ...m,
             icon: TYPE_ICON[m.type],
-            iconClass: `shrink-0 ${TYPE_COLOR[m.type]}`,
+            iconClass: `pi-message-icon pi-message-icon--${m.type}`,
         };
     }
 }

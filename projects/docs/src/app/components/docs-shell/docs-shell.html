@@ -7,7 +7,7 @@
                 variant="text"
                 size="sm"
                 icon="menu"
-                aria-label="Toggle navigation"
+                [attr.aria-label]="'SHELL.TOGGLE_NAV' | translate"
                 class="lg:hidden"
                 (click)="onToggleMobileMenu()"
             ></button>
@@ -27,8 +27,18 @@
 
         <div class="flex items-center gap-3">
             <span class="hidden text-xs text-pi-text-muted sm:inline">
-                Angular 22 · Signals · Tailwind CSS v4 · SSR
+                {{ 'SHELL.TAGLINE' | translate }}
             </span>
+            <button
+                pi-button
+                type="button"
+                variant="default"
+                size="sm"
+                [attr.aria-label]="'SHELL.SWITCH_LANGUAGE' | translate"
+                (click)="onToggleLanguage()"
+            >
+                <span class="font-mono text-xs font-semibold">{{ languageService.nextLangLabel() }}</span>
+            </button>
             <button
                 pi-button
                 type="button"
@@ -63,14 +73,14 @@
                         (click)="onCloseMobileMenu()"
                     >
                         <pi-icon name="home" [size]="15" />
-                        <span>Overview</span>
+                        <span>{{ 'NAV.OVERVIEW' | translate }}</span>
                     </a>
                 </div>
 
                 @for (category of categories; track category.name) {
                     <div>
                         <div class="px-3 pb-1 pt-1.5 text-[10.5px] font-bold uppercase tracking-wider text-pi-text-muted">
-                            {{ category.name }}
+                            {{ ('NAV.CATEGORIES.' + category.name) | translate }}
                         </div>
                         <ul class="space-y-0.5">
                             @for (item of category.items; track item.title) {
@@ -94,7 +104,7 @@
                                         <div class="flex items-center justify-between rounded-pi-md px-3 py-1.5 text-[13px] text-pi-text-disabled">
                                             <span>{{ item.title }}</span>
                                             <span class="rounded-[4px] border border-pi-border px-1.5 py-0.5 text-[10px] font-medium text-pi-text-disabled">
-                                                Planned
+                                                {{ 'STATUS.PLANNED' | translate }}
                                             </span>
                                         </div>
                                     }

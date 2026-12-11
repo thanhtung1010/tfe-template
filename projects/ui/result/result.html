@@ -17,7 +17,7 @@
         <p [class]="subTitleClasses()">{{ sub }}</p>
     }
 
-    <div class="mt-4 flex flex-wrap items-center justify-center gap-3 empty:hidden"><ng-content select="[piResultExtra]" /></div>
+    <div class="pi-result-extra"><ng-content select="[piResultExtra]" /></div>
 
-    <div class="mt-3 w-full empty:hidden"><ng-content /></div>
+    <div class="pi-result-body"><ng-content /></div>
 </div>

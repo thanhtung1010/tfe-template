@@ -1,5 +1,5 @@
 @if (overlay()) {
-    <div [class]="loading() ? 'pointer-events-none select-none opacity-60 transition-opacity duration-200' : 'transition-opacity duration-200'">
+    <div [class]="loading() ? 'pi-spin-content pi-spin-content--loading' : 'pi-spin-content'">
         <ng-content />
     </div>
 
@@ -8,12 +8,12 @@
             @if (iconTemplate()) {
                 <ng-container [ngTemplateOutlet]="iconTemplate()!" />
             } @else {
-                <pi-icon [name]="resolvedIcon()" [size]="spinnerSize()" class="animate-spin text-pi-primary" />
+                <pi-icon [name]="resolvedIcon()" [size]="spinnerSize()" class="pi-spin-icon" />
             }
             @if (hasTip()) {
-                <span class="text-[13px] font-medium text-pi-text-secondary">{{ tip() }}</span>
+                <span class="pi-spin-tip">{{ tip() }}</span>
             } @else {
-                <span class="sr-only">Loading</span>
+                <span class="pi-sr-only">{{ defaultSrLabel() }}</span>
             }
         </div>
     }
@@ -22,12 +22,12 @@
         @if (iconTemplate()) {
             <ng-container [ngTemplateOutlet]="iconTemplate()!" />
         } @else {
-            <pi-icon [name]="resolvedIcon()" [size]="spinnerSize()" class="animate-spin text-pi-primary" />
+            <pi-icon [name]="resolvedIcon()" [size]="spinnerSize()" class="pi-spin-icon" />
         }
         @if (hasTip()) {
-            <span class="text-[13px] font-medium text-pi-text-secondary">{{ tip() }}</span>
+            <span class="pi-spin-tip">{{ tip() }}</span>
         } @else {
-            <span class="sr-only">Loading</span>
+            <span class="pi-sr-only">{{ defaultSrLabel() }}</span>
         }
     </div>
 } @else {

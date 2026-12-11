@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
     templateUrl: './header.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'flex shrink-0 items-center border-b border-pi-border bg-pi-surface px-6 text-pi-text',
+        class: 'pi-layout-header',
         '[style.height]': 'resolvedHeight()',
     },
 })

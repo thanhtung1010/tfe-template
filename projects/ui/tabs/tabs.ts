@@ -21,12 +21,6 @@ import { IconComponent } from 'pi/icon';
 import { PI_TABS_PARENT, PiTabPane } from './tab-pane';
 import { PI_TABS_ORIENTATION, PI_TABS_SIZE, PI_TABS_TYPE } from './tabs.types';
 
-const TAB_SIZE_CLASSES: Record<PI_TABS_SIZE, string> = {
-    sm: 'h-8 px-2.5 text-xs',
-    md: 'h-9 px-3.5 text-[13px]',
-    lg: 'h-10 px-4 text-sm',
-};
-
 @Component({
     selector: 'pi-tabs',
     imports: [IconComponent],
@@ -39,7 +33,7 @@ const TAB_SIZE_CLASSES: Record<PI_TABS_SIZE, string> = {
         },
     ],
     host: {
-        class: 'block w-full',
+        class: 'pi-tabs-host',
     },
 })
 export class PiTabs {
@@ -106,35 +100,35 @@ export class PiTabs {
     protected readonly isCard = computed(() => this.type() === 'card');
 
     protected readonly rootClasses = computed(() =>
-        this.isVertical() ? 'flex flex-col gap-4 sm:flex-row sm:items-start' : 'flex flex-col gap-4'
+        this.isVertical() ? 'pi-tabs pi-tabs--vertical' : 'pi-tabs'
     );
 
     protected readonly tabListClasses = computed(() => {
         if (this.isVertical()) {
-            return 'relative flex shrink-0 flex-col gap-1 sm:w-52';
+            return 'pi-tabs-list pi-tabs-list--vertical';
         }
         if (this.isCard()) {
-            return 'relative inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-pi-lg border border-pi-border bg-pi-bg-subtle p-1';
+            return 'pi-tabs-list pi-tabs-list--card';
         }
-        return 'relative flex w-full items-center gap-5 border-b border-pi-border overflow-x-auto';
+        return 'pi-tabs-list pi-tabs-list--line';
     });
 
     protected readonly indicatorClasses = computed(() => {
         const rect = this.indicatorRect();
-        if (!rect.ready) return 'hidden';
+        if (!rect.ready) return 'pi-tabs-indicator--hidden';
 
-        const trans =
+        const classes = [
+            'pi-tabs-indicator',
+            this.isVertical()
+                ? 'pi-tabs-indicator--vertical'
+                : this.isCard()
+                  ? 'pi-tabs-indicator--card'
+                  : 'pi-tabs-indicator--line',
             this.animated() && this._indicatorTransitionEnabled()
-                ? 'transition-[transform,width,height] duration-220 ease-out'
-                : 'transition-none';
-
-        if (this.isVertical()) {
-            return `pointer-events-none absolute top-0 left-0 rounded-pi-md bg-pi-bg-selected ${trans}`;
-        }
-        if (this.isCard()) {
-            return `pointer-events-none absolute top-0 left-0 rounded-pi-sm border border-pi-border bg-pi-surface shadow-xs ${trans}`;
-        }
-        return `pointer-events-none absolute bottom-0 left-0 h-0.5 bg-pi-primary ${trans}`;
+                ? 'pi-tabs-indicator--animated'
+                : '',
+        ];
+        return classes.filter(Boolean).join(' ');
     });
 
     protected readonly indicatorTransform = computed(() => {
@@ -152,31 +146,18 @@ export class PiTabs {
 
     protected readonly tabItems = computed(() => {
         const active = this.resolvedActiveKey();
-        const vertical = this.isVertical();
-        const card = this.isCard();
-        const sizeCls = TAB_SIZE_CLASSES[this.size()];
+        const sizeClass = `pi-tabs-tab--${this.size()}`;
 
         return this.panes().map((pane) => {
             const key = pane.key();
             const disabled = pane.disabled();
             const selected = key === active;
 
-            let classes = `relative z-10 inline-flex shrink-0 items-center gap-2 bg-transparent font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pi-primary/30 ${sizeCls} `;
-
+            const classes = ['pi-tabs-tab', sizeClass];
             if (disabled) {
-                classes += 'cursor-not-allowed text-pi-text-disabled ';
-            } else if (vertical) {
-                classes += selected
-                    ? 'w-full justify-start rounded-pi-md text-pi-primary font-semibold '
-                    : 'w-full justify-start rounded-pi-md text-pi-text-secondary hover:bg-pi-surface-hover/60 hover:text-pi-text ';
-            } else if (card) {
-                classes += selected
-                    ? 'rounded-pi-sm text-pi-text font-semibold '
-                    : 'rounded-pi-sm text-pi-text-secondary hover:text-pi-text ';
-            } else {
-                classes += selected
-                    ? 'text-pi-primary font-semibold cursor-pointer '
-                    : 'text-pi-text-secondary hover:text-pi-text cursor-pointer ';
+                classes.push('pi-tabs-tab--disabled');
+            } else if (selected) {
+                classes.push('pi-tabs-tab--selected');
             }
 
             return {
@@ -186,7 +167,7 @@ export class PiTabs {
                 badge: pane.badge(),
                 disabled,
                 selected,
-                classes,
+                classes: classes.join(' '),
             };
         });
     });

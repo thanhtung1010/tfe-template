@@ -3,8 +3,8 @@
 </ng-template>
 
 @if (isVertical()) {
-    <div class="flex items-stretch gap-3">
-        <div class="flex flex-col items-center">
+    <div class="pi-step-vertical-row">
+        <div class="pi-step-rail">
             <button
                 type="button"
                 [disabled]="!isClickable()"
@@ -24,29 +24,28 @@
             </button>
 
             @if (!isLast()) {
-                <div class="relative my-1.5 w-0.5 min-h-6 flex-1 overflow-hidden rounded-full bg-pi-border">
+                <div class="pi-step-connector pi-step-connector--vertical">
                     <div [class]="verticalConnectorFillClasses()"></div>
                 </div>
             }
         </div>
 
-        <div [class]="isLast() ? 'flex-1 pb-0 pt-0.5' : 'flex-1 pb-5 pt-0.5'">
+        <div class="pi-step-vertical-body">
             <button
                 type="button"
                 [disabled]="!isClickable()"
-                class="w-full text-left"
-                [class]="isClickable() ? 'cursor-pointer hover:opacity-85' : disabled() ? 'cursor-not-allowed opacity-60' : 'cursor-default'"
+                class="pi-step-trigger pi-step-trigger--vertical"
                 (click)="onSelect()"
             >
                 <div [class]="titleClasses()">{{ title() }}</div>
                 @if (description(); as desc) {
-                    <div [class]="descriptionClasses()" class="mt-0.5">{{ desc }}</div>
+                    <div [class]="descriptionClasses()">{{ desc }}</div>
                 }
             </button>
 
             @if (isCurrent()) {
                 @if (contentTemplate(); as tpl) {
-                    <div [animate.enter]="panelEnterClass()" class="mt-3 overflow-hidden empty:hidden">
+                    <div [animate.enter]="panelEnterClass()" class="pi-step-panel">
                         <ng-container [ngTemplateOutlet]="tpl" />
                     </div>
                 }
@@ -73,16 +72,16 @@
             }
         </span>
 
-        <span class="min-w-0">
-            <span class="block whitespace-nowrap" [class]="titleClasses()">{{ title() }}</span>
+        <span class="pi-step-heading">
+            <span [class]="titleClasses()">{{ title() }}</span>
             @if (description(); as desc) {
-                <span class="mt-0.5 block whitespace-nowrap" [class]="descriptionClasses()">{{ desc }}</span>
+                <span [class]="descriptionClasses()">{{ desc }}</span>
             }
         </span>
     </button>
 
     @if (!isLast()) {
-        <div class="relative mx-3 h-0.5 min-w-6 flex-1 overflow-hidden rounded-full bg-pi-border">
+        <div class="pi-step-connector pi-step-connector--horizontal">
             <div [class]="horizontalConnectorFillClasses()"></div>
         </div>
     }

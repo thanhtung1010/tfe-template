@@ -108,7 +108,7 @@ function buildRoundedElbowPath(
     templateUrl: './tree-svg.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'block w-full',
+        class: 'pi-tree-svg-host',
     },
 })
 export class PiTreeSvgComponent {
@@ -124,6 +124,9 @@ export class PiTreeSvgComponent {
     readonly pannable = input(true, { transform: booleanAttribute });
     readonly nodeTemplate = input<TemplateRef<IPiTreeSvgNodeTemplateContext> | null>(null);
     readonly selectedId = model<string | null>(null);
+    readonly zoomOutAriaLabel = input<string>('Zoom out');
+    readonly zoomInAriaLabel = input<string>('Zoom in');
+    readonly fitViewAriaLabel = input<string>('Reset and fit view');
 
     readonly nodeClick = output<IPiTreeSvgNode>();
     readonly nodeHover = output<IPiTreeSvgNode | null>();
@@ -272,22 +275,17 @@ export class PiTreeSvgComponent {
             const isSelected = selected === node.raw.id;
             const isActiveStatus = node.raw.status?.toUpperCase() === 'ACTIVE';
 
-            let cardClasses =
-                'flex h-full w-full flex-col justify-between rounded-pi-lg border bg-pi-surface p-2.5 text-left transition-all duration-150 motion-reduce:transition-none ';
-            if (isSelected) {
-                cardClasses += 'border-pi-primary bg-pi-sweet/30 ring-2 ring-pi-primary/25 shadow-md ';
-            } else if (isHovered) {
-                cardClasses += 'border-pi-primary/70 ring-2 ring-pi-primary/15 shadow-sm ';
-            } else {
-                cardClasses += 'border-pi-border shadow-xs ';
-            }
-            if (node.raw.nodeClass) {
-                cardClasses += node.raw.nodeClass;
-            }
+            const cardClasses = [
+                'pi-tree-svg-card',
+                isSelected ? 'pi-tree-svg-card--selected' : isHovered ? 'pi-tree-svg-card--hovered' : '',
+                node.raw.nodeClass ?? '',
+            ]
+                .filter(Boolean)
+                .join(' ');
 
             const statusClasses = isActiveStatus
-                ? 'inline-flex items-center rounded-full bg-pi-success-bg px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-pi-success border border-pi-success-border'
-                : 'inline-flex items-center rounded-full bg-pi-bg-subtle px-1.5 py-0.5 text-[10px] font-medium text-pi-text-muted border border-pi-border';
+                ? 'pi-tree-svg-status pi-tree-svg-status--active'
+                : 'pi-tree-svg-status';
 
             return {
                 ...node,
@@ -306,10 +304,11 @@ export class PiTreeSvgComponent {
     });
 
     protected readonly viewportClasses = computed(() => {
-        const base =
-            'relative h-[420px] w-full select-none overflow-hidden rounded-pi-lg border border-pi-border bg-pi-bg-subtle touch-none';
-        if (!this.pannable()) return base;
-        return this.isPanning() ? `${base} cursor-grabbing` : `${base} cursor-grab`;
+        const classes = ['pi-tree-svg'];
+        if (this.pannable()) {
+            classes.push(this.isPanning() ? 'pi-tree-svg--grabbing' : 'pi-tree-svg--grab');
+        }
+        return classes.join(' ');
     });
 
     protected readonly stageTransform = computed(

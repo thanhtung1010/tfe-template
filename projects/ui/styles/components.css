@@ -1,0 +1,5 @@
+@import "./categories/base.css";
+@import "./categories/navigation.css";
+@import "./categories/data-entry.css";
+@import "./categories/data-display.css";
+@import "./categories/feedback.css";

@@ -16,7 +16,7 @@ import { PI_OVERLAY_PLACEMENT, PiOverlayService } from 'pi/internal/overlay';
     template: `
         <span
             #triggerRef
-            class="inline-flex"
+            class="pi-tooltip-trigger"
             (mouseenter)="show()"
             (mouseleave)="hide()"
             (focusin)="show()"
@@ -29,7 +29,7 @@ import { PI_OVERLAY_PLACEMENT, PiOverlayService } from 'pi/internal/overlay';
             <div
                 #panelRef
                 role="tooltip"
-                class="pointer-events-none fixed z-50 rounded-pi-sm bg-pi-tooltip-bg px-2.5 py-1.5 text-xs font-medium text-pi-tooltip-fg shadow-md"
+                class="pi-tooltip"
                 [animate.enter]="enterClass()"
                 [animate.leave]="leaveClass()"
                 [style.top.px]="coords().top"
@@ -42,7 +42,7 @@ import { PI_OVERLAY_PLACEMENT, PiOverlayService } from 'pi/internal/overlay';
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'inline-block',
+        class: 'pi-tooltip-host',
     },
 })
 export class PiTooltip {

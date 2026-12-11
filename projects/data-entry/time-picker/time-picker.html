@@ -1,0 +1,105 @@
+<div #triggerRef [class]="triggerClasses()">
+    <input
+        #inputRef
+        type="text"
+        inputmode="numeric"
+        [value]="inputText()"
+        [placeholder]="placeholder()"
+        [disabled]="isDisabled()"
+        [readOnly]="!allowInput()"
+        [class]="inputClasses()"
+        (click)="onTriggerInputClick()"
+        (focus)="onInputFocus()"
+        (blur)="onInputBlur()"
+        (keydown)="onInputKeyDown($event)"
+        (input)="onTimeInput($event)"
+    />
+    <button
+        type="button"
+        [attr.aria-label]="toggleAriaLabel()"
+        [disabled]="isDisabled()"
+        class="pi-time-picker-toggle"
+        (click)="toggle()"
+    >
+        <pi-icon name="clock" [size]="15" />
+    </button>
+</div>
+
+@if (open()) {
+    <div
+        #panelRef
+        role="dialog"
+        class="pi-time-picker-panel"
+        animate.enter="pi-unroll-down-enter"
+        animate.leave="pi-unroll-down-leave"
+        [style.top.px]="coords().top"
+        [style.left.px]="coords().left"
+        [style.transform-origin]="coords().transformOrigin"
+    >
+        <div class="pi-time-picker-columns">
+            <div #hourColRef class="pi-time-picker-col">
+                @for (h of hours(); track h) {
+                    <button
+                        type="button"
+                        [attr.data-time-value]="h"
+                        class="pi-time-picker-cell"
+                        [class.pi-time-picker-cell--selected]="h === draftHour()"
+                        (click)="selectHour(h)"
+                    >
+                        {{ h }}
+                    </button>
+                }
+            </div>
+            <div #minuteColRef class="pi-time-picker-col">
+                @for (m of minutes; track m) {
+                    <button
+                        type="button"
+                        [attr.data-time-value]="m"
+                        class="pi-time-picker-cell"
+                        [class.pi-time-picker-cell--selected]="m === draftMinute()"
+                        (click)="selectMinute(m)"
+                    >
+                        {{ m }}
+                    </button>
+                }
+            </div>
+            <div #secondColRef class="pi-time-picker-col">
+                @for (s of seconds; track s) {
+                    <button
+                        type="button"
+                        [attr.data-time-value]="s"
+                        class="pi-time-picker-cell"
+                        [class.pi-time-picker-cell--selected]="s === draftSecond()"
+                        (click)="selectSecond(s)"
+                    >
+                        {{ s }}
+                    </button>
+                }
+            </div>
+            @if (use12Hours()) {
+                <div #meridiemColRef class="pi-time-picker-col pi-time-picker-col--meridiem">
+                    @for (ap of meridiemOptions; track ap) {
+                        <button
+                            type="button"
+                            [attr.data-time-value]="ap"
+                            class="pi-time-picker-cell pi-time-picker-cell--meridiem"
+                            [class.pi-time-picker-cell--selected]="ap === draftMeridiem()"
+                            (click)="selectMeridiem(ap)"
+                        >
+                            {{ ap }}
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="pi-time-picker-footer">
+            <button type="button" class="pi-time-picker-now" (click)="setNow()">
+                {{ nowText() }}
+            </button>
+            <button type="button" class="pi-time-picker-ok" (click)="confirm()">
+                {{ okText() }}
+            </button>
+        </div>
+    </div>
+}

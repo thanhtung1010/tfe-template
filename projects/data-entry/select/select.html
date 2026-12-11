@@ -1,0 +1,94 @@
+<div
+    #triggerRef
+    role="combobox"
+    [attr.aria-expanded]="open()"
+    tabindex="0"
+    [class]="triggerClasses()"
+    (click)="toggle()"
+    (keydown.enter)="toggle()"
+>
+    <div class="pi-select-values">
+        @if (!hasValue()) {
+            <span class="pi-select-placeholder">{{ placeholder() }}</span>
+        } @else if (multiple()) {
+            @for (item of selectedLabels(); track item.value) {
+                <span class="pi-select-tag" (click)="$event.stopPropagation()">
+                    <span class="pi-select-tag-label">{{ item.label }}</span>
+                    @if (!isDisabled()) {
+                        <button
+                            type="button"
+                            class="pi-select-tag-close"
+                            [attr.aria-label]="'Remove ' + item.label"
+                            (click)="removeTag(item.value)"
+                        >
+                            <pi-icon name="x" [size]="12" />
+                        </button>
+                    }
+                </span>
+            }
+        } @else {
+            <span class="pi-select-value">{{ selectedLabels()[0]?.label }}</span>
+        }
+    </div>
+
+    <div class="pi-select-actions">
+        @if (clearable() && hasValue() && !isDisabled()) {
+            <button
+                type="button"
+                [attr.aria-label]="clearAriaLabel()"
+                class="pi-select-clear"
+                (click)="clearAll($event)"
+            >
+                <pi-icon name="x" [size]="13" />
+            </button>
+        }
+        <pi-icon name="chevron-down" [size]="16" class="pi-select-caret" />
+    </div>
+</div>
+
+@if (open()) {
+    <div
+        #panelRef
+        role="listbox"
+        class="pi-select-panel"
+        animate.enter="pi-unroll-down-enter"
+        animate.leave="pi-unroll-down-leave"
+        [style.top.px]="coords().top"
+        [style.left.px]="coords().left"
+        [style.min-width.px]="coords().width"
+        [style.transform-origin]="coords().transformOrigin"
+    >
+        @if (searchable()) {
+            <div class="pi-select-search">
+                <pi-icon name="search" [size]="14" class="pi-select-search-icon" />
+                <input
+                    type="text"
+                    [placeholder]="searchPlaceholder()"
+                    class="pi-select-search-input"
+                    [value]="query()"
+                    (input)="onSearchInput($event)"
+                />
+            </div>
+        }
+
+        <div class="pi-select-options">
+            @for (opt of filteredOptions(); track opt.value) {
+                <button
+                    type="button"
+                    role="option"
+                    [attr.aria-selected]="opt.selected"
+                    [disabled]="opt.disabled"
+                    [class]="opt.classes"
+                    (click)="selectOption(opt)"
+                >
+                    <span class="pi-select-option-label">{{ opt.label }}</span>
+                    @if (opt.selected) {
+                        <pi-icon name="check" [size]="14" class="pi-select-option-check" />
+                    }
+                </button>
+            } @empty {
+                <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
+            }
+        </div>
+    </div>
+}

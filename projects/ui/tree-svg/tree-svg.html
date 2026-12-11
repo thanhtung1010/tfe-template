@@ -7,13 +7,10 @@
     (pointerup)="onPointerUp($event)"
     (pointercancel)="onPointerUp($event)"
 >
-    <div
-        class="pointer-events-none absolute inset-0 opacity-40"
-        style="background-image: radial-gradient(circle, var(--color-pi-border-strong) 1px, transparent 1px); background-size: 20px 20px;"
-    ></div>
+    <div class="pi-tree-svg-dots"></div>
 
     <div
-        class="origin-top-left will-change-transform"
+        class="pi-tree-svg-stage"
         [style.width.px]="layout().width"
         [style.height.px]="layout().height"
         [style.transform]="stageTransform()"
@@ -22,7 +19,7 @@
             [attr.width]="layout().width"
             [attr.height]="layout().height"
             [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height"
-            class="block overflow-visible"
+            class="pi-tree-svg-canvas"
         >
             <g class="pi-tree-svg-edges">
                 @for (edge of renderedEdges(); track edge.id) {
@@ -32,7 +29,8 @@
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         [attr.stroke-width]="edge.highlighted ? 2 : 1.5"
-                        [class]="edge.highlighted ? 'stroke-pi-primary transition-colors duration-150 motion-reduce:transition-none' : 'stroke-pi-border-strong transition-colors duration-150 motion-reduce:transition-none'"
+                        class="pi-tree-svg-edge"
+                        [class.pi-tree-svg-edge--highlighted]="edge.highlighted"
                     />
                 }
             </g>
@@ -40,7 +38,7 @@
             <g class="pi-tree-svg-nodes">
                 @for (item of renderedNodes(); track item.raw.id) {
                     <g
-                        class="cursor-pointer"
+                        class="pi-tree-svg-node-group"
                         (mouseenter)="onNodeEnter(item.raw)"
                         (mouseleave)="onNodeLeave(item.raw)"
                         (click)="onNodeClick($event, item.raw)"
@@ -51,7 +49,7 @@
                             [attr.width]="nodeWidth()"
                             [attr.height]="nodeHeight()"
                         >
-                            <div xmlns="http://www.w3.org/1999/xhtml" class="h-full w-full p-0.5">
+                            <div xmlns="http://www.w3.org/1999/xhtml" class="pi-tree-svg-fo-inner">
                                 @if (nodeTemplate()) {
                                     <ng-container
                                         [ngTemplateOutlet]="nodeTemplate()!"
@@ -59,24 +57,24 @@
                                     />
                                 } @else {
                                     <div [class]="item.cardClasses">
-                                        <div class="flex items-start gap-2.5">
+                                        <div class="pi-tree-svg-card-top">
                                             @if (item.raw.avatar) {
                                                 <img
                                                     [src]="item.raw.avatar"
                                                     [alt]="item.raw.label"
-                                                    class="h-8 w-8 shrink-0 rounded-full border border-pi-border object-cover"
+                                                    class="pi-tree-svg-avatar-img"
                                                 />
                                             } @else {
-                                                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pi-sweet text-xs font-semibold text-pi-primary">
+                                                <div class="pi-tree-svg-avatar-fallback">
                                                     {{ item.initials }}
                                                 </div>
                                             }
-                                            <div class="min-w-0 flex-1">
-                                                <div class="truncate text-[13px] font-semibold leading-tight text-pi-text">
+                                            <div class="pi-tree-svg-card-meta">
+                                                <div class="pi-tree-svg-card-title">
                                                     {{ item.raw.label }}
                                                 </div>
                                                 @if (item.raw.subtitle) {
-                                                    <div class="mt-0.5 truncate text-[11px] text-pi-text-muted">
+                                                    <div class="pi-tree-svg-card-subtitle">
                                                         {{ item.raw.subtitle }}
                                                     </div>
                                                 }
@@ -84,9 +82,9 @@
                                         </div>
 
                                         @if (item.raw.badge || item.raw.status) {
-                                            <div class="flex items-center justify-between gap-2 pt-1.5">
+                                            <div class="pi-tree-svg-card-footer">
                                                 @if (item.raw.badge) {
-                                                    <span class="truncate font-mono text-[10px] font-medium text-pi-text-secondary">
+                                                    <span class="pi-tree-svg-badge">
                                                         {{ item.raw.badge }}
                                                     </span>
                                                 } @else {
@@ -110,28 +108,25 @@
     </div>
 
     @if (zoomable() || pannable()) {
-        <div
-            data-tree-controls
-            class="absolute right-3 bottom-3 z-20 flex items-center gap-1 rounded-pi-md border border-pi-border bg-pi-surface/95 p-1 shadow-md backdrop-blur-xs"
-        >
+        <div data-tree-controls class="pi-tree-svg-controls">
             @if (zoomable()) {
                 <button
                     type="button"
-                    aria-label="Zoom out"
+                    [attr.aria-label]="zoomOutAriaLabel()"
                     [disabled]="!canZoomOut()"
-                    class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-secondary transition-colors hover:bg-pi-surface-hover hover:text-pi-text disabled:cursor-not-allowed disabled:opacity-40"
+                    class="pi-tree-svg-ctrl-btn"
                     (click)="zoomOut()"
                 >
                     <pi-icon name="zoom-out" [size]="14" />
                 </button>
-                <span class="min-w-11 text-center font-mono text-[11px] font-medium text-pi-text-secondary">
+                <span class="pi-tree-svg-zoom-label">
                     {{ zoomPercentLabel() }}
                 </span>
                 <button
                     type="button"
-                    aria-label="Zoom in"
+                    [attr.aria-label]="zoomInAriaLabel()"
                     [disabled]="!canZoomIn()"
-                    class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-secondary transition-colors hover:bg-pi-surface-hover hover:text-pi-text disabled:cursor-not-allowed disabled:opacity-40"
+                    class="pi-tree-svg-ctrl-btn"
                     (click)="zoomIn()"
                 >
                     <pi-icon name="zoom-in" [size]="14" />
@@ -139,8 +134,8 @@
             }
             <button
                 type="button"
-                aria-label="Reset and fit view"
-                class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-secondary transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                [attr.aria-label]="fitViewAriaLabel()"
+                class="pi-tree-svg-ctrl-btn"
                 (click)="fitToView()"
             >
                 <pi-icon name="rotate-ccw" [size]="14" />

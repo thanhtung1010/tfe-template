@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     templateUrl: './content.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'block flex-1 min-w-0 min-h-0 bg-pi-bg text-pi-text',
+        class: 'pi-layout-content',
     },
 })
 export class ContentComponent {}

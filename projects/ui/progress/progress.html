@@ -4,12 +4,12 @@
         aria-valuemin="0"
         aria-valuemax="100"
         [attr.aria-valuenow]="clampedPercent()"
-        class="flex w-full items-center gap-3"
+        class="pi-progress-line"
     >
         <div [class]="trackClasses()">
             <div [class]="barClasses()" [style.width]="barWidth()">
                 @if (isInsideLabel()) {
-                    <span class="font-mono text-[11px] leading-none font-semibold text-pi-primary-fg">
+                    <span class="pi-progress-inside-label">
                         {{ clampedPercent() }}%
                     </span>
                 }
@@ -18,9 +18,9 @@
 
         @if (showInfo() && !isInsideLabel()) {
             @if (isSuccessStatus()) {
-                <pi-icon name="check" [size]="14" class="shrink-0 text-pi-success" />
+                <pi-icon name="check" [size]="14" class="pi-progress-status-icon pi-progress-status-icon--success" />
             } @else if (isErrorStatus()) {
-                <pi-icon name="x" [size]="14" class="shrink-0 text-pi-error" />
+                <pi-icon name="x" [size]="14" class="pi-progress-status-icon pi-progress-status-icon--error" />
             } @else {
                 <span [class]="outsideTextClasses()">{{ clampedPercent() }}%</span>
             }
@@ -32,18 +32,18 @@
         aria-valuemin="0"
         aria-valuemax="100"
         [attr.aria-valuenow]="clampedPercent()"
-        class="relative inline-flex items-center justify-center"
+        class="pi-progress-circle"
         [style.width.px]="circleDiameter()"
         [style.height.px]="circleDiameter()"
     >
-        <svg [attr.viewBox]="circleViewBox()" class="h-full w-full -rotate-90">
+        <svg [attr.viewBox]="circleViewBox()" class="pi-progress-circle-svg">
             <circle
                 [attr.cx]="circleCenter()"
                 [attr.cy]="circleCenter()"
                 [attr.r]="circleRadius()"
                 [attr.stroke-width]="circleStrokeWidth()"
                 fill="none"
-                class="stroke-pi-bg-muted"
+                class="pi-progress-circle-track"
             />
             <circle
                 [attr.cx]="circleCenter()"
@@ -55,12 +55,12 @@
                 stroke="currentColor"
                 stroke-linecap="round"
                 fill="none"
-                [class]="'transition-all duration-300 ' + circleStrokeClass()"
+                [class]="circleStrokeClass()"
             />
         </svg>
 
         @if (showInfo()) {
-            <div class="absolute inset-0 flex items-center justify-center">
+            <div class="pi-progress-circle-info">
                 @if (isSuccessStatus() || isErrorStatus()) {
                     <pi-icon
                         [name]="statusIconName()"

@@ -7,21 +7,21 @@
             [class]="triggerClasses()"
             (click)="onToggle()"
         >
-            <span class="flex min-w-0 items-center gap-2.5">
+            <span class="pi-collapse-trigger-main">
                 @if (icon()) {
-                    <pi-icon [name]="icon()!" [size]="15" class="shrink-0 text-pi-text-muted" />
+                    <pi-icon [name]="icon()!" [size]="15" class="pi-collapse-icon" />
                 } @else {
-                    <span class="peer shrink-0 empty:hidden"><ng-content select="[piCollapseIcon]" /></span>
-                    <pi-icon name="chevron-right" [size]="15" [class]="chevronClasses() + ' peer-[&:not(:empty)]:hidden'" />
+                    <span class="pi-collapse-custom-icon"><ng-content select="[piCollapseIcon]" /></span>
+                    <pi-icon name="chevron-right" [size]="15" [class]="chevronClasses()" />
                 }
-                <span class="truncate font-semibold">{{ header() }}</span>
+                <span class="pi-collapse-title">{{ header() }}</span>
             </span>
             @if (extra()) {
-                <span class="shrink-0 text-xs font-medium text-pi-text-muted">{{ extra() }}</span>
+                <span class="pi-collapse-extra">{{ extra() }}</span>
             }
         </button>
 
-        <div class="flex shrink-0 items-center gap-1.5 empty:hidden" (click)="$event.stopPropagation()">@if (actionsTemplate()) {<ng-container [ngTemplateOutlet]="actionsTemplate()!" />}<ng-content select="[piCollapseActions]" /></div>
+        <div class="pi-collapse-actions" (click)="$event.stopPropagation()">@if (actionsTemplate()) {<ng-container [ngTemplateOutlet]="actionsTemplate()!" />}<ng-content select="[piCollapseActions]" /></div>
     </div>
 
     <div
@@ -29,7 +29,7 @@
         [attr.aria-hidden]="!isOpen()"
         [attr.inert]="!isOpen() ? '' : null"
     >
-        <div class="overflow-hidden">
+        <div class="pi-collapse-body-overflow">
             <div [class]="bodyContentClasses()">
                 <ng-content />
             </div>

@@ -1,0 +1,44 @@
+<nav [attr.aria-label]="ariaLabel()" class="pi-breadcrumb">
+    @if (hasItems()) {
+        <ol class="pi-breadcrumb-list">
+            @for (entry of renderedEntries(); track entry.key; let isLast = $last) {
+                <li class="pi-breadcrumb-entry">
+                    @if (entry.kind === 'ellipsis') {
+                        <button
+                            type="button"
+                            [attr.aria-label]="expandAriaLabel()"
+                            class="pi-breadcrumb-ellipsis"
+                            (click)="onExpandEllipsis()"
+                        >
+                            <pi-icon name="ellipsis" [size]="14" />
+                        </button>
+                    } @else if (entry.item; as item) {
+                        <pi-breadcrumb-item
+                            [label]="item.label"
+                            [href]="item.href"
+                            [routerLink]="item.routerLink"
+                            [icon]="item.icon"
+                            [active]="entry.active ?? false"
+                            [disabled]="item.disabled ?? false"
+                            (itemClick)="onItemClick(item)"
+                        />
+                    }
+
+                    @if (!isLast) {
+                        <span aria-hidden="true" class="pi-breadcrumb-separator">
+                            @if (isChevronSeparator()) {
+                                <pi-icon name="chevron-right" [size]="14" />
+                            } @else {
+                                <span class="pi-breadcrumb-separator-text">{{ separator() }}</span>
+                            }
+                        </span>
+                    }
+                </li>
+            }
+        </ol>
+    } @else {
+        <ol class="pi-breadcrumb-list">
+            <ng-content />
+        </ol>
+    }
+</nav>

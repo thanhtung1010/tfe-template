@@ -23,7 +23,7 @@ import { IPiCollapseParent, PI_COLLAPSE_PARENT } from './collapse-panel';
         },
     ],
     host: {
-        class: 'block w-full',
+        class: 'pi-collapse-host',
     },
 })
 export class PiCollapse implements IPiCollapseParent {
@@ -33,9 +33,7 @@ export class PiCollapse implements IPiCollapseParent {
     readonly animated = input(true, { transform: booleanAttribute });
 
     protected readonly containerClasses = computed(() =>
-        this.ghost()
-            ? 'w-full'
-            : 'w-full overflow-hidden rounded-pi-lg border border-pi-border bg-pi-surface'
+        this.ghost() ? 'pi-collapse pi-collapse--ghost' : 'pi-collapse'
     );
 
     togglePanel(key: string): void {

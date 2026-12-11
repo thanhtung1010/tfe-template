@@ -1,0 +1,20 @@
+@if (code()) {
+    <code class="pi-typography-code">
+        <span #projectedContent><ng-content /></span>
+    </code>
+} @else {
+    <span #projectedContent [class]="contentClasses()" [style.-webkit-line-clamp]="lineClampStyle()">
+        <ng-content />
+    </span>
+}
+
+@if (isCopyable()) {
+    <button
+        type="button"
+        [attr.aria-label]="copyButtonLabel()"
+        class="pi-typography-copy-btn"
+        (click)="onCopy($event)"
+    >
+        <pi-icon [name]="copyIconName()" [size]="14" />
+    </button>
+}

@@ -14,27 +14,27 @@ import {
 } from './flex.types';
 
 const JUSTIFY_CLASSES: Record<PI_FLEX_JUSTIFY, string> = {
-    start: 'justify-start',
-    center: 'justify-center',
-    end: 'justify-end',
-    between: 'justify-between',
-    'space-between': 'justify-between',
-    around: 'justify-around',
-    evenly: 'justify-evenly',
+    start: 'pi-flex--justify-start',
+    center: 'pi-flex--justify-center',
+    end: 'pi-flex--justify-end',
+    between: 'pi-flex--justify-between',
+    'space-between': 'pi-flex--justify-between',
+    around: 'pi-flex--justify-around',
+    evenly: 'pi-flex--justify-evenly',
 };
 
 const ALIGN_CLASSES: Record<PI_FLEX_ALIGN, string> = {
-    start: 'items-start',
-    center: 'items-center',
-    end: 'items-end',
-    stretch: 'items-stretch',
-    baseline: 'items-baseline',
+    start: 'pi-flex--align-start',
+    center: 'pi-flex--align-center',
+    end: 'pi-flex--align-end',
+    stretch: 'pi-flex--align-stretch',
+    baseline: 'pi-flex--align-baseline',
 };
 
 const GAP_PRESET_CLASSES: Record<PI_FLEX_GAP_PRESET, string> = {
-    sm: 'gap-2',
-    md: 'gap-4',
-    lg: 'gap-6',
+    sm: 'pi-flex--gap-sm',
+    md: 'pi-flex--gap-md',
+    lg: 'pi-flex--gap-lg',
 };
 
 function transformGap(value: unknown): PI_FLEX_GAP {
@@ -83,25 +83,25 @@ export class FlexComponent {
         const reverse = this.reverse();
         const directionClass = vertical
             ? reverse
-                ? 'flex-col-reverse'
-                : 'flex-col'
+                ? 'pi-flex--col-reverse'
+                : 'pi-flex--col'
             : reverse
-              ? 'flex-row-reverse'
-              : 'flex-row';
+              ? 'pi-flex--row-reverse'
+              : 'pi-flex--row';
 
         const wrap = this.wrap();
         const wrapClass =
             wrap === true || wrap === 'wrap'
-                ? 'flex-wrap'
+                ? 'pi-flex--wrap'
                 : wrap === 'wrap-reverse'
-                  ? 'flex-wrap-reverse'
-                  : 'flex-nowrap';
+                  ? 'pi-flex--wrap-reverse'
+                  : 'pi-flex--nowrap';
 
         const gap = this.gap();
         const gapClass = typeof gap === 'string' ? GAP_PRESET_CLASSES[gap] : '';
 
         return [
-            'flex',
+            'pi-flex',
             directionClass,
             JUSTIFY_CLASSES[this.justify()],
             ALIGN_CLASSES[this.align()],

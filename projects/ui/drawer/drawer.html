@@ -8,23 +8,23 @@
             #panelRef
             role="dialog"
             aria-modal="true"
-            [attr.aria-label]="title() || 'Drawer'"
+            [attr.aria-label]="title() || defaultAriaLabel()"
             [class]="panelClasses()"
             [animate.enter]="panelEnterClass()"
             [animate.leave]="panelLeaveClass()"
             [style.max-width]="width()"
         >
-            <div class="flex shrink-0 items-center justify-between gap-3 border-b border-pi-border px-5 py-4">
+            <div class="pi-drawer-header">
                 @if (headerTemplate()) {
-                    <div class="min-w-0 flex-1">
+                    <div class="pi-drawer-header-slot">
                         <ng-container [ngTemplateOutlet]="headerTemplate()!" />
                     </div>
                 } @else if (hasCustomHeader()) {
-                    <div class="min-w-0 flex-1">
+                    <div class="pi-drawer-header-slot">
                         <ng-content select="[piDrawerHeader]" />
                     </div>
                 } @else {
-                    <h2 class="truncate text-base font-semibold text-pi-text">{{ title() }}</h2>
+                    <h2 class="pi-drawer-title">{{ title() }}</h2>
                     @if (closable()) {
                         <button
                             pi-button
@@ -32,15 +32,15 @@
                             size="sm"
                             icon="x"
                             type="button"
-                            aria-label="Close drawer"
-                            class="shrink-0 text-pi-text-muted"
+                            [attr.aria-label]="closeAriaLabel()"
+                            class="pi-drawer-close"
                             (click)="close()"
                         ></button>
                     }
                 }
             </div>
 
-            <div class="flex-1 overflow-y-auto px-5 py-4 text-sm text-pi-text-secondary">
+            <div class="pi-drawer-body">
                 @if (contentTemplate()) {
                     <ng-container [ngTemplateOutlet]="contentTemplate()!" />
                 } @else {
@@ -49,7 +49,7 @@
             </div>
 
             @if (hasFooter()) {
-                <div class="shrink-0 border-t border-pi-border bg-pi-bg-subtle px-5 py-3">
+                <div class="pi-drawer-footer">
                     @if (footerTemplate()) {
                         <ng-container [ngTemplateOutlet]="footerTemplate()!" />
                     } @else {

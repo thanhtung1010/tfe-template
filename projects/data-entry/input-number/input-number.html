@@ -1,0 +1,80 @@
+<div [class]="wrapperClasses()">
+    @if (isSplit()) {
+        <button
+            type="button"
+            [attr.aria-label]="decreaseAriaLabel()"
+            [disabled]="!canDecrement()"
+            [class]="splitBtnClasses()"
+            (click)="onStepDown()"
+        >
+            <pi-icon name="minus" [size]="14" />
+        </button>
+        <span class="pi-input-number-divider-v"></span>
+    }
+
+    <div class="pi-input-number-field">
+        @if (prefix(); as pre) {
+            <span [class]="affixClasses()">{{ pre }}</span>
+        }
+        <input
+            type="text"
+            inputmode="decimal"
+            role="spinbutton"
+            [class]="inputClasses()"
+            [value]="displayValue()"
+            [placeholder]="placeholder()"
+            [disabled]="isDisabled()"
+            [readOnly]="readonly()"
+            [attr.id]="inputId() || null"
+            [attr.name]="name() || null"
+            [attr.aria-label]="ariaLabel() || null"
+            [attr.aria-valuemin]="min() ?? null"
+            [attr.aria-valuemax]="max() ?? null"
+            [attr.aria-valuenow]="value() ?? null"
+            [attr.aria-invalid]="ariaInvalid()"
+            (input)="onNativeInput($event)"
+            (focus)="onNativeFocus()"
+            (blur)="onNativeBlur()"
+            (keydown)="onKeyDown($event)"
+        />
+        @if (suffix(); as suf) {
+            <span [class]="affixClasses()">{{ suf }}</span>
+        }
+    </div>
+
+    @if (isSplit()) {
+        <span class="pi-input-number-divider-v"></span>
+        <button
+            type="button"
+            [attr.aria-label]="increaseAriaLabel()"
+            [disabled]="!canIncrement()"
+            [class]="splitBtnClasses()"
+            (click)="onStepUp()"
+        >
+            <pi-icon name="plus" [size]="14" />
+        </button>
+    } @else if (isStacked()) {
+        <span class="pi-input-number-divider-v"></span>
+        <div class="pi-input-number-stacked">
+            <button
+                type="button"
+                [attr.aria-label]="increaseAriaLabel()"
+                [disabled]="!canIncrement()"
+                [class]="stackedBtnClasses()"
+                (click)="onStepUp()"
+            >
+                <pi-icon name="chevron-up" [size]="12" />
+            </button>
+            <span class="pi-input-number-divider-h"></span>
+            <button
+                type="button"
+                [attr.aria-label]="decreaseAriaLabel()"
+                [disabled]="!canDecrement()"
+                [class]="stackedBtnClasses()"
+                (click)="onStepDown()"
+            >
+                <pi-icon name="chevron-down" [size]="12" />
+            </button>
+        </div>
+    }
+</div>

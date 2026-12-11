@@ -49,7 +49,7 @@ const ALLOWED_NAV_KEYS = new Set([
     templateUrl: './pagination.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-        class: 'block w-full',
+        class: 'pi-pagination-host',
     },
 })
 export class PaginationComponent {
@@ -64,6 +64,21 @@ export class PaginationComponent {
     readonly showTotal = input(false, { transform: booleanAttribute });
     readonly showSizeChanger = input(false, { transform: booleanAttribute });
     readonly pageSizeOptions = input<ReadonlyArray<number>>([10, 20, 50, 100]);
+    readonly pageLabel = input<string>('Page');
+    readonly showingLabel = input<string>('showing');
+    readonly itemsLabel = input<string>('items');
+    readonly prevLabel = input<string>('Prev');
+    readonly nextLabel = input<string>('Next');
+    readonly ofLabel = input<string>('of');
+    readonly ariaLabel = input<string>('Pagination');
+    readonly prevPageAriaLabel = input<string>('Previous page');
+    readonly nextPageAriaLabel = input<string>('Next page');
+    readonly currentPageAriaLabel = input<string>('Current page');
+    readonly selectPageAriaLabel = input<string>('Select page');
+    readonly itemsPerPageAriaLabel = input<string>('Items per page');
+    readonly selectItemsPerPageAriaLabel = input<string>('Select items per page');
+    readonly availablePagesAriaLabel = input<string>('Available pages');
+    readonly pageSizeOptionsAriaLabel = input<string>('Page size options');
 
     protected readonly pageDropdownOpen = signal(false);
     protected readonly limitDropdownOpen = signal(false);
@@ -121,12 +136,13 @@ export class PaginationComponent {
 
     protected readonly totalRangeText = computed(() => {
         const total = this.total();
-        if (total <= 0) return '0 of 0';
+        const ofText = this.ofLabel();
+        if (total <= 0) return `0 ${ofText} 0`;
         const size = this.effectivePageSize();
         const current = this.currentPage();
         const start = (current - 1) * size + 1;
         const end = Math.min(total, current * size);
-        return `${start}–${end} of ${total}`;
+        return `${start}–${end} ${ofText} ${total}`;
     });
 
     protected readonly pageList = computed<ReadonlyArray<number>>(() =>
@@ -135,33 +151,16 @@ export class PaginationComponent {
 
     protected readonly iconSize = computed(() => (this.size() === 'sm' ? 14 : 16));
 
-    private readonly _controlHeightClass = computed(() =>
-        this.size() === 'sm' ? 'h-8 text-[13px] rounded-pi-sm' : 'h-9 text-sm rounded-pi-md'
+    protected readonly comboboxClasses = computed(() =>
+        this.disabled() ? 'pi-pagination-combobox pi-pagination-combobox--disabled' : 'pi-pagination-combobox'
     );
-
-    private readonly _buttonSizeClasses = computed(() =>
-        this.size() === 'sm'
-            ? 'h-8 min-w-8 px-2 text-[13px] rounded-pi-sm'
-            : 'h-9 min-w-9 px-2.5 text-sm rounded-pi-md'
-    );
-
-    protected readonly comboboxClasses = computed(() => {
-        const base = `inline-flex items-center overflow-hidden border bg-pi-surface transition-colors ${this._controlHeightClass()}`;
-        return this.disabled()
-            ? `${base} cursor-not-allowed border-pi-border bg-pi-bg-disabled text-pi-text-disabled`
-            : `${base} border-pi-border-strong focus-within:border-pi-primary hover:border-pi-border-hover`;
-    });
 
     protected readonly comboboxInputClasses = computed(() =>
-        this.disabled()
-            ? 'h-full w-10 bg-transparent px-1.5 text-center font-semibold text-pi-text-disabled outline-none cursor-not-allowed tabular-nums'
-            : 'h-full w-10 bg-transparent px-1.5 text-center font-semibold text-pi-text outline-none tabular-nums'
+        this.disabled() ? 'pi-pagination-combobox-input pi-pagination-combobox-input--disabled' : 'pi-pagination-combobox-input'
     );
 
     protected readonly comboboxTriggerClasses = computed(() =>
-        this.disabled()
-            ? 'inline-flex h-full items-center justify-center border-l border-pi-border px-1.5 text-pi-text-disabled cursor-not-allowed'
-            : 'inline-flex h-full cursor-pointer items-center justify-center border-l border-pi-border px-1.5 text-pi-text-muted transition-colors hover:bg-pi-surface-hover hover:text-pi-text'
+        this.disabled() ? 'pi-pagination-combobox-trigger pi-pagination-combobox-trigger--disabled' : 'pi-pagination-combobox-trigger'
     );
 
     protected readonly prevIconButtonClasses = computed(() =>
@@ -180,13 +179,7 @@ export class PaginationComponent {
         this._navButtonClasses(this.isNextDisabled(), true)
     );
 
-    protected readonly simpleInputClasses = computed(() => {
-        const base =
-            this.size() === 'sm'
-                ? 'h-8 w-11 text-[13px] rounded-pi-sm'
-                : 'h-9 w-12 text-sm rounded-pi-md';
-        return `${base} border border-pi-border-strong bg-pi-surface px-1.5 text-center font-semibold text-pi-text focus:border-pi-primary focus:outline-none disabled:cursor-not-allowed disabled:bg-pi-bg-disabled disabled:text-pi-text-disabled`;
-    });
+    protected readonly simpleInputClasses = computed(() => 'pi-pagination-simple-input');
 
     protected readonly pageItems = computed<ReadonlyArray<IPaginationToken>>(() =>
         this._buildTokens(false)
@@ -200,34 +193,26 @@ export class PaginationComponent {
         const total = this.totalPages();
         const current = this.currentPage();
         const isDisabled = this.disabled();
-        const sizeCls = this._buttonSizeClasses();
 
         const makePage = (p: number): IPaginationToken => {
             const active = p === current;
-            let stateCls =
-                'border border-pi-border bg-pi-surface text-pi-text hover:bg-pi-surface-hover transition-colors cursor-pointer';
-            if (active) {
-                stateCls = isDisabled
-                    ? 'bg-pi-primary/60 text-pi-primary-fg cursor-not-allowed'
-                    : 'bg-pi-primary text-pi-primary-fg font-semibold cursor-pointer';
-            } else if (isDisabled) {
-                stateCls =
-                    'border border-pi-border bg-pi-bg-disabled text-pi-text-disabled cursor-not-allowed';
-            }
+            const classes = ['pi-pagination-btn', 'pi-pagination-page'];
+            if (active) classes.push('pi-pagination-page--active');
+            if (isDisabled) classes.push('pi-pagination-btn--disabled');
             return {
                 kind: 'page',
                 page: p,
                 active,
-                classes: `inline-flex items-center justify-center font-medium select-none tabular-nums ${sizeCls} ${stateCls}`,
+                classes: classes.join(' '),
                 key: `page-${p}`,
             };
         };
 
         const makeJump = (kind: 'jump-prev' | 'jump-next'): IPaginationToken => ({
             kind,
-            classes: `inline-flex items-center justify-center font-medium select-none pointer-events-none cursor-default ${sizeCls} ${
-                isDisabled ? 'text-pi-text-disabled' : 'text-pi-text-muted'
-            }`,
+            classes: isDisabled
+                ? 'pi-pagination-btn pi-pagination-jump pi-pagination-btn--disabled'
+                : 'pi-pagination-btn pi-pagination-jump',
             key: kind,
         });
 
@@ -278,12 +263,10 @@ export class PaginationComponent {
     }
 
     private _navButtonClasses(isDisabled: boolean, wide: boolean): string {
-        const sizeCls = this._buttonSizeClasses();
-        const padCls = wide ? 'gap-1 px-2.5' : '';
-        const stateCls = isDisabled
-            ? 'border border-pi-border bg-pi-bg-disabled text-pi-text-disabled cursor-not-allowed'
-            : 'border border-pi-border bg-pi-surface text-pi-text-secondary hover:bg-pi-surface-hover hover:text-pi-text cursor-pointer';
-        return `inline-flex items-center justify-center font-medium transition-colors select-none ${sizeCls} ${padCls} ${stateCls}`;
+        const classes = ['pi-pagination-btn', 'pi-pagination-nav'];
+        if (wide) classes.push('pi-pagination-nav--wide');
+        if (isDisabled) classes.push('pi-pagination-btn--disabled');
+        return classes.join(' ');
     }
 
     private _bindDropdownOverlay(

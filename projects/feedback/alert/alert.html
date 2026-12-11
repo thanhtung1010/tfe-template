@@ -1,0 +1,45 @@
+@if (visible()) {
+    <div [class]="containerClasses()" [attr.role]="ariaRole()">
+        @if (shouldShowIcon()) {
+            <pi-icon
+                [name]="resolvedIconName()"
+                [size]="iconSize()"
+                [class]="iconClasses()"
+            />
+        }
+
+        <div class="pi-alert-body">
+            @if (title(); as heading) {
+                <div [class]="titleClasses()">{{ heading }}</div>
+            }
+            @if (description(); as desc) {
+                <div class="pi-alert-description">{{ desc }}</div>
+            }
+            <div class="pi-alert-extra-content">
+                <ng-content />
+            </div>
+        </div>
+
+        <div class="pi-alert-actions">
+            <ng-content select="[piAlertAction]" />
+        </div>
+
+        @if (closable()) {
+            <button
+                pi-button
+                variant="text"
+                size="sm"
+                type="button"
+                [attr.aria-label]="closeAriaLabel()"
+                class="pi-alert-close"
+                (click)="onClose()"
+            >
+                @if (closeText(); as label) {
+                    <span class="pi-alert-close-text">{{ label }}</span>
+                } @else {
+                    <pi-icon name="x" [size]="14" />
+                }
+            </button>
+        }
+    </div>
+}

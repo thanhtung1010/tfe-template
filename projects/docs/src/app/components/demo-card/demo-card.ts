@@ -12,10 +12,11 @@ import {
 } from '@angular/core';
 import { ButtonComponent } from 'pi/button';
 import { IconComponent } from 'pi/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'docs-demo-card',
-    imports: [ButtonComponent, IconComponent],
+    imports: [ButtonComponent, IconComponent, TranslatePipe],
     templateUrl: './demo-card.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -58,11 +59,13 @@ export class DemoCardComponent {
     });
 
     protected readonly toggleCodeLabel = computed(() =>
-        this.showCode() ? 'Hide code' : 'Show code'
+        this.showCode() ? 'DEMO_CARD.HIDE_CODE' : 'DEMO_CARD.SHOW_CODE'
     );
 
     protected readonly copyIconName = computed(() => (this.copied() ? 'check' : 'copy'));
-    protected readonly copyLabel = computed(() => (this.copied() ? 'Copied' : 'Copy'));
+    protected readonly copyLabel = computed(() =>
+        this.copied() ? 'DEMO_CARD.COPIED' : 'DEMO_CARD.COPY'
+    );
 
     protected readonly htmlTabClasses = computed(() =>
         this.activeTab() === 'html'

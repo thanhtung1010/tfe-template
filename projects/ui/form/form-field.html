@@ -11,27 +11,27 @@
                 <ng-content select="[piLabel]" />
             }
             @if (isRequired()) {
-                <span aria-hidden="true" class="font-semibold text-pi-error">*</span>
+                <span aria-hidden="true" class="pi-form-field-required">*</span>
             }
         </label>
     }
 
-    <div class="min-w-0 flex-1">
+    <div class="pi-form-field-control">
         <ng-content />
 
-        <div class="mt-1 mb-2 min-h-5 text-xs leading-5">
+        <div class="pi-form-field-feedback">
             @if (resolvedError(); as errMsg) {
-                <p role="alert" animate.enter="pi-form-field-error-enter" class="text-pi-error">
+                <p role="alert" animate.enter="pi-form-field-error-enter" class="pi-form-field-error">
                     {{ errMsg }}
                 </p>
             } @else if (hasCustomError()) {
-                <div role="alert" animate.enter="pi-form-field-error-enter" class="text-pi-error">
+                <div role="alert" animate.enter="pi-form-field-error-enter" class="pi-form-field-error">
                     <ng-content select="[piError]" />
                 </div>
             } @else if (hint()) {
-                <p class="text-pi-text-muted">{{ hint() }}</p>
+                <p class="pi-form-field-hint">{{ hint() }}</p>
             } @else if (hasCustomHint()) {
-                <div class="text-pi-text-muted">
+                <div class="pi-form-field-hint">
                     <ng-content select="[piHint]" />
                 </div>
             }

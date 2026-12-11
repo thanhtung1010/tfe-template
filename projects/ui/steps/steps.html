@@ -21,7 +21,7 @@
     @for (step of projectedSteps(); track $index) {
         @if ($index === current()) {
             @if (step.contentTemplate(); as tpl) {
-                <div [animate.enter]="panelEnterClass()" class="mt-4 overflow-hidden empty:hidden">
+                <div [animate.enter]="panelEnterClass()" class="pi-steps-panel">
                     <ng-container [ngTemplateOutlet]="tpl" />
                 </div>
             }
