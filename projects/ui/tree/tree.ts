@@ -1,15 +1,32 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
     booleanAttribute,
     computed,
-    inject,
     input,
     model,
 } from '@angular/core';
 import { PiCheckbox } from 'pi/checkbox';
 import { IconComponent } from 'pi/icon';
 import { IPiTreeNode } from './tree.types';
+
+export interface IPiRenderedTreeNode {
+    readonly node: IPiTreeNode;
+    readonly key: string;
+    readonly title: string;
+    readonly iconName: string;
+    readonly disabled: boolean;
+    readonly depth: number;
+    readonly hasChildren: boolean;
+    readonly isExpanded: boolean;
+    readonly isChecked: boolean;
+    readonly isIndeterminate: boolean;
+    readonly isSelected: boolean;
+    readonly indentPx: number;
+    readonly chevronClasses: string;
+    readonly children: readonly IPiRenderedTreeNode[];
+}
 
 function collectDescendantKeys(node: IPiTreeNode): string[] {
     const keys: string[] = [];
@@ -22,7 +39,7 @@ function collectDescendantKeys(node: IPiTreeNode): string[] {
 
 @Component({
     selector: 'pi-tree',
-    imports: [IconComponent, PiCheckbox],
+    imports: [IconComponent, PiCheckbox, NgTemplateOutlet],
     templateUrl: './tree.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -30,31 +47,32 @@ function collectDescendantKeys(node: IPiTreeNode): string[] {
     },
 })
 export class PiTree {
-
     readonly nodes = input<readonly IPiTreeNode[]>([]);
     readonly checkable = input(false, { transform: booleanAttribute });
     readonly selectable = input(true, { transform: booleanAttribute });
+    readonly animated = input(true, { transform: booleanAttribute });
     readonly expandedKeys = model<readonly string[]>([]);
     readonly checkedKeys = model<readonly string[]>([]);
     readonly selectedKey = model<string>('');
 
-    protected readonly visibleRows = computed(() => {
+    protected readonly subtreeGridClasses = computed(() =>
+        this.animated()
+            ? 'grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none'
+            : 'grid transition-none'
+    );
+
+    protected readonly renderedTree = computed<readonly IPiRenderedTreeNode[]>(() => {
         const expanded = new Set(this.expandedKeys());
         const checked = new Set(this.checkedKeys());
         const selected = this.selectedKey();
-        const rows: Array<{
-            node: IPiTreeNode;
-            depth: number;
-            hasChildren: boolean;
-            isExpanded: boolean;
-            isChecked: boolean;
-            isIndeterminate: boolean;
-            isSelected: boolean;
-            indentPx: number;
-        }> = [];
+        const isSelectable = this.selectable();
+        const isAnimated = this.animated();
+        const chevronTransition = isAnimated
+            ? 'transition-transform duration-200 ease-out motion-reduce:transition-none'
+            : 'transition-none';
 
-        const walk = (list: readonly IPiTreeNode[], depth: number): void => {
-            for (const node of list) {
+        const mapNodes = (list: readonly IPiTreeNode[], depth: number): readonly IPiRenderedTreeNode[] =>
+            list.map((node) => {
                 const hasChildren = Boolean(node.children?.length);
                 const isExpanded = expanded.has(node.key);
                 const descendants = collectDescendantKeys(node);
@@ -65,25 +83,25 @@ export class PiTree {
                 const isIndeterminate =
                     !isChecked && hasChildren && checkedDescCount > 0 && checkedDescCount < descendants.length;
 
-                rows.push({
+                return {
                     node,
+                    key: node.key,
+                    title: node.title,
+                    iconName: node.icon || (hasChildren ? 'folder' : 'file-text'),
+                    disabled: node.disabled ?? false,
                     depth,
                     hasChildren,
                     isExpanded,
                     isChecked,
                     isIndeterminate,
-                    isSelected: this.selectable() && node.key === selected,
+                    isSelected: isSelectable && node.key === selected,
                     indentPx: depth * 20,
-                });
+                    chevronClasses: `${chevronTransition} ${isExpanded ? 'rotate-90' : 'rotate-0'}`,
+                    children: hasChildren && node.children ? mapNodes(node.children, depth + 1) : [],
+                };
+            });
 
-                if (hasChildren && isExpanded && node.children) {
-                    walk(node.children, depth + 1);
-                }
-            }
-        };
-
-        walk(this.nodes(), 0);
-        return rows;
+        return mapNodes(this.nodes(), 0);
     });
 
     protected toggleExpand(key: string): void {

@@ -1,15 +1,29 @@
-<button
-    #triggerRef
-    type="button"
-    [disabled]="isDisabled()"
-    [class]="triggerClasses()"
-    (click)="toggle()"
->
-    <span [class]="value() ? 'truncate font-mono text-pi-text' : 'truncate text-pi-text-muted'">
-        {{ value() || placeholder() }}
-    </span>
-    <pi-icon name="clock" [size]="15" class="shrink-0 text-pi-text-muted" />
-</button>
+<div #triggerRef [class]="triggerClasses()">
+    <input
+        #inputRef
+        type="text"
+        inputmode="numeric"
+        [value]="inputText()"
+        [placeholder]="placeholder()"
+        [disabled]="isDisabled()"
+        [readOnly]="!allowInput()"
+        [class]="inputClasses()"
+        (click)="onTriggerInputClick()"
+        (focus)="onInputFocus()"
+        (blur)="onInputBlur()"
+        (keydown)="onInputKeyDown($event)"
+        (input)="onTimeInput($event)"
+    />
+    <button
+        type="button"
+        aria-label="Toggle time picker"
+        [disabled]="isDisabled()"
+        class="inline-flex shrink-0 cursor-pointer items-center justify-center text-pi-text-muted transition-colors hover:text-pi-text disabled:cursor-not-allowed disabled:text-pi-text-disabled"
+        (click)="toggle()"
+    >
+        <pi-icon name="clock" [size]="15" />
+    </button>
+</div>
 
 @if (open()) {
     <div
@@ -23,50 +37,54 @@
         [style.transform-origin]="coords().transformOrigin"
     >
         <div class="flex divide-x divide-pi-border p-2">
-            <div class="flex h-44 flex-1 flex-col gap-0.5 overflow-y-auto px-1">
+            <div #hourColRef class="relative flex h-44 flex-1 flex-col gap-0.5 overflow-y-auto px-1">
                 @for (h of hours(); track h) {
                     <button
                         type="button"
+                        [attr.data-time-value]="h"
                         class="flex h-7 w-full shrink-0 cursor-pointer items-center justify-center rounded-pi-sm font-mono text-xs transition-colors"
                         [class]="h === draftHour() ? 'bg-pi-bg-selected font-semibold text-pi-primary' : 'text-pi-text hover:bg-pi-surface-hover'"
-                        (click)="draftHour.set(h)"
+                        (click)="selectHour(h)"
                     >
                         {{ h }}
                     </button>
                 }
             </div>
-            <div class="flex h-44 flex-1 flex-col gap-0.5 overflow-y-auto px-1">
+            <div #minuteColRef class="relative flex h-44 flex-1 flex-col gap-0.5 overflow-y-auto px-1">
                 @for (m of minutes; track m) {
                     <button
                         type="button"
+                        [attr.data-time-value]="m"
                         class="flex h-7 w-full shrink-0 cursor-pointer items-center justify-center rounded-pi-sm font-mono text-xs transition-colors"
                         [class]="m === draftMinute() ? 'bg-pi-bg-selected font-semibold text-pi-primary' : 'text-pi-text hover:bg-pi-surface-hover'"
-                        (click)="draftMinute.set(m)"
+                        (click)="selectMinute(m)"
                     >
                         {{ m }}
                     </button>
                 }
             </div>
-            <div class="flex h-44 flex-1 flex-col gap-0.5 overflow-y-auto px-1">
+            <div #secondColRef class="relative flex h-44 flex-1 flex-col gap-0.5 overflow-y-auto px-1">
                 @for (s of seconds; track s) {
                     <button
                         type="button"
+                        [attr.data-time-value]="s"
                         class="flex h-7 w-full shrink-0 cursor-pointer items-center justify-center rounded-pi-sm font-mono text-xs transition-colors"
                         [class]="s === draftSecond() ? 'bg-pi-bg-selected font-semibold text-pi-primary' : 'text-pi-text hover:bg-pi-surface-hover'"
-                        (click)="draftSecond.set(s)"
+                        (click)="selectSecond(s)"
                     >
                         {{ s }}
                     </button>
                 }
             </div>
             @if (use12Hours()) {
-                <div class="flex h-44 w-12 flex-col gap-0.5 px-1">
+                <div #meridiemColRef class="relative flex h-44 w-12 flex-col gap-0.5 px-1">
                     @for (ap of meridiemOptions; track ap) {
                         <button
                             type="button"
+                            [attr.data-time-value]="ap"
                             class="flex h-7 w-full shrink-0 cursor-pointer items-center justify-center rounded-pi-sm text-xs font-semibold transition-colors"
                             [class]="ap === draftMeridiem() ? 'bg-pi-bg-selected text-pi-primary' : 'text-pi-text hover:bg-pi-surface-hover'"
-                            (click)="draftMeridiem.set(ap)"
+                            (click)="selectMeridiem(ap)"
                         >
                             {{ ap }}
                         </button>

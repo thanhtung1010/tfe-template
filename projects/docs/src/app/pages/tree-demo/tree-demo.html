@@ -8,8 +8,11 @@
     </header>
 
     <docs-demo-card title="Checkable & Selectable Tree" description="Expand folders, toggle checkboxes, or select a node." [htmlCode]="code" defaultExpanded>
-        <div class="max-w-md space-y-2">
-            <pi-tree [nodes]="nodes" checkable [(expandedKeys)]="expandedKeys" [(checkedKeys)]="checkedKeys" [(selectedKey)]="selectedKey" />
+        <div class="max-w-md space-y-3">
+            <div class="flex items-center justify-end">
+                <pi-switch [(checked)]="animated" label="Animated" size="sm" />
+            </div>
+            <pi-tree [nodes]="nodes" checkable [animated]="animated()" [(expandedKeys)]="expandedKeys" [(checkedKeys)]="checkedKeys" [(selectedKey)]="selectedKey" />
             <div class="text-xs text-pi-text-muted">
                 Selected: <span class="font-mono text-pi-text">{{ selectedKey() }}</span> · Checked: <span class="font-mono text-pi-text">{{ checkedKeys().join(', ') || 'None' }}</span>
             </div>

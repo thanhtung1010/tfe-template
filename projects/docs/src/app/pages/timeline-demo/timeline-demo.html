@@ -11,5 +11,23 @@
         <pi-timeline [items]="items" />
     </docs-demo-card>
 
+    <docs-demo-card title="Status & Jump Animation" description="Jump the active 'process' status between items with a sliding highlight ring." [htmlCode]="statusCode">
+        <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button pi-button type="button" size="sm" [disabled]="isFirstStep()" (click)="prevStatus()">
+                        Previous Status
+                    </button>
+                    <button pi-button type="button" size="sm" variant="primary" [disabled]="isLastStep()" (click)="nextStatus()">
+                        Next Status
+                    </button>
+                </div>
+                <pi-switch [(checked)]="animated" label="Animated" size="sm" />
+            </div>
+
+            <pi-timeline [items]="statusItems()" [animated]="animated()" />
+        </div>
+    </docs-demo-card>
+
     <docs-api-table [rows]="apiRows" />
 </div>

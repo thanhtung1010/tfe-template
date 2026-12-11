@@ -153,24 +153,10 @@ export const routes: Routes = [
             import('./pages/tag-demo/tag-demo').then((m) => m.TagDemoPageComponent),
     },
     {
-        path: 'components/empty',
-        title: 'Empty — Pi UI',
+        path: 'components/loading',
+        title: 'Loading — Pi UI',
         loadComponent: () =>
-            import('./pages/empty-demo/empty-demo').then((m) => m.EmptyDemoPageComponent),
-    },
-    {
-        path: 'components/spin',
-        title: 'Spin — Pi UI',
-        loadComponent: () =>
-            import('./pages/spin-demo/spin-demo').then((m) => m.SpinDemoPageComponent),
-    },
-    {
-        path: 'components/skeleton',
-        title: 'Skeleton — Pi UI',
-        loadComponent: () =>
-            import('./pages/skeleton-demo/skeleton-demo').then(
-                (m) => m.SkeletonDemoPageComponent
-            ),
+            import('./pages/loading-demo/loading-demo').then((m) => m.LoadingDemoPageComponent),
     },
     {
         path: 'components/progress',
@@ -309,14 +295,6 @@ export const routes: Routes = [
             ),
     },
     {
-        path: 'components/popconfirm',
-        title: 'Popconfirm — Pi UI',
-        loadComponent: () =>
-            import('./pages/popconfirm-demo/popconfirm-demo').then(
-                (m) => m.PopconfirmDemoPageComponent
-            ),
-    },
-    {
         path: 'components/dropdown',
         title: 'Dropdown — Pi UI',
         loadComponent: () =>
@@ -375,6 +353,12 @@ export const routes: Routes = [
         title: 'Tree — Pi UI',
         loadComponent: () =>
             import('./pages/tree-demo/tree-demo').then((m) => m.TreeDemoPageComponent),
+    },
+    {
+        path: 'components/tree-svg',
+        title: 'Tree SVG — Pi UI',
+        loadComponent: () =>
+            import('./pages/tree-svg-demo/tree-svg-demo').then((m) => m.TreeSvgDemoPageComponent),
     },
     {
         path: '**',

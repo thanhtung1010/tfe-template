@@ -1,26 +1,38 @@
 <div [class]="panelClasses()">
-    <button
-        type="button"
-        [attr.aria-expanded]="isOpen()"
-        [disabled]="disabled()"
-        [class]="headerClasses()"
-        (click)="onToggle()"
-    >
-        <span class="flex min-w-0 items-center gap-2.5">
-            <pi-icon [name]="chevronIcon()" [size]="15" class="shrink-0 text-pi-text-muted" />
-            <span class="truncate font-semibold">{{ header() }}</span>
-        </span>
-        @if (extra()) {
-            <span class="shrink-0 text-xs font-medium text-pi-text-muted">{{ extra() }}</span>
-        }
-    </button>
-
-    @if (isOpen()) {
-        <div
-            class="text-[13px] leading-relaxed text-pi-text-secondary"
-            [class]="isGhost() ? 'pb-3.5 pl-6 pr-1 pt-1' : 'border-t border-pi-border px-4 py-3.5'"
+    <div [class]="headerClasses()">
+        <button
+            type="button"
+            [attr.aria-expanded]="isOpen()"
+            [disabled]="disabled()"
+            [class]="triggerClasses()"
+            (click)="onToggle()"
         >
-            <ng-content />
+            <span class="flex min-w-0 items-center gap-2.5">
+                @if (icon()) {
+                    <pi-icon [name]="icon()!" [size]="15" class="shrink-0 text-pi-text-muted" />
+                } @else {
+                    <span class="peer shrink-0 empty:hidden"><ng-content select="[piCollapseIcon]" /></span>
+                    <pi-icon name="chevron-right" [size]="15" [class]="chevronClasses() + ' peer-[&:not(:empty)]:hidden'" />
+                }
+                <span class="truncate font-semibold">{{ header() }}</span>
+            </span>
+            @if (extra()) {
+                <span class="shrink-0 text-xs font-medium text-pi-text-muted">{{ extra() }}</span>
+            }
+        </button>
+
+        <div class="flex shrink-0 items-center gap-1.5 empty:hidden" (click)="$event.stopPropagation()">@if (actionsTemplate()) {<ng-container [ngTemplateOutlet]="actionsTemplate()!" />}<ng-content select="[piCollapseActions]" /></div>
+    </div>
+
+    <div
+        [class]="bodyContainerClasses()"
+        [attr.aria-hidden]="!isOpen()"
+        [attr.inert]="!isOpen() ? '' : null"
+    >
+        <div class="overflow-hidden">
+            <div [class]="bodyContentClasses()">
+                <ng-content />
+            </div>
         </div>
-    }
+    </div>
 </div>

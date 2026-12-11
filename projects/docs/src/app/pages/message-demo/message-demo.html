@@ -8,13 +8,28 @@
         </p>
     </header>
 
-    <docs-demo-card title="Toast Variants" description="Trigger info, success, warning, error, and loading messages." [htmlCode]="code" defaultExpanded>
-        <div class="flex flex-wrap gap-2.5">
-            <button pi-button type="button" (click)="trigger('info')">Info</button>
-            <button pi-button variant="primary" type="button" (click)="trigger('success')">Success</button>
-            <button pi-button type="button" (click)="trigger('warning')">Warning</button>
-            <button pi-button variant="primary" danger type="button" (click)="trigger('error')">Error</button>
-            <button pi-button type="button" (click)="trigger('loading')">Loading</button>
+    <docs-demo-card title="Toast Variants & Placement" description="Trigger info, success, warning, error, loading, or custom-positioned messages and await their close Promise." [htmlCode]="code" defaultExpanded>
+        <div class="space-y-4">
+            <div class="flex flex-wrap gap-2.5">
+                <button pi-button type="button" (click)="trigger('info')">Info</button>
+                <button pi-button variant="primary" type="button" (click)="trigger('success')">Success</button>
+                <button pi-button type="button" (click)="trigger('warning')">Warning</button>
+                <button pi-button variant="primary" danger type="button" (click)="trigger('error')">Error</button>
+                <button pi-button type="button" (click)="trigger('loading')">Loading</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+                <span class="text-xs font-medium text-pi-text-muted">Placement + Closable:</span>
+                <button pi-button size="sm" type="button" (click)="triggerPlaced('top-left')">Top Left</button>
+                <button pi-button size="sm" type="button" (click)="triggerPlaced('top-right')">Top Right</button>
+                <button pi-button size="sm" type="button" (click)="triggerPlaced('bottom')">Bottom</button>
+                <button pi-button size="sm" type="button" (click)="triggerPlaced('bottom-left')">Bottom Left</button>
+                <button pi-button size="sm" type="button" (click)="triggerPlaced('bottom-right')">Bottom Right</button>
+            </div>
+
+            <div class="text-xs text-pi-text-muted">
+                Close Promise callback: <span class="font-mono text-pi-text">{{ lastCallback() }}</span>
+            </div>
         </div>
     </docs-demo-card>
 

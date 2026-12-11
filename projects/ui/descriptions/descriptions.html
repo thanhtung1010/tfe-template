@@ -9,7 +9,15 @@
                 [class]="itemClasses()"
                 [style.grid-column]="item.span ? 'span ' + item.span + ' / span ' + item.span : null"
             >
-                <dt [class]="labelClasses()">{{ item.label }}</dt>
+                <dt [class]="labelClasses()">
+                    @if (item.icon && item.iconPosition !== 'suffix') {
+                        <pi-icon [name]="item.icon" [size]="14" class="shrink-0 text-pi-text-muted" />
+                    }
+                    <span>{{ item.label }}</span>
+                    @if (item.icon && item.iconPosition === 'suffix') {
+                        <pi-icon [name]="item.icon" [size]="14" class="shrink-0 text-pi-text-muted" />
+                    }
+                </dt>
                 <dd [class]="valueClasses()">{{ item.value }}</dd>
             </div>
         }

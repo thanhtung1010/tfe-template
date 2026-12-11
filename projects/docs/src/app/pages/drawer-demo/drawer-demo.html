@@ -26,5 +26,40 @@
         </pi-drawer>
     </docs-demo-card>
 
+    <docs-demo-card title="Custom Header / Content / Footer Templates" description="Supply custom TemplateRefs for header, scrollable body, and footer." [htmlCode]="customCode">
+        <button pi-button type="button" (click)="customOpen.set(true)">Open Custom Template Drawer</button>
+
+        <pi-drawer
+            [(open)]="customOpen"
+            [headerTemplate]="drawerHeaderTpl"
+            [contentTemplate]="drawerBodyTpl"
+            [footerTemplate]="drawerFooterTpl"
+        />
+
+        <ng-template #drawerHeaderTpl>
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <pi-icon name="settings" [size]="18" class="text-pi-primary" />
+                    <span class="text-base font-semibold text-pi-text">Workspace Inspector</span>
+                </div>
+                <button pi-button variant="text" size="sm" icon="x" type="button" aria-label="Close" (click)="customOpen.set(false)"></button>
+            </div>
+        </ng-template>
+
+        <ng-template #drawerBodyTpl>
+            <div class="space-y-3">
+                <p>Custom drawer body rendered via <code class="font-mono text-pi-highlight">contentTemplate</code>.</p>
+                <p class="text-xs text-pi-text-muted">Ideal for reusable inspector panels and dynamic forms.</p>
+            </div>
+        </ng-template>
+
+        <ng-template #drawerFooterTpl>
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs text-pi-text-muted">Synced</span>
+                <button pi-button size="sm" variant="primary" type="button" (click)="customOpen.set(false)">Done</button>
+            </div>
+        </ng-template>
+    </docs-demo-card>
+
     <docs-api-table [rows]="apiRows" />
 </div>

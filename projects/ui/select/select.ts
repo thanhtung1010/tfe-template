@@ -13,9 +13,9 @@ import {
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { EmptyComponent } from 'pi/empty';
 import { PiOverlayService } from 'pi/internal/overlay';
 import { IconComponent } from 'pi/icon';
+import { ResultComponent } from 'pi/result';
 import { TagComponent } from 'pi/tag';
 import { IPiSelectOption, PI_SELECT_SIZE } from './select.types';
 
@@ -27,7 +27,7 @@ const SIZE_CLASSES: Record<PI_SELECT_SIZE, string> = {
 
 @Component({
     selector: 'pi-select',
-    imports: [EmptyComponent, IconComponent, TagComponent],
+    imports: [IconComponent, ResultComponent, TagComponent],
     templateUrl: './select.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [

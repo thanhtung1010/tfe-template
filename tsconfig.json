@@ -38,9 +38,7 @@
             "pi/avatar": ["./projects/ui/avatar/index.ts"],
             "pi/badge": ["./projects/ui/badge/index.ts"],
             "pi/tag": ["./projects/ui/tag/index.ts"],
-            "pi/empty": ["./projects/ui/empty/index.ts"],
-            "pi/spin": ["./projects/ui/spin/index.ts"],
-            "pi/skeleton": ["./projects/ui/skeleton/index.ts"],
+            "pi/loading": ["./projects/ui/loading/index.ts"],
             "pi/progress": ["./projects/ui/progress/index.ts"],
             "pi/result": ["./projects/ui/result/index.ts"],
             "pi/breadcrumb": ["./projects/ui/breadcrumb/index.ts"],
@@ -61,7 +59,6 @@
             "pi/notification": ["./projects/ui/notification/index.ts"],
             "pi/tooltip": ["./projects/ui/tooltip/index.ts"],
             "pi/popover": ["./projects/ui/popover/index.ts"],
-            "pi/popconfirm": ["./projects/ui/popconfirm/index.ts"],
             "pi/dropdown": ["./projects/ui/dropdown/index.ts"],
             "pi/menu": ["./projects/ui/menu/index.ts"],
             "pi/form": ["./projects/ui/form/index.ts"],
@@ -70,7 +67,8 @@
             "pi/date-picker": ["./projects/ui/date-picker/index.ts"],
             "pi/time-picker": ["./projects/ui/time-picker/index.ts"],
             "pi/table": ["./projects/ui/table/index.ts"],
-            "pi/tree": ["./projects/ui/tree/index.ts"]
+            "pi/tree": ["./projects/ui/tree/index.ts"],
+            "pi/tree-svg": ["./projects/ui/tree-svg/index.ts"]
         }
     },
     "angularCompilerOptions": {

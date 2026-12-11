@@ -7,15 +7,34 @@
         </p>
     </header>
 
-    <docs-demo-card title="Sortable & Selectable Table" description="Click column headers to sort, checkboxes to select, or toggle loading." [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="Skeleton, Fixed Columns, Multi-Sort & Pagination" description="Scroll horizontally to test pinned checkbox + left/right columns, toggle Multi-Sort, or simulate skeleton rows." [htmlCode]="code" defaultExpanded>
         <div class="space-y-3">
-            <div class="flex items-center justify-between">
-                <span class="text-xs text-pi-text-muted">Selected IDs: {{ selectedKeys().join(', ') || 'None' }}</span>
-                <button pi-button size="sm" type="button" (click)="loading.set(!loading())">
-                    {{ loading() ? 'Stop Loading' : 'Simulate Loading' }}
-                </button>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-4 text-xs text-pi-text-muted">
+                    <span>Selected IDs: <span class="font-mono text-pi-text">{{ selectedKeys().join(', ') || 'None' }}</span></span>
+                    <span>Sort state: <span class="font-mono text-pi-text">{{ sortStateLabel() }}</span></span>
+                </div>
+                <div class="flex flex-wrap items-center gap-4">
+                    <pi-switch [(checked)]="showPagination" label="Show Pagination" size="sm" />
+                    <pi-switch [checked]="multiSort()" (checkedChange)="onMultiSortChange($event)" label="Multi-Sort" size="sm" />
+                    <button pi-button size="sm" type="button" (click)="loading.set(!loading())">
+                        {{ loading() ? 'Stop Loading' : 'Simulate Skeleton Loading' }}
+                    </button>
+                </div>
             </div>
-            <pi-table [columns]="columns" [data]="data" selectable [(selectedKeys)]="selectedKeys" [loading]="loading()" [pageSize]="3" />
+            <pi-table
+                [columns]="columns"
+                [data]="sortedData()"
+                selectable
+                [(selectedKeys)]="selectedKeys"
+                [loading]="loading()"
+                [showPagination]="showPagination()"
+                [sort]="true"
+                [multiSort]="multiSort()"
+                [(sortState)]="sortState"
+                [(page)]="page"
+                [(pageSize)]="pageSize"
+            />
         </div>
     </docs-demo-card>
 

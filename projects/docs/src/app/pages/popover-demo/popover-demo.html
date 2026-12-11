@@ -18,5 +18,56 @@
         </div>
     </docs-demo-card>
 
+    <docs-demo-card title="Bottom Actions Slot" description="Project [piPopoverActions] to render footer Cancel / Confirm buttons." [htmlCode]="actionsCode">
+        <div class="flex flex-wrap items-center gap-4">
+            <pi-popover
+                title="Reset Build Cache?"
+                content="Clearing the build cache may slow down the next deployment."
+                [(open)]="actionsOpen"
+            >
+                <button pi-button type="button">Popover with Actions</button>
+                <div piPopoverActions class="flex items-center gap-2">
+                    <button pi-button type="button" size="sm" variant="text" (click)="onCancel()">Cancel</button>
+                    <button pi-button type="button" size="sm" variant="primary" (click)="onConfirm()">Confirm</button>
+                </div>
+            </pi-popover>
+            <span class="text-xs text-pi-text-muted">
+                Last action: <span class="font-mono text-pi-text">{{ lastAction() }}</span>
+            </span>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card title="Popconfirm Mode" description="Enable [confirm]='true' on pi-popover for built-in Cancel / Confirm actions." [htmlCode]="confirmCode">
+        <div class="flex flex-wrap items-center gap-3">
+            <pi-popover
+                confirm
+                danger
+                title="Delete this record?"
+                content="This permanently removes the record from workspace storage."
+                okText="Delete"
+                placement="top"
+                (confirmed)="onPopconfirmOk('Deleted!')"
+                (cancelled)="onPopconfirmCancel()"
+            >
+                <button pi-button variant="primary" danger type="button">Delete Record</button>
+            </pi-popover>
+
+            <pi-popover
+                confirm
+                title="Publish changes now?"
+                okText="Publish"
+                placement="top"
+                (confirmed)="onPopconfirmOk('Published!')"
+                (cancelled)="onPopconfirmCancel()"
+            >
+                <button pi-button type="button">Publish Build</button>
+            </pi-popover>
+
+            <span class="text-xs text-pi-text-muted">
+                Confirmation status: <span class="font-mono text-pi-text">{{ confirmStatus() }}</span>
+            </span>
+        </div>
+    </docs-demo-card>
+
     <docs-api-table [rows]="apiRows" />
 </div>

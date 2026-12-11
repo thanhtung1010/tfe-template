@@ -90,5 +90,33 @@
         </div>
     </docs-demo-card>
 
+    <docs-demo-card
+        title="Empty State (Default & Compact)"
+        description="Use status='empty' with size='md' for sections or size='sm' inside tables and dropdowns."
+        [htmlCode]="emptyHtml"
+    >
+        <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-pi-lg border border-pi-border bg-pi-bg-subtle">
+                <pi-result
+                    status="empty"
+                    title="No Deployments Yet"
+                    subTitle="Create your first project deployment to inspect runtime logs."
+                >
+                    <button piResultExtra pi-button variant="primary" type="button">New Deployment</button>
+                </pi-result>
+            </div>
+
+            <div class="flex items-center justify-center rounded-pi-lg border border-pi-border bg-pi-bg-subtle">
+                <pi-result
+                    status="empty"
+                    size="sm"
+                    icon="search"
+                    title="No Search Results"
+                    subTitle="Try adjusting your filters or clearing the query."
+                />
+            </div>
+        </div>
+    </docs-demo-card>
+
     <docs-api-table [rows]="apiRows" />
 </div>

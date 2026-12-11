@@ -249,12 +249,6 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 entryPoint: 'pi/descriptions',
             },
             {
-                title: 'Empty',
-                route: '/components/empty',
-                status: 'ready',
-                entryPoint: 'pi/empty',
-            },
-            {
                 title: 'Popover',
                 route: '/components/popover',
                 status: 'ready',
@@ -296,6 +290,12 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: 'pi/tree',
             },
+            {
+                title: 'Tree SVG',
+                route: '/components/tree-svg',
+                status: 'ready',
+                entryPoint: 'pi/tree-svg',
+            },
         ],
     },
     {
@@ -326,16 +326,16 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 entryPoint: 'pi/message',
             },
             {
+                title: 'Loading',
+                route: '/components/loading',
+                status: 'ready',
+                entryPoint: 'pi/loading',
+            },
+            {
                 title: 'Notification',
                 route: '/components/notification',
                 status: 'ready',
                 entryPoint: 'pi/notification',
-            },
-            {
-                title: 'Popconfirm',
-                route: '/components/popconfirm',
-                status: 'ready',
-                entryPoint: 'pi/popconfirm',
             },
             {
                 title: 'Progress',
@@ -348,18 +348,6 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 route: '/components/result',
                 status: 'ready',
                 entryPoint: 'pi/result',
-            },
-            {
-                title: 'Skeleton',
-                route: '/components/skeleton',
-                status: 'ready',
-                entryPoint: 'pi/skeleton',
-            },
-            {
-                title: 'Spin',
-                route: '/components/spin',
-                status: 'ready',
-                entryPoint: 'pi/spin',
             },
         ],
     },

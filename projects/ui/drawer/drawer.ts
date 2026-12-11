@@ -1,8 +1,10 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
     Directive,
     ElementRef,
+    TemplateRef,
     booleanAttribute,
     computed,
     contentChild,
@@ -16,12 +18,15 @@ import {
 import { ButtonComponent } from 'pi/button';
 import { PiOverlayService } from 'pi/internal/overlay';
 
+@Directive({ selector: '[piDrawerHeader]' })
+export class PiDrawerHeaderDirective {}
+
 @Directive({ selector: '[piDrawerFooter]' })
 export class PiDrawerFooterDirective {}
 
 @Component({
     selector: 'pi-drawer',
-    imports: [ButtonComponent],
+    imports: [ButtonComponent, NgTemplateOutlet],
     templateUrl: './drawer.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -37,13 +42,20 @@ export class PiDrawer {
     readonly width = input<string>('400px');
     readonly closable = input(true, { transform: booleanAttribute });
     readonly maskClosable = input(true, { transform: booleanAttribute });
+    readonly headerTemplate = input<TemplateRef<unknown> | null>(null);
+    readonly contentTemplate = input<TemplateRef<unknown> | null>(null);
+    readonly footerTemplate = input<TemplateRef<unknown> | null>(null);
 
     readonly closed = output<void>();
 
+    protected readonly customHeader = contentChild(PiDrawerHeaderDirective);
     protected readonly footerSlot = contentChild(PiDrawerFooterDirective);
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
 
-    protected readonly hasFooter = computed(() => Boolean(this.footerSlot()));
+    protected readonly hasCustomHeader = computed(() => Boolean(this.customHeader()));
+    protected readonly hasFooter = computed(() =>
+        Boolean(this.footerTemplate() || this.footerSlot())
+    );
 
     protected readonly backdropClasses = computed(() =>
         this.placement() === 'left'

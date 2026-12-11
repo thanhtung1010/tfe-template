@@ -30,6 +30,7 @@ export class PiCollapse implements IPiCollapseParent {
     readonly activeKeys = model<readonly string[]>([]);
     readonly accordion = input(false, { transform: booleanAttribute });
     readonly ghost = input(false, { transform: booleanAttribute });
+    readonly animated = input(true, { transform: booleanAttribute });
 
     protected readonly containerClasses = computed(() =>
         this.ghost()

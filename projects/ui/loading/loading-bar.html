@@ -1,0 +1,10 @@
+@if (loading()) {
+    <div role="progressbar" aria-busy="true" aria-live="polite" class="space-y-1.5">
+        <div [class]="trackClasses()">
+            <div class="pi-loading-progress-indeterminate h-full w-2/5 rounded-full bg-pi-primary"></div>
+        </div>
+        @if (hasTip()) {
+            <div class="text-xs text-pi-text-muted">{{ tip() }}</div>
+        }
+    </div>
+}

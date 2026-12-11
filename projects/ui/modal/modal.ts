@@ -1,8 +1,10 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
     Directive,
     ElementRef,
+    TemplateRef,
     booleanAttribute,
     computed,
     contentChild,
@@ -18,12 +20,15 @@ import { ButtonComponent } from 'pi/button';
 import { PiOverlayService } from 'pi/internal/overlay';
 import { IconComponent } from 'pi/icon';
 
+@Directive({ selector: '[piModalHeader]' })
+export class PiModalHeaderDirective {}
+
 @Directive({ selector: '[piModalFooter]' })
 export class PiModalFooterDirective {}
 
 @Component({
     selector: 'pi-modal',
-    imports: [ButtonComponent, IconComponent],
+    imports: [ButtonComponent, IconComponent, NgTemplateOutlet],
     templateUrl: './modal.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -44,15 +49,20 @@ export class PiModal {
     readonly confirmText = input<string>('Confirm');
     readonly cancelText = input<string>('Cancel');
     readonly hint = input<string>('');
+    readonly headerTemplate = input<TemplateRef<unknown> | null>(null);
+    readonly contentTemplate = input<TemplateRef<unknown> | null>(null);
+    readonly footerTemplate = input<TemplateRef<unknown> | null>(null);
 
     readonly confirmed = output<void>();
     readonly cancelled = output<void>();
 
+    protected readonly customHeader = contentChild(PiModalHeaderDirective);
     protected readonly customFooter = contentChild(PiModalFooterDirective);
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
 
     protected readonly transformOrigin = signal('center');
 
+    protected readonly hasCustomHeader = computed(() => Boolean(this.customHeader()));
     protected readonly hasCustomFooter = computed(() => Boolean(this.customFooter()));
 
     protected readonly backdropClasses = computed(() =>

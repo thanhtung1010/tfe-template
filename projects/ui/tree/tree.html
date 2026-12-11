@@ -1,5 +1,9 @@
 <div role="tree" class="rounded-pi-lg border border-pi-border bg-pi-bg-subtle p-2">
-    @for (row of visibleRows(); track row.node.key) {
+    <ng-container [ngTemplateOutlet]="treeNodes" [ngTemplateOutletContext]="{ $implicit: renderedTree() }" />
+</div>
+
+<ng-template #treeNodes let-list>
+    @for (row of list; track row.key) {
         <div
             role="treeitem"
             [attr.aria-expanded]="row.hasChildren ? row.isExpanded : null"
@@ -13,9 +17,9 @@
                     type="button"
                     aria-label="Toggle expand"
                     class="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-muted hover:bg-pi-surface"
-                    (click)="toggleExpand(row.node.key)"
+                    (click)="toggleExpand(row.key)"
                 >
-                    <pi-icon [name]="row.isExpanded ? 'chevron-down' : 'chevron-right'" [size]="14" />
+                    <pi-icon name="chevron-right" [size]="14" [class]="row.chevronClasses" />
                 </button>
             } @else {
                 <span class="w-5 shrink-0"></span>
@@ -25,7 +29,7 @@
                 <pi-checkbox
                     size="sm"
                     ariaLabel="Toggle check"
-                    [disabled]="row.node.disabled ?? false"
+                    [disabled]="row.disabled"
                     [checked]="row.isChecked"
                     [indeterminate]="row.isIndeterminate"
                     (checkedChange)="toggleCheck(row.node, row.isChecked)"
@@ -34,17 +38,36 @@
 
             <button
                 type="button"
-                [disabled]="row.node.disabled"
+                [disabled]="row.disabled"
                 class="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-left"
                 (click)="selectNode(row.node)"
             >
                 <pi-icon
-                    [name]="row.node.icon || (row.hasChildren ? 'folder' : 'file-text')"
+                    [name]="row.iconName"
                     [size]="15"
                     class="shrink-0 opacity-80"
                 />
-                <span class="truncate">{{ row.node.title }}</span>
+                <span class="truncate">{{ row.title }}</span>
             </button>
         </div>
+
+        @if (row.hasChildren) {
+            <div
+                [class]="subtreeGridClasses()"
+                [class.grid-rows-[1fr]]="row.isExpanded"
+                [class.opacity-100]="row.isExpanded"
+                [class.grid-rows-[0fr]]="!row.isExpanded"
+                [class.opacity-0]="!row.isExpanded"
+                [attr.aria-hidden]="!row.isExpanded"
+                [attr.inert]="!row.isExpanded ? '' : null"
+            >
+                <div class="overflow-hidden">
+                    <ng-container
+                        [ngTemplateOutlet]="treeNodes"
+                        [ngTemplateOutletContext]="{ $implicit: row.children }"
+                    />
+                </div>
+            </div>
+        }
     }
-</div>
+</ng-template>

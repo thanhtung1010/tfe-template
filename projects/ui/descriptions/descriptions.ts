@@ -5,6 +5,7 @@ import {
     computed,
     input,
 } from '@angular/core';
+import { IconComponent } from 'pi/icon';
 import {
     IPiDescriptionItem,
     PI_DESCRIPTIONS_COLUMN,
@@ -19,6 +20,7 @@ const COLUMN_CLASSES: Record<PI_DESCRIPTIONS_COLUMN, string> = {
 
 @Component({
     selector: 'pi-descriptions',
+    imports: [IconComponent],
     templateUrl: './descriptions.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -51,12 +53,12 @@ export class PiDescriptions {
     protected readonly labelClasses = computed(() => {
         if (this.bordered()) {
             return this.isVertical()
-                ? 'bg-pi-bg-subtle px-3.5 py-2 text-xs font-medium text-pi-text-muted border-b border-pi-border'
-                : 'w-32 shrink-0 bg-pi-bg-subtle px-3.5 py-2.5 text-[13px] font-medium text-pi-text-muted border-r border-pi-border';
+                ? 'flex items-center gap-1.5 bg-pi-bg-subtle px-3.5 py-2 text-xs font-medium text-pi-text-muted border-b border-pi-border'
+                : 'flex w-32 shrink-0 items-center gap-1.5 bg-pi-bg-subtle px-3.5 py-2.5 text-[13px] font-medium text-pi-text-muted border-r border-pi-border';
         }
         return this.isVertical()
-            ? 'text-xs font-medium text-pi-text-muted mb-1'
-            : 'w-28 shrink-0 text-[13px] font-medium text-pi-text-muted';
+            ? 'flex items-center gap-1.5 text-xs font-medium text-pi-text-muted mb-1'
+            : 'flex w-28 shrink-0 items-center gap-1.5 text-[13px] font-medium text-pi-text-muted';
     });
 
     protected readonly valueClasses = computed(() =>

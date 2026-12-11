@@ -8,12 +8,26 @@
         </p>
     </header>
 
-    <docs-demo-card title="Notification Cards" description="Trigger semantic top-right notification cards." [htmlCode]="code" defaultExpanded>
-        <div class="flex flex-wrap gap-2.5">
-            <button pi-button type="button" (click)="show('info')">Info</button>
-            <button pi-button variant="primary" type="button" (click)="show('success')">Success (with Action)</button>
-            <button pi-button type="button" (click)="show('warning')">Warning</button>
-            <button pi-button variant="primary" danger type="button" (click)="show('error')">Error</button>
+    <docs-demo-card title="Notification Cards & Placement" description="Trigger semantic notification cards in any corner and await the close Promise." [htmlCode]="code" defaultExpanded>
+        <div class="space-y-4">
+            <div class="flex flex-wrap gap-2.5">
+                <button pi-button type="button" (click)="show('info')">Info</button>
+                <button pi-button variant="primary" type="button" (click)="show('success')">Success (with Action)</button>
+                <button pi-button type="button" (click)="show('warning')">Warning</button>
+                <button pi-button variant="primary" danger type="button" (click)="show('error')">Error</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+                <span class="text-xs font-medium text-pi-text-muted">Placement:</span>
+                <button pi-button size="sm" type="button" (click)="showPlaced('top')">Top</button>
+                <button pi-button size="sm" type="button" (click)="showPlaced('top-left')">Top Left</button>
+                <button pi-button size="sm" type="button" (click)="showPlaced('bottom-left')">Bottom Left</button>
+                <button pi-button size="sm" type="button" (click)="showPlaced('bottom-right')">Bottom Right</button>
+            </div>
+
+            <div class="text-xs text-pi-text-muted">
+                Close Promise callback: <span class="font-mono text-pi-text">{{ lastCallback() }}</span>
+            </div>
         </div>
     </docs-demo-card>
 

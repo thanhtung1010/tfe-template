@@ -1,0 +1,150 @@
+<div
+    #viewportRef
+    [class]="viewportClasses()"
+    (wheel)="onWheel($event)"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+>
+    <div
+        class="pointer-events-none absolute inset-0 opacity-40"
+        style="background-image: radial-gradient(circle, var(--color-pi-border-strong) 1px, transparent 1px); background-size: 20px 20px;"
+    ></div>
+
+    <div
+        class="origin-top-left will-change-transform"
+        [style.width.px]="layout().width"
+        [style.height.px]="layout().height"
+        [style.transform]="stageTransform()"
+    >
+        <svg
+            [attr.width]="layout().width"
+            [attr.height]="layout().height"
+            [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height"
+            class="block overflow-visible"
+        >
+            <g class="pi-tree-svg-edges">
+                @for (edge of renderedEdges(); track edge.id) {
+                    <path
+                        [attr.d]="edge.path"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        [attr.stroke-width]="edge.highlighted ? 2 : 1.5"
+                        [class]="edge.highlighted ? 'stroke-pi-primary transition-colors duration-150 motion-reduce:transition-none' : 'stroke-pi-border-strong transition-colors duration-150 motion-reduce:transition-none'"
+                    />
+                }
+            </g>
+
+            <g class="pi-tree-svg-nodes">
+                @for (item of renderedNodes(); track item.raw.id) {
+                    <g
+                        class="cursor-pointer"
+                        (mouseenter)="onNodeEnter(item.raw)"
+                        (mouseleave)="onNodeLeave(item.raw)"
+                        (click)="onNodeClick($event, item.raw)"
+                    >
+                        <foreignObject
+                            [attr.x]="item.x"
+                            [attr.y]="item.y"
+                            [attr.width]="nodeWidth()"
+                            [attr.height]="nodeHeight()"
+                        >
+                            <div xmlns="http://www.w3.org/1999/xhtml" class="h-full w-full p-0.5">
+                                @if (nodeTemplate()) {
+                                    <ng-container
+                                        [ngTemplateOutlet]="nodeTemplate()!"
+                                        [ngTemplateOutletContext]="item.templateContext"
+                                    />
+                                } @else {
+                                    <div [class]="item.cardClasses">
+                                        <div class="flex items-start gap-2.5">
+                                            @if (item.raw.avatar) {
+                                                <img
+                                                    [src]="item.raw.avatar"
+                                                    [alt]="item.raw.label"
+                                                    class="h-8 w-8 shrink-0 rounded-full border border-pi-border object-cover"
+                                                />
+                                            } @else {
+                                                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pi-sweet text-xs font-semibold text-pi-primary">
+                                                    {{ item.initials }}
+                                                </div>
+                                            }
+                                            <div class="min-w-0 flex-1">
+                                                <div class="truncate text-[13px] font-semibold leading-tight text-pi-text">
+                                                    {{ item.raw.label }}
+                                                </div>
+                                                @if (item.raw.subtitle) {
+                                                    <div class="mt-0.5 truncate text-[11px] text-pi-text-muted">
+                                                        {{ item.raw.subtitle }}
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        @if (item.raw.badge || item.raw.status) {
+                                            <div class="flex items-center justify-between gap-2 pt-1.5">
+                                                @if (item.raw.badge) {
+                                                    <span class="truncate font-mono text-[10px] font-medium text-pi-text-secondary">
+                                                        {{ item.raw.badge }}
+                                                    </span>
+                                                } @else {
+                                                    <span></span>
+                                                }
+                                                @if (item.raw.status) {
+                                                    <span [class]="item.statusClasses">
+                                                        {{ item.raw.status }}
+                                                    </span>
+                                                }
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        </foreignObject>
+                    </g>
+                }
+            </g>
+        </svg>
+    </div>
+
+    @if (zoomable() || pannable()) {
+        <div
+            data-tree-controls
+            class="absolute right-3 bottom-3 z-20 flex items-center gap-1 rounded-pi-md border border-pi-border bg-pi-surface/95 p-1 shadow-md backdrop-blur-xs"
+        >
+            @if (zoomable()) {
+                <button
+                    type="button"
+                    aria-label="Zoom out"
+                    [disabled]="!canZoomOut()"
+                    class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-secondary transition-colors hover:bg-pi-surface-hover hover:text-pi-text disabled:cursor-not-allowed disabled:opacity-40"
+                    (click)="zoomOut()"
+                >
+                    <pi-icon name="zoom-out" [size]="14" />
+                </button>
+                <span class="min-w-11 text-center font-mono text-[11px] font-medium text-pi-text-secondary">
+                    {{ zoomPercentLabel() }}
+                </span>
+                <button
+                    type="button"
+                    aria-label="Zoom in"
+                    [disabled]="!canZoomIn()"
+                    class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-secondary transition-colors hover:bg-pi-surface-hover hover:text-pi-text disabled:cursor-not-allowed disabled:opacity-40"
+                    (click)="zoomIn()"
+                >
+                    <pi-icon name="zoom-in" [size]="14" />
+                </button>
+            }
+            <button
+                type="button"
+                aria-label="Reset and fit view"
+                class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-pi-sm text-pi-text-secondary transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                (click)="fitToView()"
+            >
+                <pi-icon name="rotate-ccw" [size]="14" />
+            </button>
+        </div>
+    }
+</div>

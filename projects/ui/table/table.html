@@ -1,10 +1,10 @@
 <div class="overflow-hidden rounded-pi-lg border border-pi-border bg-pi-surface">
     <div class="overflow-x-auto">
-        <table class="w-full border-collapse text-left text-[13px]">
+        <table #tableRef class="min-w-full border-collapse text-left text-[13px]">
             <thead class="border-b border-pi-border bg-pi-bg-subtle">
                 <tr>
                     @if (selectable()) {
-                        <th class="w-11 px-4 py-3">
+                        <th #selectionHeaderCell [class]="selectionHeaderClasses()">
                             <pi-checkbox
                                 size="sm"
                                 ariaLabel="Select all rows"
@@ -14,19 +14,29 @@
                             />
                         </th>
                     }
-                    @for (col of columns(); track col.key) {
-                        <th class="px-4 py-3 font-semibold text-pi-text-secondary" [style.width]="col.width ?? null">
-                            @if (col.sortable) {
+                    @for (m of columnMeta(); track m.col.key) {
+                        <th
+                            #headerCell
+                            [class]="m.headerClasses"
+                            [style.width]="m.width"
+                            [style.min-width]="m.width"
+                            [style.left]="m.leftStyle"
+                            [style.right]="m.rightStyle"
+                        >
+                            @if (m.isSortable) {
                                 <button
                                     type="button"
                                     class="inline-flex cursor-pointer items-center gap-1.5 hover:text-pi-text"
-                                    (click)="toggleSort(col)"
+                                    (click)="toggleSort(m.col)"
                                 >
-                                    <span>{{ col.title }}</span>
-                                    <pi-icon name="chevrons-up-down" [size]="13" class="text-pi-text-muted" />
+                                    <span>{{ m.col.title }}</span>
+                                    <span class="inline-flex shrink-0 flex-col items-center justify-center leading-none" aria-hidden="true">
+                                        <pi-icon name="chevron-up" [size]="11" [class]="m.upIconClasses" />
+                                        <pi-icon name="chevron-down" [size]="11" [class]="m.downIconClasses" />
+                                    </span>
                                 </button>
                             } @else {
-                                <span>{{ col.title }}</span>
+                                <span>{{ m.col.title }}</span>
                             }
                         </th>
                     }
@@ -34,16 +44,36 @@
             </thead>
             <tbody class="divide-y divide-pi-border">
                 @if (loading()) {
-                    <tr>
-                        <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="px-4 py-10 text-center">
-                            <pi-spin size="sm" tip="Loading data…" />
-                        </td>
-                    </tr>
+                    @for (sk of skeletonRows(); track sk.key) {
+                        <tr>
+                            @if (selectable()) {
+                                <td
+                                    [class]="hasLeftFixed() ? 'sticky left-0 z-10 w-12 min-w-12 max-w-12 box-border bg-pi-surface px-3 py-3' : 'w-12 min-w-12 max-w-12 box-border px-3 py-3'"
+                                >
+                                    <div class="pi-skeleton h-4 w-4 rounded-md"></div>
+                                </td>
+                            }
+                            @for (cell of sk.cells; track cell.key) {
+                                <td
+                                    [class]="cell.meta.isFixed ? cell.meta.cellStickyClasses + ' bg-pi-surface' : cell.meta.cellStickyClasses"
+                                    [style.width]="cell.meta.width"
+                                    [style.min-width]="cell.meta.width"
+                                    [style.left]="cell.meta.leftStyle"
+                                    [style.right]="cell.meta.rightStyle"
+                                >
+                                    <div [class]="cell.barClass"></div>
+                                </td>
+                            }
+                        </tr>
+                    }
                 } @else {
                     @for (row of pagedRows(); track row.key) {
-                        <tr [class]="row.selected ? 'bg-pi-bg-selected/60' : 'hover:bg-pi-bg-subtle/60'">
+                        <tr
+                            class="group"
+                            [class]="row.selected ? 'bg-pi-bg-selected/60' : 'hover:bg-pi-bg-subtle/60'"
+                        >
                             @if (selectable()) {
-                                <td class="px-4 py-3">
+                                <td [class]="row.selectionCellClasses">
                                     <pi-checkbox
                                         size="sm"
                                         ariaLabel="Select row"
@@ -52,14 +82,22 @@
                                     />
                                 </td>
                             }
-                            @for (cell of row.cells; track $index) {
-                                <td class="px-4 py-3 text-pi-text">{{ cell }}</td>
+                            @for (cell of row.cells; track cell.key) {
+                                <td
+                                    [class]="cell.classes"
+                                    [style.width]="cell.meta.width"
+                                    [style.min-width]="cell.meta.width"
+                                    [style.left]="cell.meta.leftStyle"
+                                    [style.right]="cell.meta.rightStyle"
+                                >
+                                    {{ cell.value }}
+                                </td>
                             }
                         </tr>
                     } @empty {
                         <tr>
                             <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="px-4 py-8 text-center">
-                                <pi-empty size="sm" [description]="emptyText()" />
+                                <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
                             </td>
                         </tr>
                     }
@@ -68,29 +106,17 @@
         </table>
     </div>
 
-    <div class="flex items-center justify-between border-t border-pi-border px-4 py-2.5 text-xs text-pi-text-muted">
-        <span>Total {{ totalCount() }} items · Page {{ page() }} of {{ totalPages() }}</span>
-        <div class="flex items-center gap-1.5">
-            <button
-                pi-button
-                variant="default"
-                size="sm"
-                icon="chevron-left"
-                type="button"
-                aria-label="Previous page"
-                [disabled]="page() <= 1"
-                (click)="prevPage()"
-            ></button>
-            <button
-                pi-button
-                variant="default"
-                size="sm"
-                icon="chevron-right"
-                type="button"
-                aria-label="Next page"
-                [disabled]="page() >= totalPages()"
-                (click)="nextPage()"
-            ></button>
+    @if (showPagination()) {
+        <div class="flex flex-col gap-2 border-t border-pi-border px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <span class="shrink-0 text-xs text-pi-text-muted">Total {{ totalCount() }} items</span>
+            <div class="min-w-0 flex-1">
+                <pi-pagination
+                    size="sm"
+                    [(page)]="page"
+                    [(pageSize)]="pageSize"
+                    [total]="totalCount()"
+                />
+            </div>
         </div>
-    </div>
+    }
 </div>

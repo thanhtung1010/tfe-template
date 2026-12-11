@@ -3,14 +3,29 @@
         <div class="font-mono text-xs font-semibold text-pi-highlight">pi/time-picker</div>
         <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Time Picker</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            40px time trigger with multi-column scrollable hour/minute/second/AM-PM panel.
+            40px time trigger defaulting to current time (ISO 8601), with auto-scrolled columns, masked keyboard input, and select-only mode.
         </p>
     </header>
 
-    <docs-demo-card title="24-Hour & 12-Hour Pickers" description="Click triggers to select time or jump to Now." [htmlCode]="code" defaultExpanded>
-        <div class="flex flex-wrap gap-4">
-            <pi-time-picker [(value)]="time24" />
-            <pi-time-picker use12Hours [(value)]="time12" />
+    <docs-demo-card title="24-Hour, 12-Hour &amp; Select-Only Pickers" description="Type a time directly (auto-inserts ':') or set [allowInput]='false' for select-only mode." [htmlCode]="code" defaultExpanded>
+        <div class="grid max-w-3xl gap-6 sm:grid-cols-3">
+            <div class="space-y-2">
+                <div class="text-xs font-medium text-pi-text-muted">24-Hour (Editable, default now)</div>
+                <pi-time-picker [(value)]="time24" />
+                <p class="break-all font-mono text-[11px] text-pi-text-muted">{{ time24() }}</p>
+            </div>
+
+            <div class="space-y-2">
+                <div class="text-xs font-medium text-pi-text-muted">12-Hour AM/PM (Editable)</div>
+                <pi-time-picker use12Hours [(value)]="time12" />
+                <p class="break-all font-mono text-[11px] text-pi-text-muted">{{ time12() }}</p>
+            </div>
+
+            <div class="space-y-2">
+                <div class="text-xs font-medium text-pi-text-muted">Select-Only ([allowInput]="false")</div>
+                <pi-time-picker [allowInput]="false" [(value)]="selectOnlyTime" />
+                <p class="break-all font-mono text-[11px] text-pi-text-muted">{{ selectOnlyTime() }}</p>
+            </div>
         </div>
     </docs-demo-card>
 

@@ -22,5 +22,43 @@
         </pi-modal>
     </docs-demo-card>
 
+    <docs-demo-card title="Custom Header / Content / Footer Templates" description="Override any modal slot with headerTemplate, contentTemplate, and footerTemplate." [htmlCode]="customCode">
+        <button pi-button type="button" (click)="customOpen.set(true)">Open Custom Template Modal</button>
+
+        <pi-modal
+            [(open)]="customOpen"
+            [headerTemplate]="customHeaderTpl"
+            [contentTemplate]="customBodyTpl"
+            [footerTemplate]="customFooterTpl"
+        />
+
+        <ng-template #customHeaderTpl>
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <pi-icon name="sparkles" [size]="18" class="text-pi-primary" />
+                    <span class="text-base font-semibold text-pi-text">Custom Release Summary</span>
+                </div>
+                <span class="rounded-full bg-pi-sweet px-2 py-0.5 text-[11px] font-semibold text-pi-primary">v2.4.0</span>
+            </div>
+        </ng-template>
+
+        <ng-template #customBodyTpl>
+            <div class="space-y-2">
+                <p>All header, body, and footer sections above are rendered from <code class="font-mono text-pi-highlight">TemplateRef</code> inputs.</p>
+                <p class="text-xs text-pi-text-muted">Click-origin zoom and Escape dismissal continue to work automatically.</p>
+            </div>
+        </ng-template>
+
+        <ng-template #customFooterTpl>
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs text-pi-text-muted">Custom template footer</span>
+                <div class="flex items-center gap-2">
+                    <button pi-button size="sm" type="button" (click)="customOpen.set(false)">Dismiss</button>
+                    <button pi-button size="sm" variant="primary" type="button" (click)="customOpen.set(false)">Acknowledge</button>
+                </div>
+            </div>
+        </ng-template>
+    </docs-demo-card>
+
     <docs-api-table [rows]="apiRows" />
 </div>

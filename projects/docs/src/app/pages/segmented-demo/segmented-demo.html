@@ -9,10 +9,13 @@
 
     <docs-demo-card title="Sizes & Disabled Option" description="Small (32px), Medium (36px), and Large (40px) segmented controls." [htmlCode]="basicCode" defaultExpanded>
         <div class="flex flex-col items-start gap-4">
-            <pi-segmented [options]="periodOptions" [(value)]="period" size="sm" />
-            <pi-segmented [options]="periodOptions" [(value)]="period" size="md" />
-            <pi-segmented [options]="periodOptions" [(value)]="period" size="lg" />
-            <pi-segmented [options]="iconOptions" [(value)]="view" size="md" />
+            <div class="flex w-full items-center justify-end">
+                <pi-switch [(checked)]="animated" label="Animated" size="sm" />
+            </div>
+            <pi-segmented [options]="periodOptions" [(value)]="period" size="sm" [animated]="animated()" />
+            <pi-segmented [options]="periodOptions" [(value)]="period" size="md" [animated]="animated()" />
+            <pi-segmented [options]="periodOptions" [(value)]="period" size="lg" [animated]="animated()" />
+            <pi-segmented [options]="iconOptions" [(value)]="view" size="md" [animated]="animated()" />
         </div>
     </docs-demo-card>
 

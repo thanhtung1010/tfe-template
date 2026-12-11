@@ -16,36 +16,55 @@
             [style.transform-origin]="transformOrigin()"
         >
             <div class="flex items-center justify-between gap-3 border-b border-pi-border px-5 py-4">
-                <div class="flex min-w-0 items-center gap-2.5">
-                    @if (danger()) {
-                        <pi-icon name="circle-alert" [size]="18" class="shrink-0 text-pi-error" />
+                @if (headerTemplate()) {
+                    <div class="min-w-0 flex-1">
+                        <ng-container [ngTemplateOutlet]="headerTemplate()!" />
+                    </div>
+                } @else if (hasCustomHeader()) {
+                    <div class="min-w-0 flex-1">
+                        <ng-content select="[piModalHeader]" />
+                    </div>
+                } @else {
+                    <div class="flex min-w-0 items-center gap-2.5">
+                        @if (danger()) {
+                            <pi-icon name="circle-alert" [size]="18" class="shrink-0 text-pi-error" />
+                        }
+                        <h2 class="truncate text-base font-semibold text-pi-text">{{ title() }}</h2>
+                    </div>
+                    @if (closable()) {
+                        <button
+                            pi-button
+                            variant="text"
+                            size="sm"
+                            icon="x"
+                            type="button"
+                            aria-label="Close modal"
+                            class="shrink-0 text-pi-text-muted"
+                            (click)="close()"
+                        ></button>
                     }
-                    <h2 class="truncate text-base font-semibold text-pi-text">{{ title() }}</h2>
-                </div>
-                @if (closable()) {
-                    <button
-                        pi-button
-                        variant="text"
-                        size="sm"
-                        icon="x"
-                        type="button"
-                        aria-label="Close modal"
-                        class="shrink-0 text-pi-text-muted"
-                        (click)="close()"
-                    ></button>
                 }
             </div>
 
             <div class="px-5 py-4 text-sm leading-relaxed text-pi-text-secondary">
-                <ng-content />
+                @if (contentTemplate()) {
+                    <ng-container [ngTemplateOutlet]="contentTemplate()!" />
+                } @else {
+                    <ng-content />
+                }
             </div>
 
             @if (showFooter()) {
                 <div class="flex items-center justify-between gap-3 border-t border-pi-border bg-pi-bg-subtle px-5 py-3">
-                    <span class="text-xs text-pi-text-muted">{{ hint() }}</span>
-                    @if (hasCustomFooter()) {
+                    @if (footerTemplate()) {
+                        <div class="w-full">
+                            <ng-container [ngTemplateOutlet]="footerTemplate()!" />
+                        </div>
+                    } @else if (hasCustomFooter()) {
+                        <span class="text-xs text-pi-text-muted">{{ hint() }}</span>
                         <ng-content select="[piModalFooter]" />
                     } @else {
+                        <span class="text-xs text-pi-text-muted">{{ hint() }}</span>
                         <div class="flex items-center gap-2">
                             <button pi-button variant="default" size="md" type="button" (click)="close()">
                                 {{ cancelText() }}

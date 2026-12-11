@@ -15,28 +15,46 @@
             [style.max-width]="width()"
         >
             <div class="flex shrink-0 items-center justify-between gap-3 border-b border-pi-border px-5 py-4">
-                <h2 class="truncate text-base font-semibold text-pi-text">{{ title() }}</h2>
-                @if (closable()) {
-                    <button
-                        pi-button
-                        variant="text"
-                        size="sm"
-                        icon="x"
-                        type="button"
-                        aria-label="Close drawer"
-                        class="shrink-0 text-pi-text-muted"
-                        (click)="close()"
-                    ></button>
+                @if (headerTemplate()) {
+                    <div class="min-w-0 flex-1">
+                        <ng-container [ngTemplateOutlet]="headerTemplate()!" />
+                    </div>
+                } @else if (hasCustomHeader()) {
+                    <div class="min-w-0 flex-1">
+                        <ng-content select="[piDrawerHeader]" />
+                    </div>
+                } @else {
+                    <h2 class="truncate text-base font-semibold text-pi-text">{{ title() }}</h2>
+                    @if (closable()) {
+                        <button
+                            pi-button
+                            variant="text"
+                            size="sm"
+                            icon="x"
+                            type="button"
+                            aria-label="Close drawer"
+                            class="shrink-0 text-pi-text-muted"
+                            (click)="close()"
+                        ></button>
+                    }
                 }
             </div>
 
             <div class="flex-1 overflow-y-auto px-5 py-4 text-sm text-pi-text-secondary">
-                <ng-content />
+                @if (contentTemplate()) {
+                    <ng-container [ngTemplateOutlet]="contentTemplate()!" />
+                } @else {
+                    <ng-content />
+                }
             </div>
 
             @if (hasFooter()) {
                 <div class="shrink-0 border-t border-pi-border bg-pi-bg-subtle px-5 py-3">
-                    <ng-content select="[piDrawerFooter]" />
+                    @if (footerTemplate()) {
+                        <ng-container [ngTemplateOutlet]="footerTemplate()!" />
+                    } @else {
+                        <ng-content select="[piDrawerFooter]" />
+                    }
                 </div>
             }
         </div>

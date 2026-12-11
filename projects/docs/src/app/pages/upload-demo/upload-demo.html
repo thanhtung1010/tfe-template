@@ -3,16 +3,72 @@
         <div class="font-mono text-xs font-semibold text-pi-highlight">pi/upload</div>
         <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Upload</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Button and drag-and-drop file uploaders with progress, completion, and error file lists.
+            Button and drag-and-drop file uploaders with JS validation, <code class="font-mono text-xs">text</code> / <code class="font-mono text-xs">picture</code> / <code class="font-mono text-xs">picture-card</code> lists, and upload lifecycle hooks.
         </p>
     </header>
 
-    <docs-demo-card title="Button & Dropzone Upload" description="Upload triggers with uploading, done, and error states." [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="Button &amp; Dropzone Upload" description="Upload triggers with accept, maxSize (MB), and maxCount validation." [htmlCode]="code" defaultExpanded>
         <div class="space-y-6">
             <upload [(files)]="files" multiple />
-            <upload mode="dropzone" multiple />
+            <upload
+                mode="dropzone"
+                multiple
+                accept="image/*,.pdf"
+                [maxSize]="5"
+                [maxCount]="5"
+                title="Drop images or PDFs here"
+                hint="Max 5 files · 5 MB per file"
+            />
         </div>
+    </docs-demo-card>
+
+    <docs-demo-card title="Picture &amp; Picture-Card Lists" description="Thumbnail list rows and square picture-card gallery with preview &amp; remove actions." [htmlCode]="listTypesCode">
+        <div class="space-y-6">
+            <div class="space-y-2">
+                <div class="text-xs font-medium text-pi-text-muted">listType="picture"</div>
+                <upload
+                    listType="picture"
+                    accept="image/*"
+                    multiple
+                    [(files)]="pictureFiles"
+                    (preview)="onPreview($event)"
+                />
+            </div>
+
+            <div class="space-y-2">
+                <div class="text-xs font-medium text-pi-text-muted">listType="picture-card" (maxCount=4)</div>
+                <upload
+                    listType="picture-card"
+                    accept="image/*"
+                    multiple
+                    [maxCount]="4"
+                    [(files)]="cardFiles"
+                    (preview)="onPreview($event)"
+                />
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card title="Custom Request &amp; Progress Lifecycle" description="Simulated upload progress with automatic cancellation when removing an uploading file." [htmlCode]="lifecycleCode">
+        <upload
+            mode="dropzone"
+            multiple
+            accept="image/*,.pdf"
+            [maxSize]="2"
+            [customRequest]="simulatedRequest"
+            [(files)]="simulatedFiles"
+            title="Test simulated upload"
+            hint="Select a file (max 2 MB) to watch live progress; click X to cancel mid-upload."
+        />
     </docs-demo-card>
 
     <docs-api-table [rows]="apiRows" />
 </div>
+
+<pi-modal [(open)]="previewModalOpen" [title]="previewFile()?.name || 'Preview'" [showFooter]="false" width="420px">
+    @if (previewFile(); as f) {
+        @if (f.thumbUrl || f.url) {
+            <img [src]="f.thumbUrl || f.url" [alt]="f.name" class="mx-auto max-h-72 rounded-pi-md object-contain" />
+        }
+    }
+</pi-modal>

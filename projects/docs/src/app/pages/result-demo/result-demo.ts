@@ -38,13 +38,34 @@ export class ResultDemoPageComponent {
     <button piResultExtra pi-button size="lg" type="button">Back to Home</button>
 </pi-result>`;
 
+    protected readonly emptyHtml = `<pi-result
+    status="empty"
+    title="No Deployments Yet"
+    subTitle="Create your first project deployment to inspect runtime logs."
+>
+    <button piResultExtra pi-button variant="primary" type="button">New Deployment</button>
+</pi-result>
+
+<pi-result
+    status="empty"
+    size="sm"
+    subTitle="No matching items found"
+/>`;
+
     protected readonly apiRows: readonly IApiTableRow[] = [
         {
             name: 'status',
             kind: 'input',
-            type: "'success' | 'info' | 'warning' | 'error' | '404' | '403'",
+            type: "'empty' | 'success' | 'info' | 'warning' | 'error' | '403' | '404' | '500'",
             defaultValue: "'info'",
-            description: 'Semantic status badge or HTTP status code.',
+            description: 'Semantic status badge, empty state, or HTTP status code.',
+        },
+        {
+            name: 'size',
+            kind: 'input',
+            type: "'sm' | 'md'",
+            defaultValue: "'md'",
+            description: 'Compact padding/icon scale for tables and dropdowns vs full-section display.',
         },
         {
             name: 'title',

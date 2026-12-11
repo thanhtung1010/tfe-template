@@ -1,15 +1,27 @@
-<button
-    #triggerRef
-    type="button"
-    [disabled]="isDisabled()"
-    [class]="triggerClasses()"
-    (click)="toggle()"
->
-    <span [class]="displayText() ? 'truncate text-pi-text' : 'truncate text-pi-text-muted'">
-        {{ displayText() || placeholder() }}
-    </span>
-    <pi-icon name="calendar" [size]="15" class="shrink-0 text-pi-text-muted" />
-</button>
+<div #triggerRef [class]="triggerClasses()">
+    <input
+        type="text"
+        [value]="inputText()"
+        [placeholder]="placeholder()"
+        [disabled]="isDisabled()"
+        [readOnly]="!isEditableInput()"
+        [class]="inputClasses()"
+        (click)="onTriggerInputClick()"
+        (focus)="onInputFocus()"
+        (blur)="onInputBlur()"
+        (keydown)="onInputKeyDown($event)"
+        (input)="onDateInput($event)"
+    />
+    <button
+        type="button"
+        aria-label="Toggle calendar"
+        [disabled]="isDisabled()"
+        class="inline-flex shrink-0 cursor-pointer items-center justify-center text-pi-text-muted transition-colors hover:text-pi-text disabled:cursor-not-allowed disabled:text-pi-text-disabled"
+        (click)="toggle()"
+    >
+        <pi-icon name="calendar" [size]="15" />
+    </button>
+</div>
 
 @if (open()) {
     <div

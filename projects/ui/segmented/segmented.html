@@ -1,6 +1,17 @@
-<div role="radiogroup" [class]="trackClasses()">
+<div #trackRef role="radiogroup" [class]="trackClasses()">
+    @if (indicatorRect().ready) {
+        <span
+            aria-hidden="true"
+            [class]="indicatorClasses()"
+            [style.width.px]="indicatorRect().width"
+            [style.height.px]="indicatorRect().height"
+            [style.transform]="indicatorTransform()"
+        ></span>
+    }
+
     @for (opt of renderedOptions(); track opt.value) {
         <button
+            #optionBtn
             type="button"
             role="radio"
             [attr.aria-checked]="opt.selected"
